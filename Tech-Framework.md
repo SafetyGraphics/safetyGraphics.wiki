@@ -1,8 +1,11 @@
-# Typical Workflow for creating an eDish chart
+# Typical Shiny Workflow for creating an eDish chart
 
 ## Load a file
 - User opens shiny app
-- User loads `anly` data file 
+  - Data Dab is shown by default
+-  User loads `anly` data file 
+  - file appears in file list
+- User selects data domain as "Lab"
   - System tests whether data file is SDTM or AdAM: 
     - `standard = detectStandard(anly) //"returns "ADaM", "SDTM" or "None"`
   - System generates default settings based on standard: 
@@ -20,4 +23,9 @@
 
 ## Update a data standard
 
+## use functions to support widget creation
 
+load(anly)
+standard <- detectStandard(anly)
+settings <- makeSettings(standard)
+makeWidget(settings, anly)
