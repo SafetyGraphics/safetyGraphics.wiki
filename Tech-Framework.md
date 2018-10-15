@@ -10,7 +10,7 @@
  - System validates the default settings vs. the `anly` data file. Returns a status ("valid" or "invalid") and, if needed an array of of discrepancies.  
    - `status = validateSettings(anly, standard, settings)`
  - System renders the settings page
-   - `renderSettingsPage(anly, standard, settings)
+   - `renderSettingsPage(anly, standard, settings)`
  - If `status = valid`, system renders the chart also. 
    - `renderChart(anly, settings)`
  - System determines the current view - show chart if settings are valid, config if not. 
