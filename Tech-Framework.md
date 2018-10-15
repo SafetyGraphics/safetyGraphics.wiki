@@ -14,7 +14,7 @@
  - If `status = valid`, system renders the chart also. 
    - `renderChart(anly, settings)`
  - System determines the current view - show chart if settings are valid, config if not. 
-   - `setView(ifelse(status=="valid", "chart", "settings")
+   - `setView(ifelse(status=="valid", "chart", "settings")`
 
 ## Update a setting (not data standard)
 
