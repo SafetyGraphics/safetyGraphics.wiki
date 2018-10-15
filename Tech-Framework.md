@@ -3,18 +3,18 @@
 ## Load a file
 - User opens shiny app
 - User loads `anly` data file 
- - System tests whether data file is SDTM or AdAM: 
-   - `standard = detectStandard(anly) //"returns "ADaM", "SDTM" or "None"`
- - System generates default settings based on standard: 
-   - `settings = generateSettings(standard) //returns a settings object`
- - System validates the default settings vs. the `anly` data file. Returns a status ("valid" or "invalid") and, if needed an array of of discrepancies.  
-   - `status = validateSettings(anly, standard, settings)`
- - System renders the settings page
-   - `renderSettingsPage(anly, standard, settings)`
- - If `status = valid`, system renders the chart also. 
-   - `renderChart(anly, settings)`
- - System determines the current view - show chart if settings are valid, config if not. 
-   - `setView(ifelse(status=="valid", "chart", "settings")`
+  - System tests whether data file is SDTM or AdAM: 
+    - `standard = detectStandard(anly) //"returns "ADaM", "SDTM" or "None"`
+  - System generates default settings based on standard: 
+    - `settings = generateSettings(standard) //returns a settings object`
+  - System validates the default settings vs. the `anly` data file. Returns a status ("valid" or "invalid") and, if needed an array of of discrepancies.  
+    - `status = validateSettings(anly, standard, settings)`
+  - System renders the settings page
+    - `renderSettingsPage(anly, standard, settings)`
+  - If `status = valid`, system renders the chart also. 
+    - `renderChart(anly, settings)`
+  - System determines the current view - show chart if settings are valid, config if not. 
+    - `setView(ifelse(status=="valid", "chart", "settings")`
 
 ## Update a setting (not data standard)
 
