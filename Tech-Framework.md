@@ -2,12 +2,12 @@
 
 ## Load a file
 - User opens shiny app
-  - Data Dab is shown by default
+  - Data Tab is shown by default
 -  User loads `anly` data file 
-  - file appears in file list
+  - File appears in file list
 - User selects data domain as "Lab"
   - System tests whether data file is SDTM or AdAM: 
-    - `standard = redish::detectStandard(anly) //"returns "ADaM", "SDTM" or "None"`
+    - `standard = redish::detectStandard(anly) //returns "ADaM", "SDTM" or "None"`
   - System generates default settings based on standard: 
     - `settings = redish::generateSettings(standard) //returns a settings object`
   - System validates the default settings vs. the `anly` data file. Returns a status ("valid" or "invalid") and, if needed an array of of discrepancies.  
