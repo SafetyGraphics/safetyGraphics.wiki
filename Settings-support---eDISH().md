@@ -1,5 +1,5 @@
-| JavaScript  | R |
-| ------------- | ------------- |
+| JavaScript  | R | Notes |
+| ------------- | ------------- | ------------- |
 | settings.id_col  | id_col  |
 | settings.value_col  | value_col  |
 | settings.measure_col  | measure_col    |
@@ -9,8 +9,8 @@
 | settings.visit_col | visit_col   |
 | settings.visitn_col | visitn_col   |
 | settings.baseline_visitn  | baseline_visitn    |
-| settings.filters | filters  |
-| settings.details | details  |
+| settings.filters | filters  | data frame with columns for value_col/label
+| settings.details | not supported |
 | settings.group_cols  | group_cols  |
 | settings.measure_values | measure_values   |
 | settings.x_options | x_options   |
