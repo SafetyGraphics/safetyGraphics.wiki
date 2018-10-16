@@ -12,9 +12,9 @@
 | settings.filters | filters  | data frame with columns for value_col & label
 | settings.details | not supported |
 | settings.group_cols  | group_cols  |
-| settings.measure_values | measure_values   |
+| settings.measure_values | measure_values | Defaults are fixed for now
 | settings.x_options | x_options   |
-| settings.y_options |y_options   |
+| settings.y_options | y_options   |
 | settings.point_size | not supported  |
 | settings.point_size_options  | not supported  |
 | settings.imputation_methods | not supported  |
