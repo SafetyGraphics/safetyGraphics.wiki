@@ -1,4 +1,4 @@
-| JavaScript  | R | Notes |
+| JavaScript  | R | R notes |
 | ------------- | ------------- | ------------- |
 | settings.id_col  | id_col  |
 | settings.value_col  | value_col  |
@@ -9,7 +9,7 @@
 | settings.visit_col | visit_col   |
 | settings.visitn_col | visitn_col   |
 | settings.baseline_visitn  | baseline_visitn    |
-| settings.filters | filters  | data frame with columns for value_col/label
+| settings.filters | filters  | data frame with columns for value_col & label
 | settings.details | not supported |
 | settings.group_cols  | group_cols  |
 | settings.measure_values | measure_values   |
