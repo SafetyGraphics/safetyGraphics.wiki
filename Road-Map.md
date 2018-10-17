@@ -1,8 +1,8 @@
 ## Planned releases
 
-**v0.1** - Shell for htmlwidget
+**v0.1.0** - Shell for htmlwidget
 
-**v0.2** - Configuration options for htmlwidget
+**v0.2.0** - Configuration options for htmlwidget
 
 **v0.2.1** - Update dependencies. tweak settings to sync with latest js releases
 
