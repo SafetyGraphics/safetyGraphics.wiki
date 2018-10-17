@@ -6,7 +6,7 @@
 
 **v0.2.1** - Update dependencies. tweak settings to sync with latest js releases
 
-**v0.3.0** - Helper functions for detecting data standards and generating functions
+**v0.3.0** - Helper functions for detecting data standards and generating settings
 
 **v0.4.0** - Shiny shell
   - Navigation between pages. 
