@@ -1,8 +1,8 @@
 # Planned releases
-- **v0.5.0** - Finalize basic framework
+- **v0.5.0** - Finalize basic framework (~Late Dec Release - [milestone/issues](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safetyGraphics/issues?q=is%3Aopen+is%3Aissue+milestone%3Av0.5.0))
    - Improved Shiny functionality - modularization, bug fixes, etc. 
    - Improve Tech Framework - Testing, CI, etc. 
-- **v0.6.0** - Usability improvements 
+- **v0.6.0** - Usability improvements (~Mid January Release - [milestone/issues](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safetyGraphics/issues?q=is%3Aopen+is%3Aissue+milestone%3Av0.6.0))
    - Check that data is of expected type 
    - Drop unused rows & columns before renderering chart module
    - Allow partial data spec matches 
