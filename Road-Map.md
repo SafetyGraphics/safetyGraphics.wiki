@@ -1,24 +1,21 @@
-## Planned releases
-
-**v0.1.0** - Shell for htmlwidget
-
-**v0.2.0** - Configuration options for htmlwidget
-
-**v0.2.1** - Update dependencies. tweak settings to sync with latest js releases
-
-**v0.3.0** - Helper functions for detecting data standards and generating settings
-
-**v0.4.0** - Shiny shell
-  - Navigation between pages. 
-  - *simple* Data loading page. 
-  - Chart page (using detected standards for loaded data)
-
-**v0.5.0** - Shiny Settings page
-  - Reactive page that automatically populates based on settings object provided
+# Planned releases
+- **v0.5.0** - Finalize basic framework
+   - Improved Shiny functionality - modularization, bug fixes, etc. 
+   - Improve Tech Framework - Testing, CI, etc. 
+- **v0.6.0** - Usability improvements 
+   - Check that data is of expected type 
+   - Drop unused rows & columns before renderering chart module
+   - Allow partial data spec matches 
+   - Add status in nav bar
+   - Add toggle that only shows inputs failing validation
+   - add simple help page in app
+- **v0.7.0** - Pilot test support/bug fixes (v0.7)
+- **v1.0.0** - First official CRAN release
+- **v1.1.0** - Enhanced data mapping support
+  - add support for SDTM variants
+  - add "suggestion engine" for certain fields? 
+  - add support/documentation of how to set permanent settings
 
 ## On Deck
-
-- enhanced data standard detection. Option to load non-required options (filters, groups, analysisFlag) by default. 
-- automatically subset (and clean?) loaded data to contain only the needed rows/columns
 - more complex data loading page (multiple files & data standards)
 - add additional charts
