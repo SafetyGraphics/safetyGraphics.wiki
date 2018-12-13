@@ -9,6 +9,7 @@
    - Add status in nav bar
    - Add toggle that only shows inputs failing validation
    - add simple help page in app
+   - Create vignette to support pilot testing
 - **v0.7.0** - Pilot test support/bug fixes (v0.7)
 - **v1.0.0** - First official CRAN release
 - **v1.1.0** - Enhanced data mapping support
