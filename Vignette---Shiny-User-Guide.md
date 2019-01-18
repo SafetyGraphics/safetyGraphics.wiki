@@ -17,7 +17,7 @@ After opening the app, a user will typically follow the workflow below. In short
 
 ## Load Data
 
-### data standards
+### Data Standards
 
 ## Update Settings
 
