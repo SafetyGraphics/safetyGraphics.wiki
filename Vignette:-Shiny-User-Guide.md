@@ -39,7 +39,7 @@ It's likely that additional data domains, like adverse events, will be added in 
 
 ## Update Settings
 
-After loading their data, the user can use the Settings tab to customize the behavior of the charts. This tab includes panels for "Data Mapping" (shown below), like specifying the column that contains the unique subject ID, and for more general "Appearance Settings", like specify a warning message to be displayed when the chart loads. Users can hover the mouse over any setting label to get more details.  
+After loading their data, the user can use the Settings tab to customize the behavior of the charts. This tab includes panels for "Data Mapping" (shown below for the "Example Data" ADaM data set), like specifying the column that contains the unique subject ID, and for more general "Appearance Settings", like specify a warning message to be displayed when the chart loads. Users can hover the mouse over any setting label to get more details.  
 
 ![image](https://user-images.githubusercontent.com/3680095/51495648-f1fe5e00-1d71-11e9-97e6-939ef6d08a9b.png)
 
