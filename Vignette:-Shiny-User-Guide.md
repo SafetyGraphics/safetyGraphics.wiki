@@ -11,9 +11,15 @@ safetyGraphicsApp()
 
 # Typical Workflow
 
-After opening the app, a user will typically follow the workflow below. In short, she will load data (once), tweak settings and view her charts (maybe more than once), and then export a snapshot of her charts for other users. More information about each step in the process is shown below.
+After opening the app, a user will typically follow the workflow below. In short, she will load data (once), tweak settings and view her charts (maybe more than once), and then export a snapshot of her charts for other users. 
 
 <img width="848" alt="screen shot 2019-01-18 at 11 46 11 am" src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png">
+
+This workflow lines up with the items in the toolbar for the App.
+
+![image](https://user-images.githubusercontent.com/3680095/51495225-794ad200-1d70-11e9-9b1b-9c602dac27a1.png)
+
+More information about each step in the process is shown below.
 
 ## Load Data
 
@@ -29,9 +35,27 @@ The charts in the safetyGraphics app are specifically designed for clinical tria
 
 ![image](https://user-images.githubusercontent.com/3680095/51490050-e81f2f80-1d5e-11e9-83b2-7138d2fad87f.png)
 
-It's likely that additional data domains, like adverse events will be added in later releases. 
+It's likely that additional data domains, like adverse events, will be added in later releases. 
 
 ## Update Settings
+
+After loading their data, the user can use the Settings tab to customize the behavior of the charts. This tab includes panels for "Data Mapping" (shown below), like specifying the column that contains the unique subject ID, and for more general "Appearance Settings", like specify a warning message to be displayed when the chart loads. Users can hover the mouse over any setting label to get more details.  
+
+![image](https://user-images.githubusercontent.com/3680095/51495648-f1fe5e00-1d71-11e9-97e6-939ef6d08a9b.png)
+
+### Automated Setting Generation and Validation
+
+When a user loads a new data set, default settings are generated based on the detected data standard, and used to populate the settings tab. Most of the required settings are pre-populated for for data sets using the ADaM and SDTM standards so little or no custom user customization is needed to see a basic chart. 
+
+Behind the scenes a validation process is run to make sure the settings tab match up with the selected data set to create a valid chart. In the navigation bar, a green check or red x is shown to indicate whether the current settings can be used to create a chart. Further, Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab. Users can hover the mouse over the status to get more details. 
+
+
+### Adding Custom Functionality 
+
+
+
+
+### Custom Data Mappings
 
 ## View Chart
 
