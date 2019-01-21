@@ -17,7 +17,19 @@ After opening the app, a user will typically follow the workflow below. In short
 
 ## Load Data
 
+When a user opens the app, they are taken to the Data Tab with "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" set is loaded by default.
+
+![image](https://user-images.githubusercontent.com/3680095/51489521-6b3f8600-1d5d-11e9-907a-1fce165edad9.png)
+
+To load your own data, simply click the browse button and select a `.csv` or `.sas7bdat` data set. Once the file is loaded, select it in the list at the bottom of the "Data Upload Panel". Once selected, the "Data Preview" panel will update automatically (along with the Settings and Chart tabs). 
+
 ### Data Standards
+
+The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application. Whenever a new data set is loaded, the app attempts to detect whether the data matches one of those standards, and a note is added to indicate whether a match is found, as shown below. 
+
+![image](https://user-images.githubusercontent.com/3680095/51490050-e81f2f80-1d5e-11e9-83b2-7138d2fad87f.png)
+
+It's likely that additional data domains, like adverse events will be added in later releases. 
 
 ## Update Settings
 
