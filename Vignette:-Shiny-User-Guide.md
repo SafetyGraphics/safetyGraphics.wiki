@@ -47,17 +47,34 @@ After loading their data, the user can use the Settings tab to customize the beh
 
 When a user loads a new data set, default settings are generated based on the detected data standard, and used to populate the settings tab. Most of the required settings are pre-populated for for data sets using the ADaM and SDTM standards so little or no custom user customization is needed to see a basic chart. 
 
-Behind the scenes a validation process is run to make sure the settings tab match up with the selected data set to create a valid chart. In the navigation bar, a green check or red x is shown to indicate whether the current settings can be used to create a chart. Further, Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab. Users can hover the mouse over the status to get more details. 
-
-
-### Adding Custom Functionality 
-
-
-
+Behind the scenes a validation process is run to make sure the current settings match up with the selected data set to create a valid chart. In the navigation bar, a green check or red x is shown to indicate whether the current settings can be used to create a chart. Further, Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab. Users can hover the mouse over the status to get more details. 
 
 ### Custom Data Mappings
 
+For data sets that do not use the ADaM and SDTM standards, users can complete the data mapping process manually. Settings where no matching data column was found will have red notes. The dropdown will automatically be populated with all columns in the data set, as shown. 
+
+![image](https://user-images.githubusercontent.com/3680095/51504095-d441f080-1d93-11e9-9daf-293a027bd831.png)
+
+The validation is re-run each time a setting changes. Once the user selects columns for all required data mappings, the validation icons in the navigation bar will turn to green checks. 
+
+### Adding Custom Functionality 
+
+Only the most basic settings are populated by default, but users can also add additional customization including:
+
+- adding grouping variables
+- adding filter variables
+- defining which rows should be included in the analyses using the Analysis Flag options
+- defining the baseline measurement using the Baseline options
+
+Common uses of these customizations include adding grouping by treatment arm and filtering by site, race and sex as shown below.
+
+![image](https://user-images.githubusercontent.com/3680095/51504442-d9a03a80-1d95-11e9-8bd0-da48b1c503e6.png)
+
 ## View Chart
+
+Once the settings configuration is complete and a green check is shown in the navigation bar, click the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. The eDish chart using the customizations in the "Adding Custom Functionality" section is shown below. Each chart has its own set of interactive features and clinical uses, which are documented in separate vignettes. 
+
+![image](https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png)
 
 ## Export Results
 
