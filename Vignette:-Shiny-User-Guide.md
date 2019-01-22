@@ -29,11 +29,7 @@ When a user opens the app, they are taken to the Data Tab with "Data Upload" and
 
 To load your own data, simply click the browse button and select a `.csv` or `.sas7bdat` data set. Once the file is loaded, select it in the list at the bottom of the "Data Upload Panel". Once selected, the "Data Preview" panel will update automatically (along with the Settings and Chart tabs). 
 
-### Data Standards
-
-The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application. Whenever a new data set is loaded, the app attempts to detect whether the data matches one of those standards, and a note is added to indicate whether a match is found, as shown below. 
-
-<img src="https://user-images.githubusercontent.com/3680095/51490050-e81f2f80-1d5e-11e9-83b2-7138d2fad87f.png"  width="40%" height="40%">
+The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application. 
 
 ## Update Settings
 
@@ -57,29 +53,144 @@ Finally, click the "Export Chart" button to create a standalone copy of the char
 
 # Case Study #1 - Mapping Non-Standard data
 
-When a user loads a new data set, default settings are generated based on the detected data standard, and used to populate the settings tab. Most of the required settings are pre-populated for for data sets using the ADaM and SDTM standards so little or no custom user customization is needed to see a basic chart. 
+## Overview
 
-Behind the scenes a validation process is run to make sure the current settings match up with the selected data set to create a valid chart. In the navigation bar, a green check or red x is shown to indicate whether the current settings can be used to create a chart. Further, Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab. Users can hover the mouse over the status to get more details. 
+When a user loads a new data set, default settings are generated based on the detected data standard (if any), and used to populate the settings tab. Most of the required settings are pre-populated for for data sets using the ADaM and SDTM standards so little or no custom user customization is needed to see a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
 
+- The data must have one record per participant per timepoint per lab test. That is, the data should be long, not wide.
+- The data must have columns for: 
+  - Unique Subject Identifier (ID Column)
+  - Name of Measure or Test (Measure Column)
+  - Numeric finding or result (Value Column)
+  - Numeric upper limit of normal for the test
+  - Numeric lower limit of normal for the test
+  - Numeric study day
+- There must be test data for:
+  - Aminotransferase, alanine (ALT)
+  - Aminotransferase, aspartate (AST)
+  - Alkaline phosphatase (ALP)
+  - Total Bilirubin
 
-For data sets that do not use the ADaM and SDTM standards, users can complete the data mapping process manually. Settings where no matching data column was found will have red notes. The dropdown will automatically be populated with all columns in the data set, as shown. 
+The app also support data sets that partially match the pre-loaded data standards. The step-by-step instructions below outline how to create a chart for one such data set. 
+ 
+## Step-by-step
 
-![image](https://user-images.githubusercontent.com/3680095/51504095-d441f080-1d93-11e9-9daf-293a027bd831.png)
+### 1. Open the App
 
-The validation is re-run each time a setting changes. Once the user selects columns for all required data mappings, the validation icons in the navigation bar will turn to green checks. 
+ Just paste this code in to RStudio: 
 
-It's likely that additional data domains, like adverse events, will be added in later releases. 
+```
+#Code to initialize shiny application
+devtools::install_github("ASA-DIA-InteractiveSafetyGraphics/safetyGraphics") 
+library("safetyGraphics") 
+safetyGraphicsApp()
+```
+
+### 2. Load Data
+
+Use the "Browse.." button on the data upload section of the data tab to load a non-standard data set. We'll use the `.csv` saved [here](), but the process is similar for other data sets. Notice that once the data is loaded, the app will detect whether the data matches one of those pre-loaded standards, and a note is added to indicate whether a match is found. Our sample data is a partial match for the SDTM standard. Once you select the newly loaded data set, the app should look like the screen capture below. Note the red x's in the toolbar indicating that user customization is needed.
+
+<img src="https://user-images.githubusercontent.com/3680095/51546853-e7979f00-1e19-11e9-8152-c24f3da36846.png"  width="60%" height="60%">
+
+### 3. Select Columns
+
+Next, click the "Settings" tab (with the red x) in the nav bar at the top of the page. The page should look something like this: 
+
+<img src="https://user-images.githubusercontent.com/3680095/51547012-3e04dd80-1e1a-11e9-97c5-0b552e04690c.png"  width="60%" height="60%">
+
+Behind the scenes a validation process is run to make sure the current settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab - you can hover the mouse over the status to get more details. 
+
+As you can see, we've got several invalid settings with red status messages. To make a long story short, we now need to go through and update each invalid setting, and turn it's status message in to a green "ok". Once all of the individual settings are valid, the red Xs in the toolbar will turn to green checks, and the chart will be created. Lets hover over the first red error message to see the detailed description of the failed check: 
+
+<img src="https://user-images.githubusercontent.com/3680095/51568477-b1284700-1e4e-11e9-881d-89b6f443c4fa.png" width="30%">
+
+As you might've guessed from the empty select box, the check failed because no value is specified. Choosing the measure column is simple. Click the select box to see pre-populated options corresponding to the columns in the data.
+
+<img src="https://user-images.githubusercontent.com/3680095/51504095-d441f080-1d93-11e9-9daf-293a027bd831.png" width="30%">
+
+Now select LBTEST for Measure Column and LBDY for the Study Day Column option. Your setting page should look something like this:
+
+<img src="https://user-images.githubusercontent.com/3680095/51569187-8b9c3d00-1e50-11e9-830d-cb605ab758b5.png" width="60%">
+
+Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed that there were no options available for these inputs when the page loaded. This is because these options are field level data that depend on the Measure Column option. Once you selected a Measure Column, the options for these inputs were populated using the unique values found in that data column. To fill them in, just search type the first few letters of lab. For example, type "Alan" for the Alanine Aminotransferase value input and select the correct option. 
+
+<img src="https://user-images.githubusercontent.com/3680095/51569266-bbe3db80-1e50-11e9-8b5f-ff6a06ad73b7.png" width="30%">
+
+Repeat the process for the other 3 "value" inputs and viola, the red x changes to a green check, and our chart is ready. 
+
+<img src="https://user-images.githubusercontent.com/3680095/51569331-e897f300-1e50-11e9-9014-0fd3b0dee92d.png" width="60%">
+
+### 4. View Chart
+
+Now that we've got the data mapping complete, just click the Chart tab in the header to see the navigation bar at the top of the page. 
+
+<img src="https://user-images.githubusercontent.com/3680095/51569449-3f9dc800-1e51-11e9-8594-6262358ac79f.png" width="60%">
+
+The chart has lots of useful interactive features built in, but we'll cover those in a separate vignette. 
+
+### 5. Export Chart
+
+To export the chart, click the "Export Chart" button in the upper right hand corner of the page. Your chart, saved as an `.html` file, will be downloaded to your machine. 
+
+Open the downloaded file in a new tab in your browser and you'll see two tabs. The "Chart" tab, will be identical to the chart shown above, with all of your data mapping in tact. The "Info" tab, shown below, has a brief description of the safetyGraphics package and  source code that you can use to recreate the chart in R.
+
+<img src="https://user-images.githubusercontent.com/3680095/51569925-98219500-1e52-11e9-9992-0955ebef9bf4.png" width="60%">
+
+## Summary 
+
+This case study shows how to create a shareable chart created using custom data in just a few clicks. Continue reading to find out how add customizations to your chart. 
 
 # Case Study #2 - Adding Customizations
 
+## Overview
 
-Only the most basic settings are populated by default, but users can also add additional customization including:
+Only the most basic settings used by the `safetyGraphics` displays are populated by default, but users can also add wide variety of additional customization. We'll cover a few customizations in this case study including:
 
-- adding grouping variables
-- adding filter variables
-- defining which rows should be included in the analyses using the Analysis Flag options
-- defining the baseline measurement using the Baseline options
+- Adding grouping variables
+- Adding filter variables
+- Defining which rows should be included in the analyses using the Analysis Flag options
+- Defining the baseline measurement using the Baseline options
 
-Common uses of these customizations include adding grouping by treatment arm and filtering by site, race and sex as shown below.
+## Step-by-Step
 
-![image](https://user-images.githubusercontent.com/3680095/51504442-d9a03a80-1d95-11e9-8bd0-da48b1c503e6.png)
+### 1. Open the App
+
+ Just paste this code in to RStudio: 
+
+```
+#Code to initialize shiny application
+devtools::install_github("ASA-DIA-InteractiveSafetyGraphics/safetyGraphics") 
+library("safetyGraphics") 
+safetyGraphicsApp()
+```
+
+We'll just use the pre-loaded example data data for this case study, so no need to load data. 
+
+### 2. Add Filters and Groups
+
+`SafetyGraphics` charts offer native support data-driven groups and filtering. Any data column can be used to add filter and grouping controls to the chart. One common use case is to add grouping by treatment arm and filtering by site, race and sex. All of this can be done with just a few clicks. As you might have guessed, you just update the "Filter columns" and "Group columns" inputs as shown:
+
+<img src="https://user-images.githubusercontent.com/3680095/51570389-c489e100-1e53-11e9-8286-822083d96588.png" width="30%">
+
+To get the following chart (with orange boxes around the newly created filters and groups added for emphasis): 
+
+<img src="https://user-images.githubusercontent.com/3680095/51570671-83de9780-1e54-11e9-8c32-74e2bec1e8b5.png" width="60%">
+
+A word of warning - both grouping and filtering works best using categorical variables with a relatively small number of groups (<10). With that said there is no official limit on the number of unique values to include in a group or filter, so if you followed the example above chose "AGE" (with over a dozen unique integer values) instead of "AGEGR1" (with 3 categorical levels), you might not love the functionality in the chart. Fortunately, it's easy to go back and update the chart to use the categorized variable instead. 
+
+### 3. Flag Rows of Special Interest
+
+Users can also use the settings page to identify important values in the data. In particular, the user can define baseline values (using the "Baseline column" and "Baseline values" inputs) and values included in the analysis population (using "Analysis Flag column" and "Analysis Flag values" inputs). In both cases, you need to choose the "column" first, and then choose 1 or more corresponding "values".  Here are some suggested settings using our sample data: 
+
+<img src="https://user-images.githubusercontent.com/3680095/51571343-ca34f600-1e56-11e9-986c-b6531df7a0bd.png" width="30%">
+
+In the eDish chart, adding a baseline flag enables the users to view a baseline-adjusted version of the chart. Click the chart tab, and then change the "Display Type" control to "Baseline Adjusted (mDish)". 
+
+<img src="https://user-images.githubusercontent.com/3680095/51571827-251b1d00-1e58-11e9-8364-0434c17fd2c1.png" width="60%">
+
+We're following ADaM conventions and using "flag" columns ending in "FL" and "Y" values for the configuration here, but `safetyGraphics` will allow any column value combination here. For example, you could use study day 0 to define baseline by setting baseline column to "ADY" and baseline value to 0. 
+
+### Summary
+
+This case study showed how to add some basic customizations to your `safetyGraphics` charts with a few clicks in the shiny application. Note that not all graphic customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?eDISH`) or even by looking at the documentation for the underlying javascript library (e.g. see the [safety-eDish github repo](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safety-eDISH))
+
