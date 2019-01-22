@@ -78,4 +78,6 @@ Once the settings configuration is complete and a green check is shown in the na
 
 ## Export Results
 
+Finally, click the "Export Chart" button to create a standalone copy of the chart using the current configuration. The export functionality combines up the data, code and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
 
+![image](https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png)
