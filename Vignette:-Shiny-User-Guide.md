@@ -29,25 +29,25 @@ When a user opens the app, they are taken to the Data Tab with "Data Upload" and
 
 To load your own data, simply click the browse button and select a `.csv` or `.sas7bdat` data set. Once the file is loaded, select it in the list at the bottom of the "Data Upload Panel". Once selected, the "Data Preview" panel will update automatically (along with the Settings and Chart tabs). 
 
-The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application. 
+The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application.  
 
 ## Update Settings
 
-After loading their data, the user can use the Settings tab to customize the behavior of the charts. This tab includes panels for "Data Mapping" (shown below for the "Example Data" ADaM data set), like specifying the column that contains the unique subject ID, and for more general "Appearance Settings", like specify a warning message to be displayed when the chart loads. Users can hover the mouse over any setting label to get more details. 
+After loading their data, the user can navigate to the Settings tab to customize the behavior of the charts. This tab includes panels for different types of chart settings.  For example, on the "Data Mapping" panel (shown below for the "Example Data" ADaM data set), the user can specify the column that contains the unique subject ID, and on the more general "Appearance Settings" panel, there is an option to specify a warning message to be displayed when the chart loads. Users can hover the mouse over any setting label to get more details. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51495648-f1fe5e00-1d71-11e9-97e6-939ef6d08a9b.png"  width="60%" height="60%">
 
-When possible, items on the settings tab are pre-populated based on the data standard of the selected data set and the default settings for the charts. See the Case Studies section below for more details regarding working with non-standard data and adding user customizations to the charts. 
+When possible, items on the settings tab are pre-populated based on the data standard of the selected data set. See the Case Studies section below for more details regarding working with non-standard data and adding user customizations to the charts. 
 
 ## View Chart
 
-Once the settings configuration is complete and a green check is shown in the navigation bar, click the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. The eDish chart using the customizations in the "Adding Custom Functionality" section is shown below. Each chart has its own set of interactive features and clinical uses, which are documented in separate vignettes. 
+Once the settings configuration is complete and a green check is shown in the navigation bar, the user can navigate to the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. The eDish chart using the customizations in the "Adding Custom Functionality" section is shown below. Each chart has its own set of interactive features and clinical uses, which are documented in separate vignettes. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png"  width="60%" height="60%">
 
 ## Export Results
 
-Finally, click the "Export Chart" button to create a standalone copy of the chart using the current configuration. The export functionality combines the data, code, and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
+Finally, the user can "Export Chart" button to create a standalone copy of the chart using the current configuration. The export functionality combines the data, code, and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="60%" height="60%">
 
@@ -55,7 +55,7 @@ Finally, click the "Export Chart" button to create a standalone copy of the char
 
 ## Overview
 
-When a user loads a new data set, default settings are generated based on the detected data standard (if any), and used to populate the settings tab. Most of the required settings are pre-populated for data sets using the ADaM and SDTM standards so little or no custom user customization is needed to see a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
+When a user loads a new data file, the app will detect whether the dataset is formatted according to ADam or SDTM data standards.  If the uploaded dataset matches one of these standards, the settings tab will be pre-populated accodingly, and little or no custom user customization will be needed to generate a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
 
 - The data must have one record per participant per timepoint per lab test. That is, the data should be long, not wide.
 - The data must have columns for: 
@@ -65,19 +65,19 @@ When a user loads a new data set, default settings are generated based on the de
   - Numeric upper limit of normal for the test
   - Numeric lower limit of normal for the test
   - Numeric study day
-- There must be test data for:
+- The following values must be present in the column corresponding to Measure or Test:
   - Aminotransferase, alanine (ALT)
   - Aminotransferase, aspartate (AST)
   - Alkaline phosphatase (ALP)
   - Total Bilirubin
 
-The app also support data sets that partially match the pre-loaded data standards. The step-by-step instructions below outline how to create a chart for one such data set. 
+The app also supports data sets that partially match the pre-loaded data standards. The step-by-step instructions below outline how to create a chart for one such data set. 
  
 ## Step-by-step
 
 ### 1. Open the App
 
- Just paste this code in to RStudio: 
+Paste the following code into your R session: 
 
 ```
 #Code to initialize shiny application
@@ -98,7 +98,7 @@ Next, click the "Settings" tab (with the red x) in the nav bar at the top of the
 
 <img src="https://user-images.githubusercontent.com/3680095/51547012-3e04dd80-1e1a-11e9-97c5-0b552e04690c.png"  width="60%" height="60%">
 
-Behind the scenes, a validation process is run to make sure the current settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab - you can hover the mouse over the status to get more details. 
+Behind the scenes, a validation process is run to check if the selected settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab - you can hover the mouse over the status to get more details. 
 
 As you can see, we've got several invalid settings with red status messages. To make a long story short, we now need to go through and update each invalid setting and turn its status message in to a green "ok". Once all of the individual settings are valid, the red Xs in the toolbar will turn to green checks, and the chart will be created. Let's hover over the first red error message to see the detailed description of the failed check: 
 
@@ -132,13 +132,13 @@ The chart has lots of useful interactive features built in, but we'll cover thos
 
 To export the chart, click the "Export Chart" button in the upper right hand corner of the page. Your chart, saved as an `.html` file, will be downloaded to your machine. 
 
-Open the downloaded file in a new tab in your browser and you'll see two tabs. The "Chart" tab, will be identical to the chart shown above, with all of your data mapping intact. The "Info" tab, shown below, has a brief description of the safetyGraphics package and  source code that you can use to recreate the chart in R.
+Open the downloaded file in a new tab in your browser and you'll see two tabs. The "Chart" tab, will be identical to the chart shown above, with all of your customizations intact. The "Info" tab, shown below, has a brief description of the safetyGraphics package and source code that you can use to recreate the chart in R.
 
 <img src="https://user-images.githubusercontent.com/3680095/51569925-98219500-1e52-11e9-9992-0955ebef9bf4.png" width="60%">
 
 ## Summary 
 
-This case study shows how to create a shareable chart created using custom data in just a few clicks. Continue reading to find out how to add customizations to your chart. 
+This case study shows how to create a shareable chart created using custom settings in just a few clicks. Continue reading to find out how to add customizations to your chart. 
 
 # Case Study #2 - Adding Customizations
 
@@ -164,7 +164,7 @@ library("safetyGraphics")
 safetyGraphicsApp()
 ```
 
-We'll use the pre-loaded example data data for this case study, so no need to load data. 
+We'll use the pre-loaded example data for this case study, so there is no need to load your own data file. 
 
 ### 2. Add Filters and Groups
 
