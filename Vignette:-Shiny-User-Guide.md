@@ -41,7 +41,7 @@ When possible, items on the settings tab are pre-populated based on the data sta
 
 ## View Chart
 
-Once the settings configuration is complete and a green check is shown in the navigation bar, click the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. The eDish chart using the customizations in the "Adding Custom Functionality" section is shown below. Each chart has its own set of interactive features and clinical uses, which are documented in separate vignettes. 
+Once the settings configuration is complete and a green check is shown in the navigation bar, the user can navigate to the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. The eDish chart using the customizations in the "Adding Custom Functionality" section is shown below. Each chart has its own set of interactive features and clinical uses, which are documented in separate vignettes. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png"  width="60%" height="60%">
 
