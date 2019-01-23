@@ -1,6 +1,6 @@
 # Overview
 
-The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface to create shareable safety graphics for any study. You can open up the app using the code below, or visit a hosted version [here](https://becca-krouse.shinyapps.io/safetyGraphicsApp/).
+The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface to create shareable safety graphics for any study. You can run the app in your local R session using the code below, or visit a hosted version [here](https://becca-krouse.shinyapps.io/safetyGraphicsApp/).
 
 ```
 #Code to initialize shiny application
