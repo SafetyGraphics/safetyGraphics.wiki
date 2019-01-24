@@ -11,7 +11,7 @@ safetyGraphicsApp()
 
 # Typical Workflow
 
-After opening the app, a user will typically follow the workflow below. In short, she will load data (once), tweak settings and view her charts (maybe more than once), and then export a snapshot of her charts for other users. 
+After opening the app, you will typically follow the workflow below. In short, you will load data (once), tweak settings and view charts (maybe more than once), and then export a snapshot of the charts for other users. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png" width="60%" height="60%">
 
@@ -23,31 +23,32 @@ More information about each step in the process is shown below.
 
 ## Load Data
 
-When a user opens the app, they are taken to the Data Tab with "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is loaded by default.
+When you open the app, you are taken to the Data Tab with "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
 <img src="https://user-images.githubusercontent.com/3680095/51489521-6b3f8600-1d5d-11e9-907a-1fce165edad9.png"  width="60%" height="60%">
 
 To load your own data, simply click the browse button and select a `.csv` or `.sas7bdat` data set. Once the file is loaded, select it in the list at the bottom of the "Data Upload Panel". Once selected, the "Data Preview" panel will update automatically (along with the Settings and Chart tabs). 
 
-The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application.
+The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application. As described below, the app can automatically generate charts for data sets using these standards; other data sets require some user configuration.  
 
 ## Update Settings
 
-After loading their data, the user can navigate to the Settings tab to customize the behavior of the charts. This tab includes panels for different types of chart settings.  For example, on the "Data Mapping" panel (shown below for the "Example Data" ADaM data set), the user can specify the column that contains the unique subject ID, and on the more general "Appearance Settings" panel, there is an option to specify a warning message to be displayed when the chart loads. Users can hover the mouse over any setting label to get more details. 
+After loading your data, navigate to the Settings tab to customize the behavior of the charts. This tab includes panels for different types of chart settings.  For example, the "Data Mapping" panel (shown below for the "Example Data" ADaM data set) can be used to specify the column that contains the unique subject ID, and on the more general "Appearance Settings" panel, there is an option to specify a warning message to be displayed when the chart loads. You can hover the mouse over any setting label to get more details. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51495648-f1fe5e00-1d71-11e9-97e6-939ef6d08a9b.png"  width="60%" height="60%">
 
-When possible, items on the settings tab are pre-populated based on the data standard of the selected data set. See the Case Studies section below for more details regarding working with non-standard data and adding user customizations to the charts. 
+When possible, items on the settings tab are pre-populated based on the data standard of the selected data set. See the Case Studies below for more details regarding working with non-standard data and adding customizations to the charts. 
 
 ## View Chart
 
-Once the settings configuration is complete and a green check is shown in the navigation bar, the user can navigate to the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. The eDish chart using the customizations in the "Adding Custom Functionality" section is shown below. Each chart has its own set of interactive features and clinical uses, which are documented in separate vignettes. 
+Once the settings configuration is complete and a green check is shown in the navigation bar, navigate to the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. 
+More details about chart functionality will be documented in separate vignettes.  
 
 <img src="https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png"  width="60%" height="60%">
 
 ## Export Results
 
-Finally, the user can "Export Chart" button to create a standalone copy of the chart using the current configuration. The export functionality combines the data, code, and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
+Finally, click the "Export Chart" button in the upper right corner to create a standalone copy of the chart using the current configuration. The export functionality combines the data, code, and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="60%" height="60%">
 
@@ -55,7 +56,7 @@ Finally, the user can "Export Chart" button to create a standalone copy of the c
 
 ## Overview
 
-When a user loads a new data file, the app will detect whether the dataset is formatted according to ADam or SDTM data standards.  If the uploaded dataset matches one of these standards, the settings tab will be pre-populated accodingly, and little or no custom user customization will be needed to generate a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
+When a new data file is loaded, the app will detect whether the dataset is formatted according to AdAM or SDTM data standards.  If the uploaded dataset matches one of these standards, the settings tab will be pre-populated accordingly, and little or no custom user customization will be needed to generate a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
 
 - The data must have one record per participant per timepoint per lab test. That is, the data should be long, not wide.
 - The data must have columns for: 
@@ -77,7 +78,7 @@ The app also supports data sets that partially match the pre-loaded data standar
 
 ### 1. Open the App
 
-Paste the following code into your R session: 
+Paste the following code into RStudio: 
 
 ```
 #Code to initialize shiny application
@@ -104,7 +105,7 @@ As you can see, we've got several invalid settings with red status messages. To 
 
 <img src="https://user-images.githubusercontent.com/3680095/51568477-b1284700-1e4e-11e9-881d-89b6f443c4fa.png" width="30%">
 
-As you might've guessed from the empty select box, the check failed because no value is specified. Choosing the measure column is simple. Click the select box to see pre-populated options corresponding to the columns in the data.
+As you might've guessed from the empty select box, the check failed because no value is specified for the setting. Choosing the measure column is simple. Click the select box to see pre-populated options corresponding to the columns in the data.
 
 <img src="https://user-images.githubusercontent.com/3680095/51504095-d441f080-1d93-11e9-9daf-293a027bd831.png" width="30%">
 
@@ -136,6 +137,8 @@ Open the downloaded file in a new tab in your browser and you'll see two tabs. T
 
 <img src="https://user-images.githubusercontent.com/3680095/51569925-98219500-1e52-11e9-9992-0955ebef9bf4.png" width="60%">
 
+The html file contains all of the data and code for the chart and is easy to share. Just send the file to the person you're sharing with, and tell them to open it in their web browser (just double-click the file) - they don't even need R. 
+
 ## Summary 
 
 This case study shows how to create a shareable chart created using custom settings in just a few clicks. Continue reading to find out how to add customizations to your chart. 
@@ -144,7 +147,7 @@ This case study shows how to create a shareable chart created using custom setti
 
 ## Overview
 
-Only the most basic settings used by the `safetyGraphics` displays are populated by default, but users can also add a wide variety of additional customization. We'll cover a few customizations in this case study including:
+Only the most basic settings used by the `safetyGraphics` displays are populated by default, but users can also add a wide variety of additional customization. We'll walk through a few common customizations for the eDish chart in this case study including:
 
 - Adding grouping variables
 - Adding filter variables
@@ -155,7 +158,7 @@ Only the most basic settings used by the `safetyGraphics` displays are populated
 
 ### 1. Open the App
 
- Just paste this code in to RStudio: 
+Just paste this code in to RStudio: 
 
 ```
 #Code to initialize shiny application
@@ -168,19 +171,19 @@ We'll use the pre-loaded example data for this case study, so there is no need t
 
 ### 2. Add Filters and Groups
 
-`SafetyGraphics` charts offer native support for data-driven groups and filtering. Any data column can be used to add filter and grouping controls to the chart. One common use case is to add grouping by treatment arm and filtering by site, race and sex. All of this can be done with just a few clicks. As you might have guessed, you just update the "Filter columns" and "Group columns" inputs as shown:
+The `SafetyGraphics` eDish chart offers native support for data-driven groups and filtering. Any data column can be used to add filter and grouping controls to the chart. One common use case is to add grouping by treatment arm and filtering by site, race and sex. All of this can be done with just a few clicks. As you might have guessed, you just update the "Filter columns" and "Group columns" inputs as shown:
 
 <img src="https://user-images.githubusercontent.com/3680095/51570389-c489e100-1e53-11e9-8286-822083d96588.png" width="30%">
 
-To get the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
+Click the charts tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
 
 <img src="https://user-images.githubusercontent.com/3680095/51570671-83de9780-1e54-11e9-8c32-74e2bec1e8b5.png" width="60%">
 
-A word of warning - both grouping and filtering works best using categorical variables with a relatively small number of groups (<10). With that said, there is no official limit on the number of unique values to include in a group or filter, so if you followed the example above but chose "AGE" (with over a dozen unique integer values) instead of "AGEGR1" (with 3 categorical levels), you might not love the functionality in the chart. Fortunately, it's easy to go back and update the chart to use the categorized variable instead. 
+A word of warning - both grouping and filtering works best using categorical variables with a relatively small number of groups (less than 10 or so). With that said, there is no official limit on the number of unique values to include in a group or filter, so if you followed the example above but chose "AGE" (with over a dozen unique integer values) instead of "AGEGR1" (with 3 categorical levels), you might not love the functionality in the chart. Fortunately, it's easy to go back and update the chart to use the categorized variable instead - just go back to the settings tab and update the corresponding setting. 
 
 ### 3. Flag Rows of Special Interest
 
-Users can also use the settings page to identify important values in the data. In particular, the user can define baseline values (using the "Baseline column" and "Baseline values" inputs) and values included in the analysis population (using "Analysis Flag column" and "Analysis Flag values" inputs). In both cases, you need to choose the "column" first, and then choose 1 or more corresponding "values".  Here are some suggested settings using our sample data: 
+You can also use the settings page to identify important values in the data. For the eDish chart, you can flag baseline values (using the "Baseline column" and "Baseline values" inputs) and values included in the analysis population (using "Analysis Flag column" and "Analysis Flag values" inputs). In both cases, you need to choose the "column" first, and then choose 1 or more corresponding "values".  Here are some suggested settings using our sample data: 
 
 <img src="https://user-images.githubusercontent.com/3680095/51571343-ca34f600-1e56-11e9-986c-b6531df7a0bd.png" width="30%">
 
@@ -188,9 +191,9 @@ In the eDish chart, adding a baseline flag enables the users to view a baseline-
 
 <img src="https://user-images.githubusercontent.com/3680095/51571827-251b1d00-1e58-11e9-8364-0434c17fd2c1.png" width="60%">
 
-We're following ADaM conventions and using "flag" columns ending in "FL" and "Y" values for the configuration here, but `safetyGraphics` will allow any column value combination. For example, you could use study day 0 to define baseline by setting baseline column to "ADY" and baseline value to 0. 
+We're following ADaM conventions and using "flag" columns ending in "FL" and "Y" values for the configuration here, but any column/value combination is allowed. For example, you could use study day 0 to define baseline by setting baseline column to "ADY" and baseline value to "0". 
 
 ### Summary
 
-This case study showed how to add some basic customizations to your `safetyGraphics` charts with a few clicks in the shiny application. Note that not all graphic customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?eDISH`) or even by looking at the documentation for the underlying javascript library (e.g. see the [safety-eDish github repo](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safety-eDISH))
+This case study shows how to add some basic customizations to your eDish chart with a few clicks in the shiny application. Note that not all customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?eDISH`) or even by looking at the documentation for the underlying [safety-eDish github repo](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safety-eDISH) javascript library.  
 
