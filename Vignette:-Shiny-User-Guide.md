@@ -13,11 +13,11 @@ safetyGraphicsApp()
 
 After opening the app, you will typically follow the workflow below. In short, you will load data (once), tweak settings and view charts (maybe more than once), and then export a snapshot of the charts for other users. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png" width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png" width="80%">
 
 This workflow lines up with the items in the toolbar for the App.
 
-<img src="https://user-images.githubusercontent.com/3680095/51495225-794ad200-1d70-11e9-9b1b-9c602dac27a1.png"  width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51495225-794ad200-1d70-11e9-9b1b-9c602dac27a1.png"  width="80%">
 
 More information about each step in the process is shown below.
 
@@ -25,7 +25,7 @@ More information about each step in the process is shown below.
 
 When you open the app, you are taken to the Data Tab with "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
-<img src="https://user-images.githubusercontent.com/3680095/51489521-6b3f8600-1d5d-11e9-907a-1fce165edad9.png"  width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51489521-6b3f8600-1d5d-11e9-907a-1fce165edad9.png"  width="80%">
 
 To load your own data, simply click the browse button and select a `.csv` or `.sas7bdat` data set. Once the file is loaded, select it in the list at the bottom of the "Data Upload Panel". Once selected, the "Data Preview" panel will update automatically (along with the Settings and Chart tabs). 
 
@@ -35,7 +35,7 @@ The charts in the safetyGraphics app are specifically designed for clinical tria
 
 After loading your data, navigate to the Settings tab to customize the behavior of the charts. This tab includes panels for different types of chart settings.  For example, the "Data Mapping" panel (shown below for the "Example Data" ADaM data set) can be used to specify the column that contains the unique subject ID, and on the more general "Appearance Settings" panel, there is an option to specify a warning message to be displayed when the chart loads. You can hover the mouse over any setting label to get more details. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51495648-f1fe5e00-1d71-11e9-97e6-939ef6d08a9b.png"  width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51495648-f1fe5e00-1d71-11e9-97e6-939ef6d08a9b.png"  width="80%">
 
 When possible, items on the settings tab are pre-populated based on the data standard of the selected data set. See the Case Studies below for more details regarding working with non-standard data and adding customizations to the charts. 
 
@@ -44,13 +44,13 @@ When possible, items on the settings tab are pre-populated based on the data sta
 Once the settings configuration is complete and a green check is shown in the navigation bar, navigate to the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. 
 More details about chart functionality will be documented in separate vignettes.  
 
-<img src="https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png"  width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png"  width="80%">
 
 ## Export Results
 
 Finally, click the "Export Chart" button in the upper right corner to create a standalone copy of the chart using the current configuration. The export functionality combines the data, code, and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="80%"">
 
 # Case Study #1 - Mapping Non-Standard data
 
@@ -91,13 +91,13 @@ safetyGraphicsApp()
 
 Use the "Browse.." button on the data upload section of the data tab to load a non-standard data set. We'll use the `.csv` saved [here](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safetyGraphics/raw/master/inst/eDISH_app/tests/partialSDTM.csv), but the process is similar for other data sets. Notice that once the data is loaded, the app will detect whether the data matches one of those pre-loaded standards, and a note is added to indicate whether a match is found. Our sample data is a partial match for the SDTM standard. Once you select the newly loaded data set, the app should look like the screen capture below. Note the red x's in the toolbar indicating that user customization is needed.
 
-<img src="https://user-images.githubusercontent.com/3680095/51546853-e7979f00-1e19-11e9-8152-c24f3da36846.png"  width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51546853-e7979f00-1e19-11e9-8152-c24f3da36846.png"  width="80%">
 
 ### 3. Select Columns
 
 Next, click the "Settings" tab (with the red x) in the nav bar at the top of the page. The page should look something like this: 
 
-<img src="https://user-images.githubusercontent.com/3680095/51547012-3e04dd80-1e1a-11e9-97c5-0b552e04690c.png"  width="60%" height="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51547012-3e04dd80-1e1a-11e9-97c5-0b552e04690c.png"  width="80%">
 
 Behind the scenes, a validation process is run to check if the selected settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab - you can hover the mouse over the status to get more details. 
 
@@ -111,7 +111,7 @@ As you might've guessed from the empty select box, the check failed because no v
 
 Now select LBTEST for Measure Column and LBDY for the Study Day Column option. Your setting page should look something like this:
 
-<img src="https://user-images.githubusercontent.com/3680095/51569187-8b9c3d00-1e50-11e9-830d-cb605ab758b5.png" width="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51569187-8b9c3d00-1e50-11e9-830d-cb605ab758b5.png" width="80%">
 
 Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed that there were no options available for these inputs when the page loaded. This is because these options are field level data that depend on the Measure Column option. Once you selected a Measure Column, the options for these inputs were populated using the unique values found in that data column. To fill them in, just type the first few letters of lab in the text box. For example, type "Alan" for the Alanine Aminotransferase value input and select the correct option. 
 
@@ -119,13 +119,13 @@ Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed
 
 Repeat the process for the other 3 "value" inputs and viola, the red x changes to a green check, and our chart is ready. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51569331-e897f300-1e50-11e9-9014-0fd3b0dee92d.png" width="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51569331-e897f300-1e50-11e9-9014-0fd3b0dee92d.png" width="80%">
 
 ### 4. View Chart
 
 Now that we've got the data mapping complete, just click the Chart tab in the header to see the navigation bar at the top of the page. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51569449-3f9dc800-1e51-11e9-8594-6262358ac79f.png" width="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51569449-3f9dc800-1e51-11e9-8594-6262358ac79f.png" width="80%">
 
 The chart has lots of useful interactive features built in, but we'll cover those in a separate vignette. 
 
@@ -135,7 +135,7 @@ To export the chart, click the "Export Chart" button in the upper right hand cor
 
 Open the downloaded file in a new tab in your browser and you'll see two tabs. The "Chart" tab, will be identical to the chart shown above, with all of your customizations intact. The "Info" tab, shown below, has a brief description of the safetyGraphics package and source code that you can use to recreate the chart in R.
 
-<img src="https://user-images.githubusercontent.com/3680095/51569925-98219500-1e52-11e9-9992-0955ebef9bf4.png" width="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51569925-98219500-1e52-11e9-9992-0955ebef9bf4.png" width="80%">
 
 The html file contains all of the data and code for the chart and is easy to share. Just send the file to the person you're sharing with, and tell them to open it in their web browser (just double-click the file) - they don't even need R. 
 
@@ -177,7 +177,7 @@ The `SafetyGraphics` eDish chart offers native support for data-driven groups an
 
 Click the charts tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
 
-<img src="https://user-images.githubusercontent.com/3680095/51570671-83de9780-1e54-11e9-8c32-74e2bec1e8b5.png" width="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51570671-83de9780-1e54-11e9-8c32-74e2bec1e8b5.png" width="80%">
 
 A word of warning - both grouping and filtering works best using categorical variables with a relatively small number of groups (less than 10 or so). With that said, there is no official limit on the number of unique values to include in a group or filter, so if you followed the example above but chose "AGE" (with over a dozen unique integer values) instead of "AGEGR1" (with 3 categorical levels), you might not love the functionality in the chart. Fortunately, it's easy to go back and update the chart to use the categorized variable instead - just go back to the settings tab and update the corresponding setting. 
 
@@ -189,7 +189,7 @@ You can also use the settings page to identify important values in the data. For
 
 In the eDish chart, adding a baseline flag enables the users to view a baseline-adjusted version of the chart. Click the chart tab, and then change the "Display Type" control to "Baseline Adjusted (mDish)". 
 
-<img src="https://user-images.githubusercontent.com/3680095/51571827-251b1d00-1e58-11e9-8364-0434c17fd2c1.png" width="60%">
+<img src="https://user-images.githubusercontent.com/3680095/51571827-251b1d00-1e58-11e9-8364-0434c17fd2c1.png" width="80%">
 
 We're following ADaM conventions and using "flag" columns ending in "FL" and "Y" values for the configuration here, but any column/value combination is allowed. For example, you could use study day 0 to define baseline by setting baseline column to "ADY" and baseline value to "0". 
 
