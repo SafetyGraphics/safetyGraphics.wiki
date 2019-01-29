@@ -13,7 +13,7 @@ safetyGraphicsApp()
 
 After opening the app, you will typically follow the workflow below. In short, you will load data (once), tweak settings and view charts (maybe more than once), and then export a snapshot of the charts for other users. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png" width="80%">
+<img src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png" width="80%" >
 
 This workflow lines up with the items in the toolbar for the App.
 
@@ -25,11 +25,11 @@ More information about each step in the process is shown below.
 
 When you open the app, you are taken to the Data Tab with "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
-<img src="https://user-images.githubusercontent.com/3680095/51489521-6b3f8600-1d5d-11e9-907a-1fce165edad9.png"  width="80%">
+<img src="https://user-images.githubusercontent.com/3680095/51935405-ae7fa180-23ba-11e9-9c5b-a0e5f5202a93.png"  width="80%">
 
 To load your own data, simply click the browse button and select a `.csv` or `.sas7bdat` data set. Once the file is loaded, select it in the list at the bottom of the "Data Upload Panel". Once selected, the "Data Preview" panel will update automatically (along with the Settings and Chart tabs). 
 
-The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/system/files/members/standard/foundational/adam/analysis_data_model_v2.1.pdf) - are pre-loaded in the application. As described below, the app can automatically generate charts for data sets using these standards; other data sets require some user configuration.  
+The charts in the safetyGraphics app are specifically designed for clinical trial safety monitoring, and require laboratory datasets that contain one row per participant per time point per measure. Data mappings for two common [CDISC](https://www.cdisc.org/) data standards - [SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/standards/foundational/adam) - are pre-loaded in the application. As described below, the app can automatically generate charts for data sets using these standards; other data sets require some user configuration.  
 
 ## Update Settings
 
@@ -50,27 +50,27 @@ More details about chart functionality will be documented in separate vignettes.
 
 Finally, click the "Export Chart" button in the upper right corner to create a standalone copy of the chart using the current configuration. The export functionality combines the data, code, and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="80%"">
+<img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="80%">
 
 # Case Study #1 - Mapping Non-Standard data
 
 ## Overview
 
-When a new data file is loaded, the app will detect whether the dataset is formatted according to AdAM or SDTM data standards.  If the uploaded dataset matches one of these standards, the settings tab will be pre-populated accordingly, and little or no custom user customization will be needed to generate a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
+When a new data file is loaded, the app will detect whether the dataset is formatted according to ADaM or SDTM data standards.  If the uploaded dataset matches one of these standards, the settings tab will be pre-populated accordingly, and little or no custom user customization will be needed to generate a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
 
 - The data must have one record per participant per timepoint per lab test. That is, the data should be long, not wide.
 - The data must have columns for: 
-  - Unique Subject Identifier (ID Column)
-  - Name of Measure or Test (Measure Column)
-  - Numeric finding or result (Value Column)
-  - Numeric upper limit of normal for the test
-  - Numeric lower limit of normal for the test
-  - Numeric study day
+    - Unique Subject Identifier (ID Column)
+    - Name of Measure or Test (Measure Column)
+    - Numeric finding or result (Value Column)
+    - Numeric upper limit of normal for the test
+    - Numeric lower limit of normal for the test
+    - Numeric study day
 - The following values must be present in the column corresponding to Measure or Test:
-  - Aminotransferase, alanine (ALT)
-  - Aminotransferase, aspartate (AST)
-  - Alkaline phosphatase (ALP)
-  - Total Bilirubin
+    - Aminotransferase, alanine (ALT)
+    - Aminotransferase, aspartate (AST)
+    - Alkaline phosphatase (ALP)
+    - Total Bilirubin
 
 The app also supports data sets that partially match the pre-loaded data standards. The step-by-step instructions below outline how to create a chart for one such data set. 
  
@@ -91,13 +91,13 @@ safetyGraphicsApp()
 
 Use the "Browse.." button on the data upload section of the data tab to load a non-standard data set. We'll use the `.csv` saved [here](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safetyGraphics/raw/master/inst/eDISH_app/tests/partialSDTM.csv), but the process is similar for other data sets. Notice that once the data is loaded, the app will detect whether the data matches one of those pre-loaded standards, and a note is added to indicate whether a match is found. Our sample data is a partial match for the SDTM standard. Once you select the newly loaded data set, the app should look like the screen capture below. Note the red x's in the toolbar indicating that user customization is needed.
 
-<img src="https://user-images.githubusercontent.com/3680095/51546853-e7979f00-1e19-11e9-8152-c24f3da36846.png"  width="80%">
+<img src="https://user-images.githubusercontent.com/3680095/51935406-ae7fa180-23ba-11e9-9708-bdaf46cde892.png"  width="80%">
 
 ### 3. Select Columns
 
 Next, click the "Settings" tab (with the red x) in the nav bar at the top of the page. The page should look something like this: 
 
-<img src="https://user-images.githubusercontent.com/3680095/51547012-3e04dd80-1e1a-11e9-97c5-0b552e04690c.png"  width="80%">
+<img src="https://user-images.githubusercontent.com/3680095/51935407-ae7fa180-23ba-11e9-8d04-7a077329d8f5.png"  width="80%">
 
 Behind the scenes, a validation process is run to check if the selected settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab - you can hover the mouse over the status to get more details. 
 
@@ -111,7 +111,7 @@ As you might've guessed from the empty select box, the check failed because no v
 
 Now select LBTEST for Measure Column and LBDY for the Study Day Column option. Your setting page should look something like this:
 
-<img src="https://user-images.githubusercontent.com/3680095/51569187-8b9c3d00-1e50-11e9-830d-cb605ab758b5.png" width="80%">
+<img src="https://user-images.githubusercontent.com/3680095/51935408-af183800-23ba-11e9-8aef-284efa1ee83a.png" width="80%">
 
 Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed that there were no options available for these inputs when the page loaded. This is because these options are field level data that depend on the Measure Column option. Once you selected a Measure Column, the options for these inputs were populated using the unique values found in that data column. To fill them in, just type the first few letters of lab in the text box. For example, type "Alan" for the Alanine Aminotransferase value input and select the correct option. 
 
@@ -119,7 +119,7 @@ Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed
 
 Repeat the process for the other 3 "value" inputs and viola, the red x changes to a green check, and our chart is ready. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51569331-e897f300-1e50-11e9-9014-0fd3b0dee92d.png" width="80%">
+<img src="https://user-images.githubusercontent.com/3680095/51935409-af183800-23ba-11e9-8d56-7a0e49ce553a.png" width="80%">
 
 ### 4. View Chart
 
@@ -177,7 +177,7 @@ The `SafetyGraphics` eDish chart offers native support for data-driven groups an
 
 Click the charts tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
 
-<img src="https://user-images.githubusercontent.com/3680095/51570671-83de9780-1e54-11e9-8c32-74e2bec1e8b5.png" width="80%">
+<img src="https://user-images.githubusercontent.com/3680095/51935411-afb0ce80-23ba-11e9-85e5-accf13d37101.png" width="80%">
 
 A word of warning - both grouping and filtering works best using categorical variables with a relatively small number of groups (less than 10 or so). With that said, there is no official limit on the number of unique values to include in a group or filter, so if you followed the example above but chose "AGE" (with over a dozen unique integer values) instead of "AGEGR1" (with 3 categorical levels), you might not love the functionality in the chart. Fortunately, it's easy to go back and update the chart to use the categorized variable instead - just go back to the settings tab and update the corresponding setting. 
 
@@ -196,4 +196,3 @@ We're following ADaM conventions and using "flag" columns ending in "FL" and "Y"
 ### Summary
 
 This case study shows how to add some basic customizations to your eDish chart with a few clicks in the shiny application. Note that not all customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?eDISH`) or even by looking at the documentation for the underlying [safety-eDish github repo](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safety-eDISH) javascript library.  
-
