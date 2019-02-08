@@ -4,7 +4,7 @@ The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface
 
 ```
 #Code to initialize shiny application
-devtools::install_github("ASA-DIA-InteractiveSafetyGraphics/safetyGraphics") 
+install.packages("safetyGraphics") 
 library("safetyGraphics") 
 safetyGraphicsApp()
 ```
