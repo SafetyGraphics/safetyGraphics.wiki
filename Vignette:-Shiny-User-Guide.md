@@ -4,7 +4,7 @@ The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface
 
 ```
 #Code to initialize shiny application
-install.packages("safetyGraphics")  #requires R v1.5.0 or later!
+install.packages("safetyGraphics")  #requires R v3.5.0 or later!
 library("safetyGraphics") 
 safetyGraphicsApp()
 ```
