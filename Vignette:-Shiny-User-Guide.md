@@ -82,7 +82,7 @@ Paste the following code into RStudio:
 
 ```
 #Code to initialize shiny application
-devtools::install_github("ASA-DIA-InteractiveSafetyGraphics/safetyGraphics") 
+install.packages("safetyGraphics") 
 library("safetyGraphics") 
 safetyGraphicsApp()
 ```
@@ -162,7 +162,7 @@ Just paste this code in to RStudio:
 
 ```
 #Code to initialize shiny application
-devtools::install_github("ASA-DIA-InteractiveSafetyGraphics/safetyGraphics") 
+install.packages("safetyGraphics") 
 library("safetyGraphics") 
 safetyGraphicsApp()
 ```
