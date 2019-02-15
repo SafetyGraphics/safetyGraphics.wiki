@@ -9,6 +9,17 @@ library("safetyGraphics")
 safetyGraphicsApp()
 ```
 
+Or load the latest development release with `devtools`: 
+
+```
+install.packages("devtools")
+library("devtools")
+devtools::install_github("ASA-DIA-InteractiveSafetyGraphics/safetyGraphics")
+library("safetyGraphics") 
+safetyGraphicsApp()
+```
+
+
 # Typical Workflow
 
 After opening the app, you will typically follow the workflow below. In short, you will load data (once), tweak settings and view charts (maybe more than once), and then export a snapshot of the charts for other users. 
