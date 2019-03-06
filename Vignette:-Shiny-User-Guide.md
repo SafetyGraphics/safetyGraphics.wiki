@@ -1,15 +1,18 @@
 # Overview
 
-The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface to create shareable safety graphics for any study. You can run the app in your local R session using the code below, or visit a hosted version [here](https://becca-krouse.shinyapps.io/safetyGraphicsApp/).
+The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface to create shareable safety graphics for any study. 
+
+# Starting the Shiny App
+
+After opening RStudio and making sure you are running R version 3.5 or higher, the application can be started with just a few lines of code. In general, you'll want to load the latest stable release from CRAN: 
 
 ```
-#Code to initialize shiny application
-install.packages("safetyGraphics")  #requires R v3.5.0 or later!
+install.packages("safetyGraphics") 
 library("safetyGraphics") 
 safetyGraphicsApp()
 ```
 
-Or load the latest development release with `devtools`: 
+To load the latest development release from GitHub with `devtools`: 
 
 ```
 install.packages("devtools")
@@ -19,6 +22,14 @@ library("safetyGraphics")
 safetyGraphicsApp()
 ```
 
+## Loading Large Files
+
+By default, Shiny only allows users to load files less than 5mb. If you want to load a larger file, run this code before opening the app:
+
+```
+maxFileSize<-100 #Update 100 desired max file size in megabytes
+options(shiny.maxRequestSize=(maxFileSize*1024^2))  
+```
 
 # Typical Workflow
 
