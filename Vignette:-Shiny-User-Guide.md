@@ -17,7 +17,7 @@ To load the latest development release from GitHub with `devtools`:
 ```
 install.packages("devtools")
 library("devtools")
-devtools::install_github("ASA-DIA-InteractiveSafetyGraphics/safetyGraphics")
+devtools::install_github("SafetyGraphics/safetyGraphics")
 library("safetyGraphics") 
 safetyGraphicsApp()
 ```
