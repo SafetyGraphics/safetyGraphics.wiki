@@ -1,4 +1,4 @@
-# Part 1 - default data
+# Part 1 - Default Data
 
 1. Open the app - Confirm that the example data loads and is assigned the ADaM data standard. Confirm that the data preview is shown.
 2. Check to the Settings Tab - Confirm that settings sections are shown and can be hidden/shown using toggles in upper right. Confirm that green checks are shown next to most settings in the Data Mappings page (and no Red Xs are shown)
