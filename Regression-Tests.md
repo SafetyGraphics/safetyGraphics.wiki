@@ -20,4 +20,5 @@
 # Part 2 - Imported Data
 
 1. Load 4 .csv data files from [here](https://github.com/SafetyGraphics/SafetyGraphics.github.io/tree/master/pilot)
-2. Fill in the required settings (with red x's) for each data set, and confirm that charts render as expected 
+2. Confirm that the proper data standard is detected
+3. Fill in the required settings (with red x's) for each data set, and confirm that charts render as expected 
