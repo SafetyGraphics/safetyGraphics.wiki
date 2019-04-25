@@ -1,10 +1,13 @@
 To add a new chart: 
 
-1. Create a widget in the `inst/folder`
+1. Make a new branch
+2. Create a widget in the `inst/folder`
    - Document requirements for the widget
-   - Is there a way to import widgets from other repos? 
-2. Save a shell settings object in `generateSettings()`
-3. Update `data/settingsMetadata` 
-   - add a column with the widgets name, and mark TRUE/FALSE for settings that apply or not. 
-   - add rows for new settings
-4. Other stuff needed? Updates to App? 
+3. Update metadata
+   - Add a row for the new chart to `data-raw/chartsMetadata.csv`
+   - Add rows for new settings to `data-raw/settingsMetadata.csv` 
+   - Add defaults for new settings in `data-raw/generateSettingsMetadataDefaults.R` and re-run the file
+   - Add rows for new settings in `data-raw/settingsMetadataCharts.csv` and add a column for the new chart. 
+   - If needed, add rows for new the data standard mappings in `data_raw/standardsMetaData.csv`
+   - Run `data-raw/csv_to_rda.R` to save the files to `data/`
+4. Rebuild the repo, test out the new chart and make a PR
