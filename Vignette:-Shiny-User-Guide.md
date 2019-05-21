@@ -55,7 +55,7 @@ The charts in the safetyGraphics app are specifically designed for clinical tria
 
 ## Update Settings
 
-After loading your data, navigate to the Settings tab to customize the behavior of the charts. This tab includes panels for different types of chart settings.  For example, the "Data Mapping" panel (shown below for the "Example Data" ADaM data set) can be used to specify the column that contains the unique subject ID, and on the more general "Appearance Settings" panel, there is an option to specify a warning message to be displayed when the chart loads. You can hover the mouse over any setting label to get more details. 
+After loading your data, navigate to the Settings tab to customize the behavior of the charts. This tab includes a Charts panel for selecting the charts you want to visualize and other panels for different types of chart settings. For example, the "Data Mappings" panel (shown below for the "Example Data" ADaM data set) can be used to specify the column that contains the unique subject ID, and on the more general "Appearance Settings" panel, there is an option to specify a warning message to be displayed when the chart loads. You can hover the mouse over any setting label to get more details. The small numbers to the right of the settings labels indicate the number of charts that use the relevant setting. Mousing over them presents a list of these charts. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51495648-f1fe5e00-1d71-11e9-97e6-939ef6d08a9b.png"  width="80%">
 
@@ -63,14 +63,14 @@ When possible, items on the settings tab are pre-populated based on the data sta
 
 ## View Chart
 
-Once the settings configuration is complete and a green check is shown in the navigation bar, navigate to the chart tab to view the chart. The chart tab updates automatically when settings are changed or new data is loaded. 
+Once the settings configuration is complete, click on the Charts tab to view a drop-down of the available charts. A green check will display by charts that are ready to be visualized and a red X will indicate that settings need to be changed in order to render the chart. Simply click one of the options to view it. The chart tab updates automatically when settings are changed or new data is loaded. 
 More details about chart functionality will be documented in separate vignettes.  
 
 <img src="https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png"  width="80%">
 
 ## Export Results
 
-Finally, click the "Export Chart" button in the upper right corner to create a standalone copy of the chart using the current configuration. The export functionality combines the data, code, and settings for the chart in to a single file. In addition to the chart itself, the export includes a summary of the tool, and code to recreate the customized chart in R. 
+Navigate to the Reports tab to choose reports for export and click the "Export Chart(s)" button at the bottom to create a standalone copy of the charts using the current configuration. The export functionality combines the data, code, and settings for the charts in to a single file. In addition to the charts themselves, the export includes a summary of the tool, and code to recreate the customized charts in R. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="80%">
 
@@ -78,7 +78,7 @@ Finally, click the "Export Chart" button in the upper right corner to create a s
 
 ## Overview
 
-When a new data file is loaded, the app will detect whether the dataset is formatted according to ADaM or SDTM data standards.  If the uploaded dataset matches one of these standards, the settings tab will be pre-populated accordingly, and little or no custom user customization will be needed to generate a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The only firm data requirements for the eDish chart are:
+When a new data file is loaded, the app will detect whether the dataset is formatted according to ADaM or SDTM data standards.  If the uploaded dataset matches one of these standards, the settings tab will be pre-populated accordingly, and little or no custom user customization will be needed to generate a basic chart. However, no data standard is strictly required; the app also works with data in other formats. The specific data columns required varies between charts. For example, the only firm data requirements for the Hepatic Explorer chart are:
 
 - The data must have one record per participant per timepoint per lab test. That is, the data should be long, not wide.
 - The data must have columns for: 
@@ -111,19 +111,19 @@ safetyGraphicsApp()
 
 ### 2. Load Data
 
-Use the "Browse.." button on the data upload section of the data tab to load a non-standard data set. We'll use the `.csv` saved [here](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safetyGraphics/raw/master/inst/eDISH_app/tests/partialSDTM.csv), but the process is similar for other data sets. Notice that once the data is loaded, the app will detect whether the data matches one of those pre-loaded standards, and a note is added to indicate whether a match is found. Our sample data is a partial match for the SDTM standard. Once you select the newly loaded data set, the app should look like the screen capture below. Note the red x's in the toolbar indicating that user customization is needed.
+Use the "Browse.." button on the data upload section of the data tab to load a non-standard data set. We'll use the `.csv` saved [here](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safetyGraphics/raw/master/inst/eDISH_app/tests/partialSDTM.csv), but the process is similar for other data sets. Notice that once the data is loaded, the app will detect whether the data matches one of those pre-loaded standards, and a note is added to indicate whether a match is found. Our sample data is a partial match for the SDTM standard. Once you select the newly loaded data set, the app should look like the screen capture below. Click on the Charts tab and note the red X's in the drop-down indicating that user customization is needed.
 
 <img src="https://user-images.githubusercontent.com/3680095/51935406-ae7fa180-23ba-11e9-9708-bdaf46cde892.png"  width="80%">
 
 ### 3. Select Columns
 
-Next, click the "Settings" tab (with the red x) in the nav bar at the top of the page. The page should look something like this: 
+Next, click the "Settings" tab in the nav bar at the top of the page. The page should look something like this: 
 
 <img src="https://user-images.githubusercontent.com/3680095/51935407-ae7fa180-23ba-11e9-8d04-7a077329d8f5.png"  width="80%">
 
-Behind the scenes, a validation process is run to check if the selected settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the settings tab - you can hover the mouse over the status to get more details. 
+Behind the scenes, a validation process is run to check if the selected settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the Settings tab - you can hover the mouse over the status to get more details. 
 
-As you can see, we've got several invalid settings with red status messages. To make a long story short, we now need to go through and update each invalid setting and turn its status message in to a green "ok". Once all of the individual settings are valid, the red Xs in the toolbar will turn to green checks, and the chart will be created. Let's hover over the first red error message to see the detailed description of the failed check: 
+As you can see, we've got several invalid settings with red status messages. We now need to go through and update each invalid setting and turn its status message in to a green "ok". Once all of the individual settings are valid, the red Xs in the Charts drop-down will turn to green checks, and the chart will be created. Let's hover over the first red error message to see the detailed description of the failed check: 
 
 <img src="https://user-images.githubusercontent.com/3680095/51568477-b1284700-1e4e-11e9-881d-89b6f443c4fa.png" width="30%">
 
@@ -139,13 +139,13 @@ Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed
 
 <img src="https://user-images.githubusercontent.com/3680095/51569266-bbe3db80-1e50-11e9-8b5f-ff6a06ad73b7.png" width="30%">
 
-Repeat the process for the other 3 "value" inputs and viola, the red x changes to a green check, and our chart is ready. 
+Repeat the process for the other 3 "value" inputs and viola, the red x changes to a green check, and the Hepatic Explorer chart is ready. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51935409-af183800-23ba-11e9-8d56-7a0e49ce553a.png" width="80%">
 
 ### 4. View Chart
 
-Now that we've got the data mapping complete, just click the Chart tab in the header to see the navigation bar at the top of the page. 
+Now that we've got the data mapping complete, just select "Hepatic Explorer" from the Chart tab drop-down. 
 
 <img src="https://user-images.githubusercontent.com/3680095/51569449-3f9dc800-1e51-11e9-8594-6262358ac79f.png" width="80%">
 
@@ -153,13 +153,13 @@ The chart has lots of useful interactive features built in, but we'll cover thos
 
 ### 5. Export Chart
 
-To export the chart, click the "Export Chart" button in the upper right hand corner of the page. Your chart, saved as an `.html` file, will be downloaded to your machine. 
+To export the chart, click the Reports Tab, make sure that the Hepatic Explorer has a check by it, and click the "Export Chart(s)" button. Your chart, along with the other valid charts, will be saved in an `.html` file and downloaded to your machine. 
 
-Open the downloaded file in a new tab in your browser and you'll see two tabs. The "Chart" tab, will be identical to the chart shown above, with all of your customizations intact. The "Info" tab, shown below, has a brief description of the safetyGraphics package and source code that you can use to recreate the chart in R.
+Open the downloaded file in a new tab in your browser and you'll see tabs for each of the charts and an "Info" tab. The Hepatic Explorer tab will be identical to the chart shown above, with all of your customizations intact. The "Info" tab, shown below, has a brief description of the safetyGraphics package and source code that you can use to recreate the charts in R.
 
 <img src="https://user-images.githubusercontent.com/3680095/51569925-98219500-1e52-11e9-9992-0955ebef9bf4.png" width="80%">
 
-The html file contains all of the data and code for the chart and is easy to share. Just send the file to the person you're sharing with, and tell them to open it in their web browser (just double-click the file) - they don't even need R. 
+The html file contains all of the data and code for the chartw and is easy to share. Just send the file to the person you're sharing with, and tell them to open it in their web browser (just double-click the file) - they don't even need R. 
 
 ## Summary 
 
@@ -169,7 +169,7 @@ This case study shows how to create a shareable chart created using custom setti
 
 ## Overview
 
-Only the most basic settings used by the `safetyGraphics` displays are populated by default, but users can also add a wide variety of additional customization. We'll walk through a few common customizations for the eDish chart in this case study including:
+Only the most basic settings used by the `safetyGraphics` displays are populated by default, but users can also add a wide variety of additional customization. We'll walk through a few common customizations for the Hepatic Explorer chart in this case study including:
 
 - Adding grouping variables
 - Adding filter variables
@@ -193,11 +193,11 @@ We'll use the pre-loaded example data for this case study, so there is no need t
 
 ### 2. Add Filters and Groups
 
-The `SafetyGraphics` eDish chart offers native support for data-driven groups and filtering. Any data column can be used to add filter and grouping controls to the chart. One common use case is to add grouping by treatment arm and filtering by site, race and sex. All of this can be done with just a few clicks. As you might have guessed, you just update the "Filter columns" and "Group columns" inputs as shown:
+The `SafetyGraphics` Hepatic Explorer chart offers native support for data-driven groups and filtering. Any data column can be used to add filter and grouping controls to the chart. One common use case is to add grouping by treatment arm and filtering by site, race and sex. All of this can be done with just a few clicks. As you might have guessed, you just update the "Filter columns" and "Group columns" inputs as shown:
 
 <img src="https://user-images.githubusercontent.com/3680095/51570389-c489e100-1e53-11e9-8286-822083d96588.png" width="30%">
 
-Click the charts tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
+Select "Hepatic Explorer from the Charts drop-down tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
 
 <img src="https://user-images.githubusercontent.com/3680095/51935411-afb0ce80-23ba-11e9-85e5-accf13d37101.png" width="80%">
 
@@ -205,11 +205,11 @@ A word of warning - both grouping and filtering works best using categorical var
 
 ### 3. Flag Rows of Special Interest
 
-You can also use the settings page to identify important values in the data. For the eDish chart, you can flag baseline values (using the "Baseline column" and "Baseline values" inputs) and values included in the analysis population (using "Analysis Flag column" and "Analysis Flag values" inputs). In both cases, you need to choose the "column" first, and then choose 1 or more corresponding "values".  Here are some suggested settings using our sample data: 
+You can also use the settings page to identify important values in the data. For the Hepatic Explorer chart, you can flag baseline values (using the "Baseline column" and "Baseline values" inputs) and values included in the analysis population (using "Analysis Flag column" and "Analysis Flag values" inputs). In both cases, you need to choose the "column" first, and then choose 1 or more corresponding "values".  Here are some suggested settings using our sample data: 
 
 <img src="https://user-images.githubusercontent.com/3680095/51571343-ca34f600-1e56-11e9-986c-b6531df7a0bd.png" width="30%">
 
-In the eDish chart, adding a baseline flag enables the users to view a baseline-adjusted version of the chart. Click the chart tab, and then change the "Display Type" control to "Baseline Adjusted (mDish)". 
+In the Hepatic Explorer chart, adding a baseline flag enables the users to view a baseline-adjusted version of the chart. Click the chart tab, and then change the "Display Type" control to "Baseline Adjusted (mDish)". 
 
 <img src="https://user-images.githubusercontent.com/3680095/51571827-251b1d00-1e58-11e9-8364-0434c17fd2c1.png" width="80%">
 
@@ -217,4 +217,4 @@ We're following ADaM conventions and using "flag" columns ending in "FL" and "Y"
 
 ### Summary
 
-This case study shows how to add some basic customizations to your eDish chart with a few clicks in the shiny application. Note that not all customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?eDISH`) or even by looking at the documentation for the underlying [safety-eDish github repo](https://github.com/ASA-DIA-InteractiveSafetyGraphics/safety-eDISH) javascript library.  
+This case study shows how to add some basic customizations to your Hepatic Explorer chart with a few clicks in the shiny application. Note that not all customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?hep_explorer`) or even by looking at the documentation for the underlying [hep-explorer github repo](https://github.com/SafetyGraphics/hep-explorer) javascript library.  
