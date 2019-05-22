@@ -66,7 +66,7 @@ When possible, items on the settings tab are pre-populated based on the data sta
 Once the settings configuration is complete, click on the Charts tab to view a drop-down of the available charts. A green check will display by charts that are ready to be visualized and a red X will indicate that settings need to be changed in order to render the chart. Simply click one of the options to view it. The chart tab updates automatically when settings are changed or new data is loaded. 
 More details about chart functionality will be documented in separate vignettes.  
 
-<img src="https://user-images.githubusercontent.com/3680095/51504626-c8a3f900-1d96-11e9-91d5-3641378844f1.png"  width="80%">
+<img src="https://user-images.githubusercontent.com/26064686/58194187-da3cd500-7c92-11e9-8067-76df1987e256.png"  width="90%">
 
 ## Export Results
 
