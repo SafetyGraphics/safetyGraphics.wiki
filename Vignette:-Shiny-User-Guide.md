@@ -195,7 +195,7 @@ We'll use the pre-loaded example data for this case study, so there is no need t
 
 The `SafetyGraphics` Hepatic Explorer chart offers native support for data-driven groups and filtering. Any data column can be used to add filter and grouping controls to the chart. One common use case is to add grouping by treatment arm and filtering by site, race and sex. All of this can be done with just a few clicks. As you might have guessed, you just update the "Filter columns" and "Group columns" inputs as shown:
 
-<img src="https://user-images.githubusercontent.com/26064686/58197132-9d281100-7c99-11e9-8608-49ce299e0013.png" width="60%">
+<img src="https://user-images.githubusercontent.com/26064686/58197132-9d281100-7c99-11e9-8608-49ce299e0013.png" width="45%">
 
 Select "Hepatic Explorer from the Charts drop-down tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
 
@@ -207,7 +207,7 @@ A word of warning - both grouping and filtering works best using categorical var
 
 You can also use the settings page to identify important values in the data. For the Hepatic Explorer chart, you can flag baseline values (using the "Baseline column" and "Baseline values" inputs) and values included in the analysis population (using "Analysis Flag column" and "Analysis Flag values" inputs). In both cases, you need to choose the "column" first, and then choose 1 or more corresponding "values".  Here are some suggested settings using our sample data: 
 
-<img src="https://user-images.githubusercontent.com/26064686/58197404-2dfeec80-7c9a-11e9-8ddf-62bc0af6577b.png" width="60%">
+<img src="https://user-images.githubusercontent.com/26064686/58197404-2dfeec80-7c9a-11e9-8ddf-62bc0af6577b.png" width="70%">
 
 In the Hepatic Explorer chart, adding a baseline flag enables the users to view a baseline-adjusted version of the chart. Click the chart tab, and then change the "Display Type" control to "Baseline Adjusted (mDish)". 
 
