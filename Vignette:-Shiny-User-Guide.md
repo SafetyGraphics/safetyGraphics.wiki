@@ -45,7 +45,7 @@ More information about each step in the process is shown below.
 
 ## Load Data
 
-When you open the app, you are taken to the Data Tab with "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
+When you open the app, you are taken to the Home Tab which contains some general information about the app and links to helpful documentation. Click on the Data Tab and you should see the "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
 <img src="https://user-images.githubusercontent.com/26064686/58193289-a9f43700-7c90-11e9-8bdf-c94d07e995ae.png"  width="80%">
 
