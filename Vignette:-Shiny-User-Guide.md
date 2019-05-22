@@ -158,7 +158,7 @@ Open the downloaded file in a new tab in your browser and you'll see tabs for ea
 
 <img src="https://user-images.githubusercontent.com/26064686/58196926-4c181d00-7c99-11e9-940d-e264081694a8.png" width="90%">
 
-The html file contains all of the data and code for the chartw and is easy to share. Just send the file to the person you're sharing with, and tell them to open it in their web browser (just double-click the file) - they don't even need R. 
+The html file contains all of the data and code for the charts and is easy to share. Just send the file to the person you're sharing with, and tell them to open it in their web browser (just double-click the file) - they don't even need R. 
 
 ## Summary 
 
@@ -216,4 +216,4 @@ We're following ADaM conventions and using "flag" columns ending in "FL" and "Y"
 
 ### Summary
 
-This case study shows how to add some basic customizations to your Hepatic Explorer chart with a few clicks in the shiny application. Note that not all customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?hep_explorer`) or even by looking at the documentation for the underlying [hep-explorer github repo](https://github.com/SafetyGraphics/hep-explorer) javascript library.  
+This case study shows how to add some basic customizations to your Hepatic Explorer chart with a few clicks in the shiny application. Note that not all customizations are available in the shiny app. You can access more granular settings using the `htmlwidget` that creates the chart (e.g. see `?chartRenderer`) or even by looking at the documentation for the underlying [hep-explorer github repo](https://github.com/SafetyGraphics/hep-explorer) javascript library.  
