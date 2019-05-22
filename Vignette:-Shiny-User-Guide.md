@@ -195,7 +195,7 @@ We'll use the pre-loaded example data for this case study, so there is no need t
 
 The `SafetyGraphics` Hepatic Explorer chart offers native support for data-driven groups and filtering. Any data column can be used to add filter and grouping controls to the chart. One common use case is to add grouping by treatment arm and filtering by site, race and sex. All of this can be done with just a few clicks. As you might have guessed, you just update the "Filter columns" and "Group columns" inputs as shown:
 
-<img src="https://user-images.githubusercontent.com/3680095/51570389-c489e100-1e53-11e9-8286-822083d96588.png" width="30%">
+<img src="https://user-images.githubusercontent.com/26064686/58197132-9d281100-7c99-11e9-8608-49ce299e0013.png" width="60%">
 
 Select "Hepatic Explorer from the Charts drop-down tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
 
