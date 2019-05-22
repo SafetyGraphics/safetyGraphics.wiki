@@ -207,11 +207,11 @@ A word of warning - both grouping and filtering works best using categorical var
 
 You can also use the settings page to identify important values in the data. For the Hepatic Explorer chart, you can flag baseline values (using the "Baseline column" and "Baseline values" inputs) and values included in the analysis population (using "Analysis Flag column" and "Analysis Flag values" inputs). In both cases, you need to choose the "column" first, and then choose 1 or more corresponding "values".  Here are some suggested settings using our sample data: 
 
-<img src="https://user-images.githubusercontent.com/3680095/51571343-ca34f600-1e56-11e9-986c-b6531df7a0bd.png" width="30%">
+<img src="https://user-images.githubusercontent.com/26064686/58197404-2dfeec80-7c9a-11e9-8ddf-62bc0af6577b.png" width="60%">
 
 In the Hepatic Explorer chart, adding a baseline flag enables the users to view a baseline-adjusted version of the chart. Click the chart tab, and then change the "Display Type" control to "Baseline Adjusted (mDish)". 
 
-<img src="https://user-images.githubusercontent.com/3680095/51571827-251b1d00-1e58-11e9-8364-0434c17fd2c1.png" width="80%">
+<img src="https://user-images.githubusercontent.com/26064686/58197487-60104e80-7c9a-11e9-8139-6e9f3d709162.png" width="90%">
 
 We're following ADaM conventions and using "flag" columns ending in "FL" and "Y" values for the configuration here, but any column/value combination is allowed. For example, you could use study day 0 to define baseline by setting baseline column to "ADY" and baseline value to "0". 
 
