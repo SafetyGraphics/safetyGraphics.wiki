@@ -129,7 +129,7 @@ As you can see, we've got several invalid settings with red status messages. We 
 
 As you might've guessed from the empty select box, the check failed because no value is specified for the setting. Choosing the measure column is simple. Click the select box to see pre-populated options corresponding to the columns in the data.
 
-<img src="https://user-images.githubusercontent.com/3680095/51504095-d441f080-1d93-11e9-9daf-293a027bd831.png" width="30%">
+<img src="https://user-images.githubusercontent.com/26064686/58195765-b7142480-7c96-11e9-95ea-7848314fe6a3.png" width="30%">
 
 Now select LBTEST for Measure Column and LBDY for the Study Day Column option. Your setting page should look something like this:
 
