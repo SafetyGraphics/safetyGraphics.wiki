@@ -72,7 +72,7 @@ More details about chart functionality will be documented in separate vignettes.
 
 Navigate to the Reports tab to choose reports for export and click the "Export Chart(s)" button at the bottom to create a standalone copy of the charts using the current configuration. The export functionality combines the data, code, and settings for the charts in to a single file. In addition to the charts themselves, the export includes a summary of the tool, and code to recreate the customized charts in R. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51543124-b61ad580-1e11-11e9-8fe2-fe1a67a83583.png"  width="80%">
+<img src="https://user-images.githubusercontent.com/26064686/58194279-1a9c5300-7c93-11e9-8347-b0b0f33be05b.png"  width="90%">
 
 # Case Study #1 - Mapping Non-Standard data
 
