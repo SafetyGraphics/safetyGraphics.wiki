@@ -125,7 +125,7 @@ Behind the scenes, a validation process is run to check if the selected settings
 
 As you can see, we've got several invalid settings with red status messages. We now need to go through and update each invalid setting and turn its status message in to a green "ok". Once all of the individual settings are valid, the red Xs in the Charts drop-down will turn to green checks, and the chart will be created. Let's hover over the first red error message to see the detailed description of the failed check: 
 
-<img src="https://user-images.githubusercontent.com/26064686/58195501-17ef2d00-7c96-11e9-8550-92f63593962b.png" width="50%">
+<img src="https://user-images.githubusercontent.com/26064686/58195501-17ef2d00-7c96-11e9-8550-92f63593962b.png" width="90%">
 
 As you might've guessed from the empty select box, the check failed because no value is specified for the setting. Choosing the measure column is simple. Click the select box to see pre-populated options corresponding to the columns in the data.
 
