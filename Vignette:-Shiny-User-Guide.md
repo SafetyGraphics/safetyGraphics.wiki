@@ -199,7 +199,7 @@ The `SafetyGraphics` Hepatic Explorer chart offers native support for data-drive
 
 Select "Hepatic Explorer from the Charts drop-down tab to see the following chart (with orange boxes added around the newly created filters and groups for emphasis): 
 
-<img src="https://user-images.githubusercontent.com/3680095/51935411-afb0ce80-23ba-11e9-85e5-accf13d37101.png" width="80%">
+<img src="https://user-images.githubusercontent.com/26064686/58197282-ea0be780-7c99-11e9-8304-682533dccc93.png" width="90%">
 
 A word of warning - both grouping and filtering works best using categorical variables with a relatively small number of groups (less than 10 or so). With that said, there is no official limit on the number of unique values to include in a group or filter, so if you followed the example above but chose "AGE" (with over a dozen unique integer values) instead of "AGEGR1" (with 3 categorical levels), you might not love the functionality in the chart. Fortunately, it's easy to go back and update the chart to use the categorized variable instead - just go back to the settings tab and update the corresponding setting. 
 
