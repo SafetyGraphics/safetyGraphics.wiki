@@ -141,7 +141,7 @@ Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed
 
 Repeat the process for the other 3 "value" inputs and viola, the red x changes to a green check, and the Hepatic Explorer chart is ready. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51935409-af183800-23ba-11e9-8d56-7a0e49ce553a.png" width="80%">
+<img src="https://user-images.githubusercontent.com/26064686/58196573-93ea7480-7c98-11e9-8d49-36fb1de03501.png" width="90%">
 
 ### 4. View Chart
 
