@@ -123,7 +123,7 @@ Next, click the "Settings" tab in the nav bar at the top of the page. The page s
 
 Behind the scenes, a validation process is run to check if the selected settings match up with the selected data set to create a valid chart. Green (for valid) and red (for invalid) status messages are shown after each label in the Settings tab - you can hover the mouse over the status to get more details. 
 
-As you can see, we've got several invalid settings with red status messages. We now need to go through and update each invalid setting and turn its status message in to a green "ok". Once all of the individual settings are valid, the red Xs in the Charts drop-down will turn to green checks, and the chart will be created. Let's hover over the first red error message to see the detailed description of the failed check: 
+As you can see, we've got several invalid settings with red status messages. We now need to go through and update each invalid setting and turn its status message in to a green "ok". Once all of the individual settings are valid, the red Xs in the Charts drop-down will turn to green checks, and the chart will be created. Let's hover over the red X by the Measure Column Setting to see the detailed description of the failed check: 
 
 <img src="https://user-images.githubusercontent.com/26064686/58195501-17ef2d00-7c96-11e9-8550-92f63593962b.png" width="90%">
 
