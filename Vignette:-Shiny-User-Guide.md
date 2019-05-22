@@ -39,7 +39,7 @@ After opening the app, you will typically follow the workflow below. In short, y
 
 This workflow lines up with the items in the toolbar for the App.
 
-<img src="https://user-images.githubusercontent.com/26064686/58184377-fb93c600-7c7e-11e9-8b95-2ffc7758aea3.png"  width="100%">
+<img src="https://user-images.githubusercontent.com/26064686/58193289-a9f43700-7c90-11e9-8bdf-c94d07e995ae.png"  width="100%">
 
 More information about each step in the process is shown below.
 
