@@ -35,11 +35,11 @@ options(shiny.maxRequestSize=(maxFileSize*1024^2))
 
 After opening the app, you will typically follow the workflow below. In short, you will load data (once), tweak settings and view charts (maybe more than once), and then export a snapshot of the charts for other users. 
 
-<img src="https://user-images.githubusercontent.com/26064686/58192565-08b8b100-7c8f-11e9-9325-6351766ecc96.png" width="80%" >
+<img src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png" width="80%" >
 
 This workflow lines up with the items in the toolbar for the App.
 
-<img src="https://user-images.githubusercontent.com/26064686/58193289-a9f43700-7c90-11e9-8bdf-c94d07e995ae.png"  width="100%">
+<img src="https://user-images.githubusercontent.com/3680095/51495225-794ad200-1d70-11e9-9b1b-9c602dac27a1.png"  width="80%">
 
 More information about each step in the process is shown below.
 
