@@ -47,7 +47,7 @@ More information about each step in the process is shown below.
 
 When you open the app, you are taken to the Data Tab with "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
-<img src="https://user-images.githubusercontent.com/3680095/51935405-ae7fa180-23ba-11e9-9c5b-a0e5f5202a93.png"  width="80%">
+<img src="https://user-images.githubusercontent.com/26064686/58193289-a9f43700-7c90-11e9-8bdf-c94d07e995ae.png"  width="80%">
 
 To load your own data, simply click the browse button and select a `.csv` or `.sas7bdat` data set. Once the file is loaded, select it in the list at the bottom of the "Data Upload Panel". Once selected, the "Data Preview" panel will update automatically (along with the Settings and Chart tabs). 
 
