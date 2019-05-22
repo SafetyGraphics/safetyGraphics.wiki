@@ -24,7 +24,7 @@ safetyGraphicsApp()
 
 ## Loading Large Files
 
-By default, Shiny only allows users to load files smaller than 5mb. If you want to load a larger file, use the maxFileSize setting when you call the app:
+By default, Shiny only allows users to load files smaller than 5mb. If you want to load a larger file, use the maxFileSize setting when calling the app:
 
 ```
 safetyGraphicsApp(maxFileSize = 100)
