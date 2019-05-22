@@ -129,11 +129,11 @@ As you can see, we've got several invalid settings with red status messages. We 
 
 As you might've guessed from the empty select box, the check failed because no value is specified for the setting. Choosing the measure column is simple. Click the select box to see pre-populated options corresponding to the columns in the data.
 
-<img src="https://user-images.githubusercontent.com/26064686/58195765-b7142480-7c96-11e9-95ea-7848314fe6a3.png" width="30%">
+<img src="https://user-images.githubusercontent.com/26064686/58195765-b7142480-7c96-11e9-95ea-7848314fe6a3.png" width="60%">
 
 Now select LBTEST for Measure Column and LBDY for the Study Day Column option. Your setting page should look something like this:
 
-<img src="https://user-images.githubusercontent.com/3680095/51935408-af183800-23ba-11e9-8aef-284efa1ee83a.png" width="80%">
+<img src="https://user-images.githubusercontent.com/26064686/58195966-37d32080-7c97-11e9-9081-dedf36556052.png" width="90%">
 
 Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed that there were no options available for these inputs when the page loaded. This is because these options are field level data that depend on the Measure Column option. Once you selected a Measure Column, the options for these inputs were populated using the unique values found in that data column. To fill them in, just type the first few letters of lab in the text box. For example, type "Alan" for the Alanine Aminotransferase value input and select the correct option. 
 
