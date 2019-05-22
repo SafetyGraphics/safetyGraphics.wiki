@@ -137,7 +137,7 @@ Now select LBTEST for Measure Column and LBDY for the Study Day Column option. Y
 
 Now we need to fill in the 4 inputs beneath Measure Column. You may have noticed that there were no options available for these inputs when the page loaded. This is because these options are field level data that depend on the Measure Column option. Once you selected a Measure Column, the options for these inputs were populated using the unique values found in that data column. To fill them in, just type the first few letters of lab in the text box. For example, type "Alan" for the Alanine Aminotransferase value input and select the correct option. 
 
-<img src="https://user-images.githubusercontent.com/3680095/51569266-bbe3db80-1e50-11e9-8b5f-ff6a06ad73b7.png" width="30%">
+<img src="https://user-images.githubusercontent.com/26064686/58196481-656c9980-7c98-11e9-8817-04443b82f6b8.png" width="60%">
 
 Repeat the process for the other 3 "value" inputs and viola, the red x changes to a green check, and the Hepatic Explorer chart is ready. 
 
