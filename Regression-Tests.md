@@ -1,8 +1,8 @@
 # Part 1 - Default Data
 
-1. Open the app - Confirm that the example data loads and is assigned the ADaM data standard. Confirm that the data preview is shown.
+1. Open the app and click on the data tab - Confirm that the example data loads and is assigned the ADaM data standard. Confirm that the data preview is shown.
 2. Check to the Settings Tab - Confirm that settings sections are shown and can be hidden/shown using toggles in upper right. Confirm that green checks are shown next to most settings in the Data Mappings page (and no Red Xs are shown)
-3. Check to the Chart Tab - Confirm that the eDish and safety histogram charts renders as expected and basic functionality is working
+3. Check to the Chart Tab - Confirm that all charts render as expected and basic functionality is working
 4. Make Invalid Setting 
     - Change to the settings tab
     - Clear the ID Column Setting and confirm that the green check turns to a red X. 
@@ -14,7 +14,7 @@
 5. Add new settings
     - Select "VISIT" for 'Visit column' - On the edish Chart tab, click a point and then hover over one of the new points that appear. Confirm that Visit and Visit Column information is shown. 
     - Add 1 filter - On the settings tab, add a single filter. Confirm that the filter is added to both charts and works as expected. 
-    - Add multiple filters  - On the settings tab, add a single filter. Confirm that the filter is added to both charts and works as expected. 
+    - Add multiple filters  - On the settings tab, add more filters. Confirm that the filters are added to all charts and works as expected. 
 
 
 # Part 2 - Imported Data
