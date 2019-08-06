@@ -1,3 +1,24 @@
+# Introduction
+
+# Technical Framework
+
+## Application component overview 
+
+## Types of Charts Supported
+
+## Chart Settings Framework
+
+## Metadata summary
+
+# Example 1 - Adding an htmlwidget
+
+# Example 2 - Adding a chart via R function
+Static charts (ggplot) and plotly supported
+
+# Example 3 - Adding a shiny module
+
+# Appendix 1 - Step-by-Step Process
+
 To add a new chart: 
 
 1. Make a new branch
