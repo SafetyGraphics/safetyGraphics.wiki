@@ -113,7 +113,7 @@ To add a new chart:
 
 5. Update package dependencies.
 If you've added a plotly chart:
-- Add plotly to DESCRIPTION file Imports
-- Add `library(plotly)` to top of `global.R` file under `inst/safetyGraphics_app`
+   - Add plotly to DESCRIPTION file Imports
+   - Add `library(plotly)` to top of `global.R` file under `inst/safetyGraphics_app`
    
 5. Rebuild the R package, test out the Shiny app, and make a PR to the safetyGraphics repo.
