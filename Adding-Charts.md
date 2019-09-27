@@ -110,5 +110,10 @@ To add a new chart:
          - Add rows for new settings in `data-raw/settingsMetadataCharts.csv`.
          - Add rows for new settings in the data standard mappings in `data_raw/standardsMetaData.csv`
    - Run `data-raw/csv_to_rda.R` to save the files to `data/`.
+
+5. Update package dependencies.
+If you've added a plotly chart:
+- Add plotly to DESCRIPTION file Imports
+- Add `library(plotly)` to top of `global.R` file under `inst/safetyGraphics_app`
    
 5. Rebuild the R package, test out the Shiny app, and make a PR to the safetyGraphics repo.
