@@ -116,9 +116,11 @@ There are 5 metadata files that store key information about charts and settings.
 
 - **Standards metadata (standardsMetadata.csv)**: This file contains information about the default values for the settings for each data standard (specifically for data mapping settings). The file helps the Shiny app automatically detect data standards in uploaded files, and automate settings configuration if the data is in a standard format. The structure of the file is 1 row per setting and 1 column per data standard. While all settings are represented, all rows corresponding to non-data mapping settings should be left blank.
 
-** Delete the stuff below? Or add a section about chart code? **
+# Appendix 2 - Developer Workflows
 
-# Example 1 - Creating a custom static chart
+This appendix provides details for how a developer can add a new chart to the app. We recommend that most users use the process described in [example 1]() /TODO - add link/ above. 
+
+# Workflow 1 - Add a new standard Static Chart
 
 safetyGraphics v1.1 supports custom charts created using static R graphing libraries (e.g. ggplot2) and the plotly R package. Requirements for code:
 
@@ -128,7 +130,7 @@ safetyGraphics v1.1 supports custom charts created using static R graphing libra
 4. File name matches the function name.
 5. Function returns a static figure.
 
-# Example 2 - Creating a custom Shiny module
+# Workflow 2 - Creating a standard custom Shiny module chart
 
 safetyGraphics v1.1 supports custom shiny chart modules. Requirements for code:
 
@@ -137,7 +139,7 @@ safetyGraphics v1.1 supports custom shiny chart modules. Requirements for code:
 3. Arguments to the module server function include: the usual `input`/`output`/`session` plus `data` and `settings`.
 4. File name matches the module server function name. The module UI function name is a match with "UI" appended to the end.
 
-# Example 3 - Creating a custom htmlwidget
+# Workflow 3  - Creating a custom htmlwidget
 Not supported in v1.1...coming soon!
 
 # Appendix 1 - Step-by-Step Process
