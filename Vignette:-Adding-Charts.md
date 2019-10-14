@@ -1,29 +1,40 @@
-# Introduction
-Our vision for safetyGraphics is that it can serve as a flexible and extensible platform.  To achieve this goal, the Shiny application makes use of a metadata framework and modularization.  With these building blocks in place, a user will be able to plug in their own charting modules and have them integrate seamlessly with the rest of the app.
+# Overview
+Our vision for safetyGraphics is that it can serve as a flexible and extensible platform for analyzing clinical trial safety. This vignette explains the charting framework used to facilitate  and provides examples showing how users easily can add reusable custom-built charts to the safetyGraphics shiny app. 
 
-# Technical Framework
+# Charting Framework - Introduction
+As of the v1.1 release, safetyGraphics supports 4 types of charts: 
 
-## Application component overview 
+1. Static  charts 
+2. Plotly charts
+3. Shiny Modules  
+4. HTML widgets 
 
-- Modules:
-The application contains 4 key modules: Data loading, Settings configuration, Chart viewing and exploration, and Report generation. The charts module dynamically creates submodules for each chart, which are accessible in its drop-down menu.
+Behind the scenes, all 4 chart types have two major technical components: Code and Metadata. The easiest way to create a new chart is to create a simple R script that defines its code and metadata. The next section describes the step-by-step process in detail.
 
-- Metadata framework:
-There are 5 metadata files that store key information about charts and settings.  The contents of the Shiny application are generated automatically by sourcing from these files.
+**Note** - Appendix 1 of this vignette provides a lot more technical detail about how the code and metadata fit together for charts; the appendix is mainly a reference for the app's developers, but may also be of interest for users creating complex custom charts. 
 
-## Types of Charts Supported
+# Example 1 - Creating a custom static chart
 
-Currently, we are supporting the following chart types:
 
-- Static figures
-- Interactive figures created using plotly
-- Shiny modules*
 
-*Note that Shiny modules are not supported by the reports module.
+
+
+
+# Appendix 1 - Technical Framework Details
+
+This appendix describes the underlying framework for the safetyGraphics shiny application in detail. Specifically, 
+we describe 3 technical components of the app: 
+- The shiny modules used to structure the app
+- The metadata framework used to populate those modules
+- The settings framework used to draw the charts for a specific study.
+
+## Shiny Modules 
+
+The application leverages shiny modules (TODO add link) to to improve the flexibility and extensibility of the shiny app. The app contains 4 key modules: Data loading, Settings configuration, Chart viewing and exploration, and Report generation. The charts module dynamically creates submodules for each chart, which are accessible in its drop-down menu. For additional details about these modules and descriptions of common use cases, please see the introductory [Shiny User Guide Vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide).
 
 ## Chart Settings Framework
 
-As discussed above, the Settings configuration module is where the chart settings are selected. In the Shiny app, all possible settings across all charts are displayed. Some settings are only relevant for a subset of the charts; this information is available on hover over the number that is next to the setting name. There are 3 types of chart settings: 
+As described in the [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide),  In the Shiny app, all possible settings across all charts are displayed. Some settings are only relevant for a subset of the charts; this information is available on hover over the number that is next to the setting name. There are 3 types of chart settings: 
 
 1. **Data mapping settings**: These settings inform the charts about which pieces of data are needed to create the chart. Based on the uploaded data file, the user selects columns/categories in the data that correspond to each of the data mapping settings (e.g. ID Column setting = "USUBJID").
 
@@ -49,6 +60,12 @@ jsonlite::toJSON(
 ```
 
 A useful reference is the hep-explorer JavaScript library's settings configuration [page](https://github.com/SafetyGraphics/hep-explorer/wiki/Configuration).
+
+
+
+## Metadata framework
+There are 5 metadata files that store key information about charts and settings.  The contents of the Shiny application are generated automatically by sourcing from these files.
+
 
 
 ## Metadata summary
