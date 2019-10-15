@@ -126,6 +126,9 @@ addChart(
 )
 ```
 
+# Example 2 - Custom Shiny Module 
+
+# Example 3 - Custom htmlwidget
 
 # Appendix 1 - Technical Framework Details
 
