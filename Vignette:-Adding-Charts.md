@@ -5,7 +5,7 @@ As of the v1.1 release, safetyGraphics supports 4 types of charts - Static chart
 
 The appendices of this vignette provide extensive technical detail about how the code and metadata fit together in the app. The appendices are mainly written as a technical reference for the app's developers, but may also be of interest for users creating complex custom charts. 
 
-# Creating a Custom Static Chart - Step-by-Step
+# Creating a Custom Chart - Step-by-Step
 
 There are 4 primary steps required to create a custom chart for use in `safetyGraphics`:
 
