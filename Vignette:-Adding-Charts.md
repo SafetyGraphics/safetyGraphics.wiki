@@ -72,7 +72,7 @@ For full details about each parameter see `?addChart`
 
 ## Step 4 - Initialize the app
 
-Finally, we need to initialize the app using the updates we've made in the steps above. The easiest way to wrap up the code from steps 1, 2 and 3 in a custom R script, and then reference that script in a call to `safetyGraphicsApp()`. For example, if you save your code in `/idChart/customSettings.R` then you would call `safetyGraphicsApp(settingsLocation="/idChart")` to initialize the app. 
+Finally, we need to initialize the app using the updates we've made in the steps above. The easiest way to wrap up the code from steps 1, 2 and 3 in a custom R script, and then reference that script in a call to `safetyGraphicsApp()`. For example, if you save your code in `/idChart/mySettings.R` then you would call `safetyGraphicsApp(settingsLocation="/idChart", customSettings="mySettings.R")` to initialize the app. 
 
 As expected, you see our new "Participant Label" setting under the settings tab. Let's change that option from the default value: 
 
@@ -82,22 +82,29 @@ And here is our sweet new custom chart:
 
 [[TODO insert screenshot]]
 
-Three additional examples of this process are provided below. The appendices describes the technical framework in more detail and explains how to update the underlying metadata files to add a new default chart type to the application. 
+Three additional examples of this process are provided below. The appendices describe the technical framework in more detail and explains how to update the underlying metadata files to add a new default chart type to the application. 
  
 # Example 1 - Custom Static Graphic
 
+Now let's create a custom chart that shows the distribution of lab values with a simple histogram. This example expands on our simple ID counter in the following ways: 
+- The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
+- The custom script is saved as "/customHistogram/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/idChart")` since "customSettings.R" is the default value for the `customSettings` parameter.
+- The `labdist()` charting function creates an simple intermediate data frame called  `mapped_data` which is then used to render the histogram. This avoids the need for non-standard evaluation (NSE). For more complex charts, it might be better to write your chart using the helpful NSE framework in the `rlang` pacakge. 
+- There's also a bit of (slightly sloppy and questionable) data cleaning in the chart function, where negative values are dropped to avoid errors in the log axis. 
+
+Here is the full custom script: 
+
 ```
-custom_location<-"/Users/jeremy/Sites/github/safetyGraphics/customSettings/vignette"
+custom_location<-"customHistogram/"
 
 #####################################################################
 # Step 1 - Write custom chart code
 #####################################################################
-library(ggplot2)
 labdist<-function(data,settings){
-  data<-data%>%
+  mapped_data<-data%>%
     select(val=settings[["value_col"]], measure=settings[["measure_col"]])%>%
     filter(val>0)
-  boxplot(val~measure, data=data, col=settings[["boxcolor"]], log = "y")
+  boxplot(val~measure, data=mapped_data, col=settings[["boxcolor"]], log = "y")
 }
 
 #####################################################################
@@ -125,6 +132,7 @@ addChart(
   type="static"
 )
 ```
+
 
 # Example 2 - Custom Shiny Module 
 
