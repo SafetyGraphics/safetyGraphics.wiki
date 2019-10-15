@@ -25,7 +25,7 @@ The `data` parameter is saved as a `data.frame`, and a preview of the current da
 With those two parameters in hand, it's possible to make a wide range of custom charts! As a trivial example, let's make a "chart" that counts the number of unique participants in the data current data set. 
 
 ```
-count_ids<- function(data, settings){
+countIDs<- function(data, settings){
    id_count <- unique(data[[setting$id_col]])
    print(paste0("There are ",id_count," unique ", settings$participant_label, " in the current data.")) 
 }
