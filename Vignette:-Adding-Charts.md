@@ -10,42 +10,83 @@ The appendices of this vignette provide extensive technical detail about how the
 There are 4 primary steps required to create a custom chart for use in `safetyGraphics`:
 
 1. Create custom chart code. 
-2. Add the chart to the app. 
-3. Add new settings to the app (if needed). 
+2. Add new settings to the app (if needed). 
+3. Add the chart to the app. 
 4. Initialize the app
 
 Let's look at these steps in more detail. 
 
 ## Step 1 - Create custom chart code
 
-All custom charts should make use of 2 parameters provided by the shiny app: `data` and `settings`. Whenever a chart is generated, the app passes the active data from the data module to `data` and the current settings from the settings module to `settings`. 
+All custom charts should make use of 2 parameters provided by the shiny app: `data` and `settings`. Whenever a chart is generated, the app passes the active data from the data module to `data` and the current settings from the settings module to `settings`.
 
 The `data` parameter is saved as a `data.frame`, and a preview of the current data is conveniently available in the data tab.  The `settings` parameter is saved as a list and is slightly more complex. Each setting shown on the settings page has a unique ID (or `text_key`) that gives its position in the settings `list`. For example, the "ID column" setting has the ID "id_col" and can be accessed via `settings[["id_col"]]`. A double dash "--" indicates a level of nesting in the list, so a setting ID of "baseline--values" would be accessed as `settings[["baseline"]][["values"]]`. Users can hover over the label for any setting on the settings tab to see its unique id. More technical documentation about the `settings` list is provided in Appendix 1.
 
 With those two parameters in hand, it's possible to make a wide range of custom charts! As a trivial example, let's make a "chart" that counts the number of unique participants in the data current data set. 
 
 ```
-function countIDs(data, settings){
+count_ids<- function(data, settings){
    id_count <- unique(data[[setting$id_col]])
-   print(paste0("There are ",id_count," unique ids in the current data.")) 
+   print(paste0("There are ",id_count," unique ", settings$participant_label, " in the current data.")) 
 }
 ```
 
-Note that the function above references the id column dynamically using the `data[[setting$id_col]]` data mapping setting instead of directly specifying a column name like `data$USUBJID`. This is an important distinction that allows the chart to work with any data standard. The pattern is used repeatedly across all safetyGraphics charts.
+Note that the function above references the id column dynamically using the `data[[setting$id_col]]` data mapping setting instead of directly specifying a column name like `data$USUBJID`. This is an important distinction that allows the chart to work with any data standard. The pattern is used repeatedly across all safetyGraphics charts. 
  
-## Step 2 - Add the chart to the App
+Note that the process for defining htmlwidget and shiny module charts is slightly different than the sample code above; See examples 2 and 3 below provide basic examples of those chart types. 
 
-## Step 3 - Add new settings to the App
+## Step 2 - Add custom settings to the App
+
+Next, we'll add any new settings to the app using the `addSetting()` function. If all of the settings used by your chart are already defined, you can skip this step. For our example above, we would add the `participant_label` setting as follows: 
+
+```
+addSetting(
+  text_key="participant_label", 
+  label="Participant Label", 
+  description="Type of participant in the study", 
+  setting_type="character", 
+  setting_cat="appearance", 
+  default="participant", 
+  settingsLocation=getwd()
+)
+```
+
+Repeat as needed for multiple settings. For full details about each parameter see `?addSetting`
+
+## Step 3 - Add the chart to the App
+
+Next, we need to add the chart itself to the app using `addChart()`. We'd add the example above as follows:
+
+```
+addChart(
+  chart="count_ids", #all lower case
+  main="countIDs",  #the name of your function created in step 1
+  label="Count IDs - Demo",
+  settingsLocation = getwd(),
+  requiredSettings=c("id_col","participant_label"),
+  type="static"
+)
+```
+
+For full details about each parameter see `?addChart`
 
 ## Step 4 - Initialize the app
+
+Finally, we need to initialize the app using the updates we've made in the steps above. The easiest way to wrap up the code from steps 1, 2 and 3 in a custom R script, and then reference that script in a call to `safetyGraphicsApp()`. For example, if you save your code in `/idChart/customSettings.R` then you would call `safetyGraphicsApp(settingsLocation="/idChart")` to initialize the app. 
+
+As expected, you see our new "Participant Label" setting under the settings tab. Let's change that option from the default value: 
+
+[[TODO insert screenshot]]
+
+And here is our sweet new custom chart: 
+
+[[TODO insert screenshot]]
+
+Three additional examples of this process are provided below. The appendices describes the technical framework in more detail and explains how to update the underlying metadata files to add a new default chart type to the application. 
  
 # Example 1 - Custom Static Graphic
-```
-#####################################################################
-# Overview 
-# This file creates a simple custom chart for use in the safetyGraphics framework. Details about this # #  process (using this example) are provided in the chart creation vignette. 
-#####################################################################
 
+```
 custom_location<-"/Users/jeremy/Sites/github/safetyGraphics/customSettings/vignette"
 
 #####################################################################
