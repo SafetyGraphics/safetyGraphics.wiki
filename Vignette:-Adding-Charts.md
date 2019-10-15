@@ -136,25 +136,31 @@ addChart(
 
 # Example 2 - Custom Shiny Module 
 
+Requirements for code:
+
+1. Module code is contained in a single file.
+2. Libraries needed to run the code are loaded at the top of the file.
+3. Arguments to the module server function include: the usual `input`/`output`/`session` plus `data` and `settings`.
+4. File name matches the module server function name. The module UI function name is a match with "UI" appended to the end.
+
 # Example 3 - Custom htmlwidget
 
 # Appendix 1 - Technical Framework Details
 
-This appendix describes the underlying framework for the safetyGraphics shiny application in detail. Specifically, 
-we describe 3 technical components of the app: 
+This appendix describes the underlying framework for creating charts for the safetyGraphics shiny application in detail. Specifically, we describe 3 technical components of the app: 
 - The shiny modules used to structure the app
 - The metadata framework used to populate those modules
 - The settings framework used to draw the charts for a specific study.
 
 ## Shiny Modules 
 
-The application leverages shiny modules (TODO add link) to to improve the flexibility and extensibility of the shiny app. The app contains 4 key modules: Data loading, Settings configuration, Chart viewing and exploration, and Report generation. The charts module dynamically creates submodules for each chart, which are accessible in its drop-down menu. For additional details about these modules and descriptions of common use cases, please see the introductory [Shiny User Guide Vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide).
+The application leverages shiny modules [[TODO add link]] to to improve the flexibility and extensibility of the shiny app. The app contains 4 key modules: Data loading, Settings configuration, Chart viewing and exploration, and Report generation. The charts module dynamically creates submodules for each chart, which are accessible in its drop-down menu. For additional details about these modules and descriptions of common use cases, please see the introductory [Shiny User Guide Vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide).
 
 ## Chart Settings Framework
 
 As described in the [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#update-settings), the settings Shiny Module allows users to make a [wide](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-1---mapping-non-standard-data) [range](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-2---adding-customizations) of customizations to the charts for any given study.  
 
-Behind the scenes, the settings are stored as a `list`, which is updated in real time as the user makes changes in the application. As shown in the [example above]() /TODO: Add link/ the current settings `list` is passed directly to the chart "renderer" function for most chart types ("static", "plotly" and "module").  However, for htmlwidgets the settings `list` is converted to a json object with the following code: 
+Behind the scenes, the settings are stored as a `list`, which is updated in real time as the user makes changes in the application. As shown in the [examples above]() [[TODO: Add link]] the current settings `list` is passed directly to the chart "renderer" function for most chart types ("static", "plotly" and "module").  However, for htmlwidgets the settings `list` is converted to a json object with the following code: 
 
 ```
 settings_list <- list(...)
@@ -167,65 +173,41 @@ jsonlite::toJSON(
 
 Many charts have detailed standalone documentation referenced in the `repo_url` and `settings_url` fields found in the `chartsMetadata` file; for example, the `hep-explorer`'s JavaScript configuration page is [here](https://github.com/SafetyGraphics/hep-explorer/wiki/Configuration).
 
-Finally, it's worth noting that `safetyGraphics` includes several functions specifically designed for use with settings `list`s . For example, you can generate a default settings `list` for a data standard using the `generateSettings()` function: 
+It's also worth noting that `safetyGraphics` includes several functions specifically designed for use with settings `list` objects . For example, you can generate a default settings `list` for a data standard using the `generateSettings()` function: 
 
 ```
 safetyGraphics::generateSettings()  # no standard
 safetyGraphics::generateSettings(standard="ADaM") # ADaM standard
 ```
 
-As an added bonus, the code above provides an easy way to view the structure of the settings object. Other functions for working with settings (all used liberally by the shiny app) include: `getRequiredSettings()`, `generateShell()`, `getSettingKeys()`, `getSettingValue()`,  `getSettingsMetadata()`, `setSettingsValue()`, `trimSettings()` and `validateSettings()`. 
+Other functions for working with settings (all used liberally by the shiny app) include: `getRequiredSettings()`, `generateShell()`, `getSettingKeys()`, `getSettingValue()`,  `getSettingsMetadata()`, `setSettingsValue()`, `trimSettings()` and `validateSettings()`. 
 
+As an added bonus, the `generateSettings()` code above provides an easy way to view the structure of the default settings object used in the app. Users can see additional details about pre-loaded settings by viewing the `safetyGraphics::settingsMetadata` data file that contains the default settings for the shiny app. `?settingsMetadata` provides detailed data specifications for the metadata file, which also match the options available in the `addSetting()` function used in the examples above. 
 
 ## Metadata framework
 
-There are 5 metadata files that store key information about charts and settings.  The files that provide key information to the Shiny app. When you are adding a custom chart or a new data standard, you'll need to update some or all files according to the instructions in Appendix 1. These files allow allow for the app to automatically be updated with new charts, settings, and standards. 2 files are chart-specific, meaning they contain details about charts/chart settings on a chart level.  The remaining 3 files are settings-specific; these files contain details about all possible chart settings. Additional information about the files are below:
+In general, there are 3 primary types of metadata used in the shiny app: chart metadata, setting metadata and data standard metadata. The metadata files that provide key information to the Shiny app. These files allow allow for the app to automatically be updated with new charts, settings, and standards. 
 
-### 1. Chart-specific metadata
+The underlying technical framework for the metadata is slightly more complex. In general, we follow the recommendations from the [Data chapter](http://r-pkgs.had.co.nz/data.html) in Hadley Wickham's R Packages book. Using that workflow, we combine 5 "raw" metadata files (saved in `data-raw\`) in to 3 data files that are available as part of the package (saved in `data\` with documentation in `R\`). An R script to convert the 5 "raw" files to the 3 files in the package is saved as `data-raw\csv-to-rda.raw`, which is re-run whenever the metadata framework is updated. 
+
+The `addChart()` and  `addSetting()` functions (and their evil twins `removeCharts()` and `removeSettings()`) allow users to customize these metadata files without actually rebuilding the entire package. These functions simply edit, add or remove rows from the `settingsMetadata` and `chartsMetadata` files saved in `data\` and then save local copies of the files that are used in place of the default versions. This customization is likely enough for most users, but developers looking to make permanent changes to the apps default must go a level deeper and edit the files saved in `data-raw/`. More detail about those raw files is provided below, and step-by-step instructions for creating a new default chart are provided in Appendix 2. 
+
 - **Charts metadata (chartsMetadata.csv)**: This file informs the Shiny app about all of the chart modules that should be made available to the user. The structure of this file is 1 row per chart. Columns contain chart-specific details such as chart name, type, and size. 
 
 - **Settings Metadata for Charts (settingsMetadataCharts.csv)**: This file helps the Shiny app understand which settings are needed for the different charts. This information is incorporated in the Settings configuration and Reporting modules. The structure of this file is 1 row per unique setting and 1 column per chart.  `TRUE`/`FALSE` values are used to indicate whether the setting is relevant to a given chart.
     
-### 2. Settings-specific metadata
 - **Settings Metadata (settingsMetadata.csv)**:  This file informs the Shiny app about all of the possible settings across all of the charts.  Specifically, the file helps to populate the Settings tab of the app, and it also ensures that settings are successfully handed off to the charts. The structure is 1 row per setting and the columns contain information such as a description of the setting, type of setting (e.g. data mapping), and whether the setting is optional or required.  
 
 - **Settings Defaults (generateSettingsMetadataDefaults.R)**: Ths file contains information about the default values for the settings (specifically for non-data mapping settings).  A `.R` file is used in place of a `.csv` to preserve the R value type (numeric, string, list, etc) of the defaults. While all settings are represented (structure of 1 row per setting), all data mapping defaults should be set to `NULL` and handled in the Standards metadata file.
 
 - **Standards metadata (standardsMetadata.csv)**: This file contains information about the default values for the settings for each data standard (specifically for data mapping settings). The file helps the Shiny app automatically detect data standards in uploaded files, and automate settings configuration if the data is in a standard format. The structure of the file is 1 row per setting and 1 column per data standard. While all settings are represented, all rows corresponding to non-data mapping settings should be left blank.
 
-# Appendix 2 - Developer Workflows
 
-This appendix provides details for how a developer can add a new chart to the app. We recommend that most users use the process described in [example 1]() /TODO - add link/ above. 
-
-# Workflow 1 - Add a new standard Static Chart
-
-safetyGraphics v1.1 supports custom charts created using static R graphing libraries (e.g. ggplot2) and the plotly R package. Requirements for code:
-
-1. Chart code is contained in a single file.
-2. Libraries needed to run the code are loaded at the top of the file.
-3. Chart code is wrapped up into a function with 2 arguments: `data` and `settings`.
-4. File name matches the function name.
-5. Function returns a static figure.
-
-# Workflow 2 - Creating a standard custom Shiny module chart
-
-safetyGraphics v1.1 supports custom shiny chart modules. Requirements for code:
-
-1. Module code is contained in a single file.
-2. Libraries needed to run the code are loaded at the top of the file.
-3. Arguments to the module server function include: the usual `input`/`output`/`session` plus `data` and `settings`.
-4. File name matches the module server function name. The module UI function name is a match with "UI" appended to the end.
-
-# Workflow 3  - Creating a custom htmlwidget
-Not supported in v1.1...coming soon!
-
-# Appendix 1 - Step-by-Step Process
-
-To add a new chart: 
+# Appendix 2 - Step-by-Step Process for adding a default chart
 
 1. Make a new branch of the safetyGraphics master [repository](https://github.com/SafetyGraphics/safetyGraphics).
 
-2. Create a new charting function that meets the requirements defined in Example 1 and Example 2.
+2. Create a new charting function using the guidelines in the examples above
 
 3. Drop the file containing the charting function in the `inst/custom` directory, under the subfolder that matches the chart type (static, plotly, or Shiny module).
 
