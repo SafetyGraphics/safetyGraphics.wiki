@@ -11,7 +11,7 @@ There are 4 primary steps required to create a custom chart for use in `safetyGr
 
 1. Create custom chart code. 
 2. Add the chart to the app. 
-3. Add custom settings to the app (if needed). 
+3. Add new settings to the app (if needed). 
 4. Initialize the app
 
 Let's look at these steps in more detail. 
@@ -22,10 +22,24 @@ All custom charts should make use of 2 parameters provided by the shiny app: `da
 
 The `data` parameter is saved as a `data.frame`, and a preview of the current data is conveniently available in the data tab.  The `settings` parameter is saved as a list and is slightly more complex. Each setting shown on the settings page has a unique ID (or `text_key`) that gives its position in the settings `list`. For example, the "ID column" setting has the ID "id_col" and can be accessed via `settings[["id_col"]]`. A double dash "--" indicates a level of nesting in the list, so a setting ID of "baseline--values" would be accessed as `settings[["baseline"]][["values"]]`. Users can hover over the label for any setting on the settings tab to see its unique id. More technical documentation about the `settings` list is provided in Appendix 1.
 
+With those two parameters in hand, it's possible to make a wide range of custom charts! As a trivial example, let's make a "chart" that counts the number of unique participants in the data current data set. 
 
+```
+function countIDs(data, settings){
+   id_count <- unique(data[[setting$id_col]])
+   print(paste0("There are ",id_count," unique ids in the current data.")) 
+}
+```
 
-** Your fucntion should work with any valid data set! **
+Note that the function above references the id column dynamically using the `data[[setting$id_col]]` data mapping setting instead of directly specifying a column name like `data$USUBJID`. This is an important distinction that allows the chart to work with any data standard. The pattern is used repeatedly across all safetyGraphics charts.
+ 
+## Step 2 - Add the chart to the App
 
+## Step 3 - Add new settings to the App
+
+## Step 4 - Initialize the app
+ 
+# Example 1 - Custom Static Graphic
 ```
 #####################################################################
 # Overview 
