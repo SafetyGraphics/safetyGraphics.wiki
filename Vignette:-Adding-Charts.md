@@ -1,19 +1,30 @@
 # Overview
-safetyGraphics is designed to serve as a flexible and extensible platform for analyzing clinical trial safety. This vignette explains the charting framework used to facilitate  and provides examples showing how users easily can add reusable custom-built charts to the safetyGraphics shiny app. 
+safetyGraphics is designed to serve as a flexible and extensible platform for analyzing clinical trial safety. This vignette shows how users easily can add reusable custom-built charts to the safetyGraphics shiny app, and provides technical details about the app's structure in appendices. 
 
-# Charting Framework - Introduction
-As of the v1.1 release, safetyGraphics supports 4 types of charts: 
+As of the v1.1 release, safetyGraphics supports 4 types of charts - Static charts, Plotly charts, Shiny Modules and HTML widgets. Behind the scenes, all 4 chart types have two major technical components: code and metadata. As such, making a custom chart requires the user to create an R script that defines the chart's code and metadata. The examples in the next sections describe the step-by-step process for creating a chart in detail.
 
-1. Static  charts 
-2. Plotly charts
-3. Shiny Modules  
-4. HTML widgets 
+The appendices of this vignette provide extensive technical detail about how the code and metadata fit together in the app. The appendices are mainly written as a technical reference for the app's developers, but may also be of interest for users creating complex custom charts. 
 
-Behind the scenes, all 4 chart types have two major technical components: Code and Metadata. The easiest way to create a new chart is to create a simple R script that defines its code and metadata. The next section describes the step-by-step process in detail.
+# Creating a Custom Static Chart - Step-by-Step
 
-**Note** - Appendix 1 of this vignette provides a lot more technical detail about how the code and metadata fit together for charts; the appendix is mainly a reference for the app's developers, but may also be of interest for users creating complex custom charts. 
+There are 4 primary steps required to create a custom chart for use in `safetyGraphics`:
 
-# Example 1 - Creating a custom static chart
+1. Create custom chart code. 
+2. Add the chart to the app. 
+3. Add custom settings to the app (if needed). 
+4. Initialize the app
+
+Let's look at these steps in more detail. 
+
+## Step 1 - Create custom chart code
+
+All custom charts should make use of 2 parameters provided by the shiny app: `data` and `settings`. Whenever a chart is generated, the app passes the active data from the data module to `data` and the current settings from the settings module to `settings`. 
+
+The `data` parameter is saved as a `data.frame`, and a preview of the current data is conveniently available in the data tab.  The `settings` parameter is saved as a list and is slightly more complex. Each setting shown on the settings page has a unique ID (or `text_key`) that gives its position in the settings `list`. For example, the "ID column" setting has the ID "id_col" and can be accessed via `settings[["id_col"]]`. A double dash "--" indicates a level of nesting in the list, so a setting ID of "baseline--values" would be accessed as `settings[["baseline"]][["values"]]`. Users can hover over the label for any setting on the settings tab to see its unique id. More technical documentation about the `settings` list is provided in Appendix 1.
+
+
+
+** Your fucntion should work with any valid data set! **
 
 ```
 #####################################################################
