@@ -86,7 +86,11 @@ Three additional examples of this process are provided below. The appendices des
  
 # Example 1 - Custom Static Graphic
 
-Now let's create a custom chart that shows the distribution of lab values with a simple histogram. This example expands on our simple ID counter in the following ways: 
+Now let's create a custom chart that shows the distribution of lab values with a simple histogram like so: 
+
+[[TODO add screenshot of completed custom histogram]]
+
+This example expands on our simple ID counter in the following ways: 
 - The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
 - The custom script is saved as "/customHistogram/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/idChart")` since "customSettings.R" is the default value for the `customSettings` parameter.
 - The `labdist()` charting function creates an simple intermediate data frame called  `mapped_data` which is then used to render the histogram. This avoids the need for non-standard evaluation (NSE). For more complex charts, it might be better to write your chart using the helpful NSE framework in the `rlang` pacakge. 
