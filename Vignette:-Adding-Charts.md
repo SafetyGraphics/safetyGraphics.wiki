@@ -12,7 +12,7 @@ There are 4 primary steps required to create a custom chart for use in `safetyGr
 1. Create custom chart code. 
 2. Add new settings to the app (if needed). 
 3. Add the chart to the app. 
-4. Initialize the app
+4. Initialize the app.
 
 Let's look at these steps in more detail. 
 
