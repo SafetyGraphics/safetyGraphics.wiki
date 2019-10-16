@@ -86,29 +86,34 @@ Three additional examples of this process are provided below. The appendices des
  
 # Example 1 - Custom Static Graphic
 
-Now let's create a custom chart that shows the distribution of lab values with a simple histogram like so: 
+Now let's create a custom chart that shows the distribution of lab values with a simple boxplot like so: 
 
-[[TODO add screenshot of completed custom histogram]]
+[[TODO add screenshot of completed custom boxplot]]
 
 This example expands on our simple ID counter in the following ways: 
 - The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
-- The custom script is saved as "/customHistogram/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/idChart")` since "customSettings.R" is the default value for the `customSettings` parameter.
-- The `labdist()` charting function creates an simple intermediate data frame called  `mapped_data` which is then used to render the histogram. This avoids the need for non-standard evaluation (NSE). For more complex charts, it might be better to write your chart using the helpful NSE framework in the `rlang` pacakge. 
+- The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/idChart")` since "customSettings.R" is the default value for the `customSettings` parameter.
+- The `labdist()` charting function creates an simple intermediate data frame called  `mapped_data` which is then used to render the boxplot. This avoids the need for non-standard evaluation (NSE). For more complex charts, it might be better to write your chart using the helpful NSE framework in the `rlang` package. 
 - There's also a bit of (slightly sloppy and questionable) data cleaning in the chart function, where negative values are dropped to avoid errors in the log axis. 
 
 Here is the full custom script: 
 
 ```
-custom_location<-"customHistogram/"
+custom_location<-"customBoxplot/"
 
 #####################################################################
 # Step 1 - Write custom chart code
 #####################################################################
 labdist<-function(data,settings){
-  mapped_data<-data%>%
-    select(val=settings[["value_col"]], measure=settings[["measure_col"]])%>%
-    filter(val>0)
-  boxplot(val~measure, data=mapped_data, col=settings[["boxcolor"]], log = "y")
+  mapped_data <- data %>%
+    select(Value = settings[["value_col"]], Measure = settings[["measure_col"]])%>%
+    filter(!is.na(Value))
+  
+  ggplot(data = mapped_data, aes(x = Measure, y = Value)) + 
+    geom_boxplot(fill = settings[["boxcolor"]]) +
+    scale_y_log10() +
+    theme_bw() + 
+    theme(axis.text.x = element_text(angle = 25, hjust = 1)) 
 }
 
 #####################################################################
