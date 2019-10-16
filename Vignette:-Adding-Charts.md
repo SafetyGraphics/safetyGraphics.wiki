@@ -1,7 +1,7 @@
 # Overview
 safetyGraphics is designed to serve as a flexible and extensible platform for analyzing clinical trial safety. This vignette shows how users easily can add reusable custom-built charts to the safetyGraphics shiny app, and provides technical details about the app's structure in appendices. 
 
-As of the v1.1 release, safetyGraphics supports 4 types of charts - Static charts, Plotly charts, Shiny Modules and HTML widgets. Behind the scenes, all 4 chart types have two major technical components: code and metadata. As such, making a custom chart requires the user to create an R script that defines the chart's code and metadata. The examples in the next sections describe the step-by-step process for creating a chart in detail.
+As of the v1.1 release, safetyGraphics supports 4 types of charts - Static charts, Plotly charts, Shiny Modules and HTML widgets. Behind the scenes, all 4 chart types have two major technical components: **code** and **metadata**. As such, making a custom chart requires the user to create an R script that defines the chart's code and metadata. This R script will be referenced by the Shiny app. The examples in the next sections describe the step-by-step process for creating a chart in detail.
 
 The appendices of this vignette provide extensive technical detail about how the code and metadata fit together in the app. The appendices are mainly written as a technical reference for the app's developers, but may also be of interest for users creating complex custom charts. 
 
@@ -18,7 +18,7 @@ Let's look at these steps in more detail.
 
 ## Step 1 - Create custom chart code
 
-All custom charts should make use of 2 parameters provided by the shiny app: `data` and `settings`. Whenever a chart is generated, the app passes the active data from the data module to `data` and the current settings from the settings module to `settings`.
+All custom charts should be written as a function with 2 parameters: `data` and `settings`. These parameters are generated dynamically within the Shiny app; `data` represents the user selection in the Data module, and `settings` represents the selections in the Settings Module.
 
 The `data` parameter is saved as a `data.frame`, and a preview of the current data is conveniently available in the data tab.  The `settings` parameter is saved as a list and is slightly more complex. Each setting shown on the settings page has a unique ID (or `text_key`) that gives its position in the settings `list`. For example, the "ID column" setting has the ID "id_col" and can be accessed via `settings[["id_col"]]`. A double dash "--" indicates a level of nesting in the list, so a setting ID of "baseline--values" would be accessed as `settings[["baseline"]][["values"]]`. Users can hover over the label for any setting on the settings tab to see its unique id. More technical documentation about the `settings` list is provided in Appendix 1.
 
