@@ -89,6 +89,7 @@ Three additional examples of this process are provided below. The appendices des
 Now let's create a custom chart that shows the distribution of lab values with a simple boxplot like so: 
 
 ![](https://user-images.githubusercontent.com/14199771/67016263-eacc6c80-f0c5-11e9-9f03-9cc1f12a5a1d.png)
+
 This example expands on our simple ID counter in the following ways: 
 - The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
 - The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
@@ -145,12 +146,102 @@ addChart(
 
 # Example 2 - Custom Shiny Module 
 
-Requirements for code:
+We can expand on our static boxplot from Example 1 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, show/hide outliers, and show/hide outliers:
 
-1. Module code is contained in a single file.
-2. Libraries needed to run the code are loaded at the top of the file.
-3. Arguments to the module server function include: the usual `input`/`output`/`session` plus `data` and `settings`.
-4. File name matches the module server function name. The module UI function name is a match with "UI" appended to the end.
+![](https://user-images.githubusercontent.com/14199771/67016434-2ff09e80-f0c6-11e9-892b-94e57438ca9a.png)
+
+This example expands on the static boxplot example in the following ways:
+- Most of the underlying code for manipulating the dataset and creating the ggplot2 figure is identical to the static boxplot example. However, we've added some conditional statements to modify the boxplot based on the user selections.
+- Instead of a single chart function, we now have two: the module UI function, and the module server function. The UI function has the same name as the server function, with `_UI` appended. These functions should be specified (our sourced from an external file) within customSettings.R.
+- `data` and `settings` are passed to the module server function.
+
+Here is the full custom script: 
+
+```
+custom_location<-"customBoxplot/"
+
+#####################################################################
+# Step 1 - Write custom chart module code
+#####################################################################
+labdist_module_UI <- function(id) {
+  ns <- NS(id) 
+  tagList(
+    checkboxInput(ns("show_points"), "Show points?", value=FALSE),
+    checkboxInput(ns("show_outliers"), "Show outliers?", value=TRUE),
+    selectInput(ns("scale"), "Scale Transform", choices=c("Log-10","None")),
+    plotOutput(ns("labdist"), width = "1000px")
+  )
+}
+
+labdist_module <- function(input, output, session, data, settings) {
+  
+  ns <- session$ns
+  
+  mapped_data <- reactive({
+    data() %>%
+      select(Value = settings()[["value_col"]],
+             Measure = settings()[["measure_col"]])%>%
+      filter(!is.na(Value)) 
+  })
+  
+  output$labdist <- renderPlot({
+    
+    req(mapped_data())
+    
+    # set up the plot
+    p <- ggplot(data = mapped_data(), aes(x = Measure, y = Value)) +
+      theme_bw() +
+      theme(axis.text.x = element_text(angle = 25, hjust = 1),
+            axis.text=element_text(size=12),
+            axis.title = element_text(size = 12))
+    
+    # add/remove outliers
+    if (input$show_outliers){
+      p <- p + geom_boxplot(fill = settings()[["boxcolor"]]) 
+    } else {
+      p <- p + geom_boxplot(fill = settings()[["boxcolor"]], outlier.shape = NA) 
+    }
+    
+    # log-transform scale
+    if (input$scale=="Log-10"){
+      p <- p + scale_y_log10()
+    }
+    
+    # show individual data points
+    if (input$show_points){
+      p <- p + geom_jitter(width = 0.2)
+    }  
+ 
+    p
+  })
+}
+
+#####################################################################
+# Step 2 - Initialize Custom Settings
+#####################################################################
+addSetting(
+  text_key="boxcolor", 
+  label="Box Plot Color", 
+  description="The color of the boxes", 
+  setting_type="character", 
+  setting_cat="appearance", 
+  default="gray", 
+  settingsLocation=custom_location
+)
+
+#####################################################################
+# Step 3 - Initialize the custom chart
+#####################################################################
+addChart(
+  chart="labdist_module",
+  main="labdist_module", 
+  label="Lab Distribution - shiny module",
+  settingsLocation = custom_location,
+  requiredSettings=c("boxcolor","value_col","measure_col"),
+  type="module"
+)
+```
+
 
 # Example 3 - Custom htmlwidget
 
