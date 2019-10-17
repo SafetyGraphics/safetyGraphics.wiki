@@ -88,8 +88,7 @@ Three additional examples of this process are provided below. The appendices des
 
 Now let's create a custom chart that shows the distribution of lab values with a simple boxplot like so: 
 
-https://user-images.githubusercontent.com/14199771/67016263-eacc6c80-f0c5-11e9-9f03-9cc1f12a5a1d.png
-
+![](https://user-images.githubusercontent.com/14199771/67016263-eacc6c80-f0c5-11e9-9f03-9cc1f12a5a1d.png)
 This example expands on our simple ID counter in the following ways: 
 - The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
 - The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
