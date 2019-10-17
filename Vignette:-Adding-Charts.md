@@ -9,10 +9,10 @@ The appendices of this vignette provide extensive technical detail about how the
 
 There are 4 primary steps required to create a custom chart for use in `safetyGraphics`:
 
-1. Create custom chart code. 
-2. Add new settings to the app (if needed). 
-3. Add the chart to the app. 
-4. Initialize the app.
+1. Create custom chart code
+2. Add new settings to the app (if needed)
+3. Add the chart to the app
+4. Initialize the app
 
 Let's look at these steps in more detail. 
 
@@ -250,7 +250,7 @@ addChart(
 This appendix describes the underlying framework for creating charts for the safetyGraphics shiny application in detail. Specifically, we describe 3 technical components of the app: 
 - The shiny modules used to structure the app
 - The metadata framework used to populate those modules
-- The settings framework used to draw the charts for a specific study.
+- The settings framework used to draw the charts for a specific study
 
 ## Shiny Modules 
 
