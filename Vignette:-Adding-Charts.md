@@ -33,7 +33,7 @@ countIDs<- function(data, settings){
 
 Note that the function above references the id column dynamically using the `data[[setting$id_col]]` data mapping setting instead of directly specifying a column name like `data$USUBJID`. This is an important distinction that allows the chart to work with any data standard. The pattern is used repeatedly across all safetyGraphics charts. 
  
-Note that the process for defining htmlwidget and shiny module charts is slightly different than the sample code above; See examples 2 and 3 below provide basic examples of those chart types. 
+Note that the process for defining htmlwidget and shiny module charts is slightly different than the sample code above; examples 2 and 3 below provide basic examples of those chart types. 
 
 ## Step 2 - Add custom settings to the App
 
