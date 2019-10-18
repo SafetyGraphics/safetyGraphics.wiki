@@ -146,7 +146,7 @@ addChart(
 
 # Example 2 - Custom Shiny Module 
 
-We can expand on our static boxplot from Example 1 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, show/hide outliers, and show/hide outliers:
+We can expand on our static boxplot from Example 1 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, transform the y-axis scale, and show/hide outliers:
 
 ![](https://user-images.githubusercontent.com/14199771/67016434-2ff09e80-f0c6-11e9-892b-94e57438ca9a.png)
 
