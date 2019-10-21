@@ -90,7 +90,7 @@ Now let's create a custom chart that shows the distribution of lab values with a
 
 ![](https://user-images.githubusercontent.com/14199771/67016263-eacc6c80-f0c5-11e9-9f03-9cc1f12a5a1d.png)
 
-This example expands on our simple ID counter in the following ways: 
+This example expands on our barplot example in the following ways: 
 - The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
 - The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
 - The `labdist()` charting function creates an simple intermediate data frame called  `mapped_data` which is then used to render the boxplot. This avoids the need for non-standard evaluation (NSE). For more complex charts, it might be better to write your chart using the helpful NSE framework in the `rlang` package. 
