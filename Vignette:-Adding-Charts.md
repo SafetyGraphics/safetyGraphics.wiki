@@ -37,7 +37,7 @@ Finally, note that the process for defining custom htmlwidget and shiny module c
 
 ## Step 2 - Add custom settings to the App
 
-Next, we'll add any new settings to the app using the `addSetting()` function. If all of the settings used by your chart are already defined, you can skip this step. For our example above, we would add the `participant_label` setting as follows: 
+Next, we'll add any new settings to the app using the `addSetting()` function. If all of the settings used by your chart are already defined (i.e. there are rows present for all settings within `safetyGraphics::settingsMetadata`), you can skip this step. For our example above, we would add the `participant_label` setting as follows: 
 
 ```
 addSetting(
