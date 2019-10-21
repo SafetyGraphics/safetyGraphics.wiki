@@ -41,12 +41,12 @@ Next, we'll add any new settings to the app using the `addSetting()` function. I
 
 ```
 addSetting(
-  text_key="participant_label", 
-  label="Participant Label", 
-  description="Type of participant in the study", 
+  text_key="barChartTitle", 
+  label="Bar Chart Title", 
+  description="Title for the Lab Count Bar Chart", 
   setting_type="character", 
   setting_cat="appearance", 
-  default="participant", 
+  default="Lab Count", 
   settingsLocation=getwd()
 )
 ```
@@ -59,11 +59,11 @@ Next, we need to add the chart itself to the app using `addChart()`. We'd add th
 
 ```
 addChart(
-  chart="count_ids", #all lower case
-  main="countIDs",  #the name of your function created in step 1
-  label="Count IDs - Demo",
+  chart="count_labs", #all lower case
+  main="countLabs",  #the name of your function created in step 1
+  label="Count Labs - Demo",
   settingsLocation = getwd(),
-  requiredSettings=c("id_col","participant_label"),
+  requiredSettings=c("measure_col","barChartTitle"),
   type="static"
 )
 ```
@@ -74,7 +74,7 @@ For full details about each parameter see `?addChart`
 
 Finally, we need to initialize the app using the updates we've made in the steps above. The easiest way to wrap up the code from steps 1, 2 and 3 in a custom R script, and then reference that script in a call to `safetyGraphicsApp()`. For example, if you save your code in `/idChart/mySettings.R` then you would call `safetyGraphicsApp(settingsLocation="/idChart", customSettings="mySettings.R")` to initialize the app. 
 
-As expected, you see our new "Participant Label" setting under the settings tab. Let's change that option from the default value: 
+As expected, you see our new "Bar Chart Title" setting under the settings tab. Let's change that option from the default value: 
 
 [[TODO insert screenshot]]
 
