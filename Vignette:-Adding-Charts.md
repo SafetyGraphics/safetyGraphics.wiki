@@ -93,7 +93,7 @@ Now let's create a custom chart that shows the distribution of lab values with a
 This example expands on our barplot example in the following ways: 
 - The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
 - The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
-- The `labdist()` charting function creates an simple intermediate data frame called  `mapped_data` which is then used to render the boxplot. This avoids the need for non-standard evaluation (NSE). For more complex charts, it might be better to write your chart using the helpful NSE framework in the `rlang` package. 
+- The `labdist()` charting function performs some simple data manipulation to prepare the data for the plot. Because our settings object is generated dynamically, it is often helpful to convert these dynamic text strings into consistent names to be used in downstream charting functions that use non-standard evaluation.
 
 Here is the full custom script: 
 
