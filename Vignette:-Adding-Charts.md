@@ -151,7 +151,7 @@ We can expand on our static boxplot from Example 1 by adding some interactivity.
 ![](https://user-images.githubusercontent.com/14199771/67016434-2ff09e80-f0c6-11e9-892b-94e57438ca9a.png)
 
 This example expands on the static boxplot example in the following ways:
-- Most of the underlying code for manipulating the dataset and creating the ggplot2 figure is identical to the static boxplot example. However, we've added some conditional statements to modify the boxplot based on the user selections.
+- Most of the underlying code for manipulating the dataset and creating the `ggplot2` figure is identical to the static boxplot example. However, we've added some conditional statements to modify the boxplot based on the user selections.
 - Instead of a single chart function, we now have two: the module UI function, and the module server function. The UI function has the same name as the server function, with `_UI` appended. These functions should be specified (our sourced from an external file) within customSettings.R.
 - `data` and `settings` are passed to the module server function as reactive objects.
 
@@ -247,7 +247,7 @@ addChart(
 
 # Appendix 1 - Technical Framework Details
 
-This appendix describes the underlying framework for creating charts for the safetyGraphics shiny application in detail. Specifically, we describe 3 technical components of the app: 
+This appendix describes the underlying framework for charting modules in the safetyGraphics package/Shiny app. Specifically, we describe 3 technical components of the app: 
 - The shiny modules used to structure the app
 - The metadata framework used to populate those modules
 - The settings framework used to draw the charts for a specific study
@@ -309,7 +309,7 @@ The `addChart()` and  `addSetting()` functions (and their evil twins `removeChar
 - **Standards metadata (standardsMetadata.csv)**: This file contains information about the default values for the settings for each data standard (specifically for data mapping settings). The file helps the Shiny app automatically detect data standards in uploaded files, and automate settings configuration if the data is in a standard format. The structure of the file is 1 row per setting and 1 column per data standard. While all settings are represented, all rows corresponding to non-data mapping settings should be left blank.
 
 
-# Appendix 2 - Step-by-Step Process for adding a default chart
+# Appendix 2 - Step-by-Step Process for contributing a new a default chart to safetyGraphics package
 
 1. Make a new branch of the safetyGraphics master [repository](https://github.com/SafetyGraphics/safetyGraphics).
 
