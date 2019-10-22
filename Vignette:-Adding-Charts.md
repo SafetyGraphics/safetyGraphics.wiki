@@ -74,7 +74,14 @@ For full details about each parameter see `?addChart`.
 
 ## Step 4 - Initialize the app
 
-Finally, we need to initialize the app using the updates we've made in the steps above. The easiest way to wrap up the code from steps 1, 2 and 3 in a custom R script, and then reference that script in a call to `safetyGraphicsApp()`. For example, if you save your code in `/customChart/mySettings.R` then you would call `safetyGraphicsApp(settingsLocation="/customChart", customSettings="mySettings.R")` to initialize the app. 
+Finally, we need to initialize the app using the updates we've made in the steps above. The easiest way to wrap up the code from Steps 1, 2 and 3 in a custom R script, then reference that script in a call to `safetyGraphicsApp()` (see Appendix 3 for the full script ready to copy/paste). For example, if you save your custom script as `/customChart/mySettings.R` then you would use the following to initialize the app:
+
+``` 
+safetyGraphicsApp(
+  settingsLocation="/customChart", 
+  customSettings="mySettings.R"
+)
+``` 
 
 As expected, you see our new "Bar Chart Title" setting under the settings tab. Let's change that option from the default value: 
 
@@ -88,23 +95,9 @@ Three additional examples of this process are provided below. The appendices des
  
 # Example 1 - Custom Static Graphic
 
-Now let's create a custom chart that shows the distribution of lab values with a simple boxplot like so: 
-
-![](https://user-images.githubusercontent.com/14199771/67016263-eacc6c80-f0c5-11e9-9f03-9cc1f12a5a1d.png)
-
-This example expands on our barplot example in the following ways: 
-- The location of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
-- The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
-- The `labdist()` charting function performs some simple data manipulation to prepare the data for the plot. Because our settings object is generated dynamically, it is often helpful to convert these dynamic text strings into consistent names to be used in downstream charting functions that use non-standard evaluation.
-
-Here is the full custom script: 
+Now let's create a custom chart that shows the distribution of lab values with a simple Box plot using `ggplot2`. The charting function is shown below, and the full script with `addSetting()` and `addChart()` is saved in Appendix 3:
 
 ```
-custom_location<-"customBoxplot/"
-
-#####################################################################
-# Step 1 - Write custom chart code
-#####################################################################
 labdist<-function(data,settings){
   mapped_data <- data %>%
     select(Value = settings[["value_col"]], Measure = settings[["measure_col"]])%>%
@@ -118,34 +111,17 @@ labdist<-function(data,settings){
           axis.text = element_text(size = 12),
           axis.title = element_text(size = 12))
 }
-
-#####################################################################
-# Step 2 - Initialize Custom Settings
-#####################################################################
-addSetting(
-  text_key="boxcolor", 
-  label="Box Plot Color", 
-  description="The color of the boxes", 
-  setting_type="character", 
-  setting_cat="appearance", 
-  default="gray", 
-  settingsLocation=custom_location
-)
-
-#####################################################################
-# Step 3 - Initialize the custom chart
-#####################################################################
-addChart(
-  chart="labdist",
-  main="labdist", 
-  label="Lab Distribution - static",
-  settingsLocation = custom_location,
-  requiredSettings=c("boxcolor","value_col","measure_col"),
-  type="static"
-)
 ```
 
+And here's the chart:
 
+![](https://user-images.githubusercontent.com/14199771/67016263-eacc6c80-f0c5-11e9-9f03-9cc1f12a5a1d.png)
+
+This example expands on the initial barplot example in the following ways: 
+- The path of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
+- The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
+- The `labdist()` charting function performs some simple data manipulation to prepare the data for the plot (see the derivation of `mapped_data`. Because our settings object is generated dynamically, it is often helpful to convert these dynamic text strings into consistent names to be used in downstream charting functions that use non-standard evaluation.
+ 
 # Example 2 - Custom Shiny Module 
 
 We can expand on our static boxplot from Example 1 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, transform the y-axis scale, and show/hide outliers:
@@ -157,92 +133,8 @@ This example expands on the static boxplot example in the following ways:
 - Instead of a single chart function, we now have two: the module UI function, and the module server function. The UI function has the same name as the server function, with `_UI` appended. These functions should be specified (our sourced from an external file) within customSettings.R.
 - `data` and `settings` are passed to the module server function as reactive objects.
 
-Here is the full custom script: 
+Again, the full code for the custom script is saved in appendix 3. 
 
-```
-custom_location<-"customBoxplot/"
-
-#####################################################################
-# Step 1 - Write custom chart module code
-#####################################################################
-labdist_module_UI <- function(id) {
-  ns <- NS(id) 
-  tagList(
-    checkboxInput(ns("show_points"), "Show points?", value=FALSE),
-    checkboxInput(ns("show_outliers"), "Show outliers?", value=TRUE),
-    selectInput(ns("scale"), "Scale Transform", choices=c("Log-10","None")),
-    plotOutput(ns("labdist"), width = "1000px")
-  )
-}
-
-labdist_module <- function(input, output, session, data, settings) {
-  
-  ns <- session$ns
-  
-  mapped_data <- reactive({
-    data() %>%
-      select(Value = settings()[["value_col"]],
-             Measure = settings()[["measure_col"]])%>%
-      filter(!is.na(Value)) 
-  })
-  
-  output$labdist <- renderPlot({
-    
-    req(mapped_data())
-    
-    # set up the plot
-    p <- ggplot(data = mapped_data(), aes(x = Measure, y = Value)) +
-      theme_bw() +
-      theme(axis.text.x = element_text(angle = 25, hjust = 1),
-            axis.text=element_text(size=12),
-            axis.title = element_text(size = 12))
-    
-    # add/remove outliers
-    if (input$show_outliers){
-      p <- p + geom_boxplot(fill = settings()[["boxcolor"]]) 
-    } else {
-      p <- p + geom_boxplot(fill = settings()[["boxcolor"]], outlier.shape = NA) 
-    }
-    
-    # log-transform scale
-    if (input$scale=="Log-10"){
-      p <- p + scale_y_log10()
-    }
-    
-    # show individual data points
-    if (input$show_points){
-      p <- p + geom_jitter(width = 0.2)
-    }  
- 
-    p
-  })
-}
-
-#####################################################################
-# Step 2 - Initialize Custom Settings
-#####################################################################
-addSetting(
-  text_key="boxcolor", 
-  label="Box Plot Color", 
-  description="The color of the boxes", 
-  setting_type="character", 
-  setting_cat="appearance", 
-  default="gray", 
-  settingsLocation=custom_location
-)
-
-#####################################################################
-# Step 3 - Initialize the custom chart
-#####################################################################
-addChart(
-  chart="labdist_module",
-  main="labdist_module", 
-  label="Lab Distribution - shiny module",
-  settingsLocation = custom_location,
-  requiredSettings=c("boxcolor","value_col","measure_col"),
-  type="module"
-)
-```
 
 
 # Example 3 - Custom htmlwidget
@@ -340,3 +232,189 @@ If you've added a plotly chart:
 6. Update package documentation with `devtools::document()`.  
 
 7. Rebuild the R package, test out the Shiny app, and make a PR to the safetyGraphics repo.
+
+# Appendix 3 - Full Custom Scripts for Examples
+
+## Full code Step-by-Step walkthrough
+
+```
+#####################################################################
+# Step 1 - Write custom chart code
+#####################################################################
+countLabs<- function(data, settings){
+  counts <- table(data[[setting$measure_col]])
+  barplot(counts, main=settings$barChartTitle)
+}
+
+#####################################################################
+# Step 2 - Initialize Custom Settings
+#####################################################################
+addSetting(
+  text_key="barChartTitle", 
+  label="Bar Chart Title", 
+  description="Title for the Lab Count Bar Chart", 
+  setting_type="character", 
+  setting_cat="appearance", 
+  default="Lab Count", 
+  settingsLocation=getwd()
+)
+
+#####################################################################
+# Step 3 - Initialize the custom chart
+#####################################################################
+addChart(
+  chart="count_labs", #all lower case
+  main="countLabs",  #the name of your function created in step 1
+  label="Count Labs - Demo",
+  settingsLocation = getwd(),
+  requiredSettings=c("measure_col","barChartTitle"),
+  type="static"
+)
+
+# To initialize the chart run:
+# safetyGraphicsApp(
+#  settingsLocation="/customChart", 
+#  customSettings="mySettings.R"
+#)
+
+```
+
+## Full code for Example 1
+
+```
+custom_location<-"customBoxplot/"
+
+#####################################################################
+# Step 1 - Write custom chart code
+#####################################################################
+labdist<-function(data,settings){
+  mapped_data <- data %>%
+    select(Value = settings[["value_col"]], Measure = settings[["measure_col"]])%>%
+    filter(!is.na(Value))
+  
+  ggplot(data = mapped_data, aes(x = Measure, y = Value)) + 
+    geom_boxplot(fill = settings[["boxcolor"]]) +
+    scale_y_log10() +
+    theme_bw() + 
+    theme(axis.text.x = element_text(angle = 25, hjust = 1),
+          axis.text = element_text(size = 12),
+          axis.title = element_text(size = 12))
+}
+
+#####################################################################
+# Step 2 - Initialize Custom Settings
+#####################################################################
+addSetting(
+  text_key="boxcolor", 
+  label="Box Plot Color", 
+  description="The color of the boxes", 
+  setting_type="character", 
+  setting_cat="appearance", 
+  default="gray", 
+  settingsLocation=custom_location
+)
+
+
+#####################################################################
+# Step 3 - Initialize the custom chart
+#####################################################################
+addChart(
+  chart="labdist",
+  main="labdist", 
+  label="Lab Distribution - static",
+  settingsLocation = custom_location,
+  requiredSettings=c("boxcolor","value_col","measure_col"),
+  type="static"
+)
+
+#To call the app run: 
+#safetyGraphicsApp(settingsLocation="/customBoxplot")
+
+```
+
+## Full code for Example 2 
+
+```
+custom_location<-"customBoxplot/"
+
+#####################################################################
+# Step 1 - Write custom chart module code
+#####################################################################
+labdist_module_UI <- function(id) {
+  ns <- NS(id) 
+  tagList(
+    checkboxInput(ns("show_points"), "Show points?", value=FALSE),
+    checkboxInput(ns("show_outliers"), "Show outliers?", value=TRUE),
+    selectInput(ns("scale"), "Scale Transform", choices=c("Log-10","None")),
+    plotOutput(ns("labdist"), width = "1000px")
+  )
+}
+
+labdist_module <- function(input, output, session, data, settings) {
+  
+  ns <- session$ns
+  
+  mapped_data <- reactive({
+    data() %>%
+      select(Value = settings()[["value_col"]],
+             Measure = settings()[["measure_col"]])%>%
+      filter(!is.na(Value)) 
+  })
+  
+  output$labdist <- renderPlot({
+    
+    req(mapped_data())
+    
+    # set up the plot
+    p <- ggplot(data = mapped_data(), aes(x = Measure, y = Value)) +
+      theme_bw() +
+      theme(axis.text.x = element_text(angle = 25, hjust = 1),
+            axis.text=element_text(size=12),
+            axis.title = element_text(size = 12))
+    
+    # add/remove outliers
+    if (input$show_outliers){
+      p <- p + geom_boxplot(fill = settings()[["boxcolor"]]) 
+    } else {
+      p <- p + geom_boxplot(fill = settings()[["boxcolor"]], outlier.shape = NA) 
+    }
+    
+    # log-transform scale
+    if (input$scale=="Log-10"){
+      p <- p + scale_y_log10()
+    }
+    
+    # show individual data points
+    if (input$show_points){
+      p <- p + geom_jitter(width = 0.2)
+    }  
+ 
+    p
+  })
+}
+
+#####################################################################
+# Step 2 - Initialize Custom Settings
+#####################################################################
+addSetting(
+  text_key="boxcolor", 
+  label="Box Plot Color", 
+  description="The color of the boxes", 
+  setting_type="character", 
+  setting_cat="appearance", 
+  default="gray", 
+  settingsLocation=custom_location
+)
+
+#####################################################################
+# Step 3 - Initialize the custom chart
+#####################################################################
+addChart(
+  chart="labdist_module",
+  main="labdist_module", 
+  label="Lab Distribution - shiny module",
+  settingsLocation = custom_location,
+  requiredSettings=c("boxcolor","value_col","measure_col"),
+  type="module"
+)
+```
