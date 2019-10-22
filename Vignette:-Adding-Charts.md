@@ -139,22 +139,20 @@ Again, the full code for the custom script is saved in appendix 3.
 
 # Example 3 - Custom htmlwidget
 
-# Appendix 1 - Technical Framework Details
+# Appendix 1 - Technical Details for Settings framework 
 
-This appendix describes the underlying framework for charting modules in the safetyGraphics package/Shiny app. Specifically, we describe 3 technical components of the app: 
-- The shiny modules used to structure the app
-- The metadata framework used to populate those modules
-- The settings framework used to draw the charts for a specific study
+This appendix provides a detailed technical description of the settings framework used in the application. As described in the [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#update-settings), the settings Shiny module allows users to make a [wide](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-1---mapping-non-standard-data) [range](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-2---adding-customizations) of customizations to the charts for any given study. Understanding the underlying technical details of this settings customization process is perhaps the most complicated aspect of designing custom charts for `safetyGraphics`. This appendix is broken in to 2 sections, the first describes the structure of the settings themselves, the second describes the metadata used to generate the settings when the package is built. 
 
-## Shiny Modules 
 
-The application leverages shiny modules [[TODO add link]] to to improve the flexibility and extensibility of the shiny app. The app contains 4 key modules: Data loading, Settings configuration, Chart viewing and exploration, and Report generation. The charts module dynamically creates submodules for each chart, which are accessible in its drop-down menu. For additional details about these modules and descriptions of common use cases, please see the introductory [Shiny User Guide Vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide).
 
-## Chart Settings Framework
+Behind the scenes, the settings are stored as a `list`, which is updated in real time as the user makes changes in the Shiny settings module. A small chunk of a typical settings `list` is shown below. Note that this was generated using `generateSettings(standard="adam")`. More details on this and other functions related to settings is provided below. 
 
-As described in the [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#update-settings), the settings Shiny Module allows users to make a [wide](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-1---mapping-non-standard-data) [range](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-2---adding-customizations) of customizations to the charts for any given study.  
+![image](https://user-images.githubusercontent.com/3680095/67284859-ca792500-f4ac-11e9-9c70-fc0565447b7b.png)
 
-Behind the scenes, the settings are stored as a `list`, which is updated in real time as the user makes changes in the application. As shown in the [examples above]() [[TODO: Add link]] the current settings `list` is passed directly to the chart "renderer" function for most chart types ("static", "plotly" and "module").  However, for htmlwidgets the settings `list` is converted to a json object with the following code: 
+As described in the examples above, the current settings `list` is passed directly to the chart function whenever a user views a chart in the shiny app. Each control in the settings module is tied to a single component in the setting `list` using a unique key, which that unique key defines setting's position in the list. You can see the unique key for any setting, by hovering over the title for the control in the shiny app. As an example, the "ID column" control has a unique key of "id_col", which is accessible in the settings `list` via `settings$id_col`, which would resolve to "USUBJID", the default value for the ADaM data standard, in our sample settings above. The settings framework also supports nested settings. A double dash "--" indicates a level of nesting in the `list`, so a setting ID of "measure_values--ALT" would be accessed as `settings[["measure_values"]][["ALT"]]`, which would resolve to "Alanine Aminotransferase (U/L)" in our sample settings. 
+
+
+However, for htmlwidgets the settings `list` is converted to a json object with the following code: 
 
 ```
 settings_list <- list(...)
@@ -167,22 +165,13 @@ jsonlite::toJSON(
 
 Many charts have detailed standalone documentation referenced in the `repo_url` and `settings_url` fields found in the `chartsMetadata` file; for example, the `hep-explorer`'s JavaScript configuration page is [here](https://github.com/SafetyGraphics/hep-explorer/wiki/Configuration).
 
-It's also worth noting that `safetyGraphics` includes several functions specifically designed for use with settings `list` objects . For example, you can generate a default settings `list` for a data standard using the `generateSettings()` function: 
 
-```
-safetyGraphics::generateSettings()  # no standard
-safetyGraphics::generateSettings(standard="ADaM") # ADaM standard
-```
-
-Other functions for working with settings (all used liberally by the shiny app) include: `getRequiredSettings()`, `generateShell()`, `getSettingKeys()`, `getSettingValue()`,  `getSettingsMetadata()`, `setSettingsValue()`, `trimSettings()` and `validateSettings()`. 
-
-As an added bonus, the `generateSettings()` code above provides an easy way to view the structure of the default settings object used in the app. Users can see additional details about pre-loaded settings by viewing the `safetyGraphics::settingsMetadata` data file that contains the default settings for the shiny app. `?settingsMetadata` provides detailed data specifications for the metadata file, which also match the options available in the `addSetting()` function used in the examples above. 
 
 ## Metadata framework
 
 [[TODO Add the text below]]
 
- A double dash "--" indicates a level of nesting in the list, so a setting ID of "baseline--values" would be accessed as `settings[["baseline"]][["values"]]`. Users can hover over the label for any setting on the settings tab to see its unique id.
+
 
 [[TODO Add the text above]]
 
