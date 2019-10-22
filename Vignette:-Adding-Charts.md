@@ -133,9 +133,7 @@ This example expands on the static boxplot example in the following ways:
 - Instead of a single chart function, we now have two: the module UI function, and the module server function. The UI function has the same name as the server function, with `_UI` appended. These functions should be specified (our sourced from an external file) within customSettings.R.
 - `data` and `settings` are passed to the module server function as reactive objects.
 
-Again, the full code for the custom script is saved in appendix 3. 
-
-
+The full code for the custom script is saved in appendix 3. 
 
 # Example 3 - Custom htmlwidget
 
@@ -143,7 +141,7 @@ Again, the full code for the custom script is saved in appendix 3.
 
 This appendix provides a detailed technical description of the settings framework used in the application. As described in the [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#update-settings), the settings Shiny module allows users to make a [wide](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-1---mapping-non-standard-data) [range](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-2---adding-customizations) of customizations to the charts for any given study. Understanding the underlying technical details of this settings customization process is perhaps the most complicated aspect of designing custom charts for `safetyGraphics`. This appendix is broken in to 2 sections, the first describes the structure of the settings themselves, the second describes the metadata used to generate the settings when the package is built. 
 
-
+## Settings Structure
 
 Behind the scenes, the settings are stored as a `list`, which is updated in real time as the user makes changes in the Shiny settings module. A small chunk of a typical settings `list` is shown below. Note that this was generated using `generateSettings(standard="adam")`. More details on this and other functions related to settings is provided below. 
 
@@ -151,8 +149,18 @@ Behind the scenes, the settings are stored as a `list`, which is updated in real
 
 As described in the examples above, the current settings `list` is passed directly to the chart function whenever a user views a chart in the shiny app. Each control in the settings module is tied to a single component in the setting `list` using a unique key, which that unique key defines setting's position in the list. You can see the unique key for any setting, by hovering over the title for the control in the shiny app. As an example, the "ID column" control has a unique key of "id_col", which is accessible in the settings `list` via `settings$id_col`, which would resolve to "USUBJID", the default value for the ADaM data standard, in our sample settings above. The settings framework also supports nested settings. A double dash "--" indicates a level of nesting in the `list`, so a setting ID of "measure_values--ALT" would be accessed as `settings[["measure_values"]][["ALT"]]`, which would resolve to "Alanine Aminotransferase (U/L)" in our sample settings. 
 
+You can see additional details about pre-loaded settings by viewing the safetyGraphics::settingsMetadata data file that contains the default settings for the shiny app. ?settingsMetadata provides detailed data specifications for the metadata file, which also match the options available in the addSetting() function used in the examples above.
 
-However, for htmlwidgets the settings `list` is converted to a json object with the following code: 
+The `safetyGraphics` pacakge includes several functions specifically designed for use with settings objects. As mentioned above, you can generate a default settings list for a data standard using the `generateSettings()` function:
+
+```
+safetyGraphics::generateSettings()  # no standard
+safetyGraphics::generateSettings(standard="ADaM") # ADaM standard
+```
+
+Other functions for working with settings (all used liberally by the shiny app) include: `getRequiredSettings()`, `generateShell()`, `getSettingKeys()`, `getSettingValue()`, `getSettingsMetadata()`, `setSettingsValue()`, `trimSettings()` and `validateSettings()`. The R documentation for each of these functions provides technical details and examples for common use cases. Note also that all of the charts included with the application have detailed standalone documentation referenced in the `repo_url` and `settings_url` fields found in the `chartsMetadata` file; for example, the `hep-explorer`'s configuration page is [here](https://github.com/SafetyGraphics/hep-explorer/wiki/Configuration) and provides a lot of additional context about how each setting is used by the chart.
+
+Finally, note that for htmlwidgets the settings `list` is converted to a json object with the following code: 
 
 ```
 settings_list <- list(...)
@@ -163,21 +171,11 @@ jsonlite::toJSON(
     )
 ```
 
-Many charts have detailed standalone documentation referenced in the `repo_url` and `settings_url` fields found in the `chartsMetadata` file; for example, the `hep-explorer`'s JavaScript configuration page is [here](https://github.com/SafetyGraphics/hep-explorer/wiki/Configuration).
-
-
-
 ## Metadata framework
 
-[[TODO Add the text below]]
+In general, there are 3 primary types of metadata used in the shiny app: chart metadata, setting metadata and data standard metadata. The metadata files that provide key information to the Shiny app and allow for the app to automatically be updated with new charts, settings, and standards. 
 
-
-
-[[TODO Add the text above]]
-
-In general, there are 3 primary types of metadata used in the shiny app: chart metadata, setting metadata and data standard metadata. The metadata files that provide key information to the Shiny app. These files allow allow for the app to automatically be updated with new charts, settings, and standards. 
-
-The underlying technical framework for the metadata is slightly more complex. In general, we follow the recommendations from the [Data chapter](http://r-pkgs.had.co.nz/data.html) in Hadley Wickham's R Packages book. Using that workflow, we combine 5 "raw" metadata files (saved in `data-raw\`) in to 3 data files that are available as part of the package (saved in `data\` with documentation in `R\`). An R script to convert the 5 "raw" files to the 3 files in the package is saved as `data-raw\csv-to-rda.raw`, which is re-run whenever the metadata framework is updated. 
+The underlying technical framework for the metadata is somewhat complex. In general, we follow the recommendations from the [Data chapter](http://r-pkgs.had.co.nz/data.html) in Hadley Wickham's R Packages book. Using that workflow, we combine 5 "raw" metadata files (saved in `data-raw\`) in to 3 data files that are available as part of the package (saved in `data\` with documentation in `R\`). An R script to convert the 5 "raw" files to the 3 files in the package is saved as `data-raw\csv-to-rda.raw`, which is re-run whenever the metadata framework is updated. 
 
 The `addChart()` and  `addSetting()` functions (and their evil twins `removeCharts()` and `removeSettings()`) allow users to customize these metadata files without actually rebuilding the entire package. These functions simply edit, add or remove rows from the `settingsMetadata` and `chartsMetadata` files saved in `data\` and then save local copies of the files that are used in place of the default versions. This customization is likely enough for most users, but developers looking to make permanent changes to the apps default must go a level deeper and edit the files saved in `data-raw/`. More detail about those raw files is provided below, and step-by-step instructions for creating a new default chart are provided in Appendix 2. 
 
@@ -191,8 +189,7 @@ The `addChart()` and  `addSetting()` functions (and their evil twins `removeChar
 
 - **Standards metadata (standardsMetadata.csv)**: This file contains information about the default values for the settings for each data standard (specifically for data mapping settings). The file helps the Shiny app automatically detect data standards in uploaded files, and automate settings configuration if the data is in a standard format. The structure of the file is 1 row per setting and 1 column per data standard. While all settings are represented, all rows corresponding to non-data mapping settings should be left blank.
 
-
-# Appendix 2 - Step-by-Step Process for contributing a new a default chart to safetyGraphics package
+# Appendix 2 - Step-by-Step Process for Contributing a New a Default Chart to safetyGraphics Package
 
 1. Make a new branch of the safetyGraphics master [repository](https://github.com/SafetyGraphics/safetyGraphics).
 
@@ -221,10 +218,9 @@ If you've added a plotly chart:
 6. Update package documentation with `devtools::document()`.  
 
 7. Rebuild the R package, test out the Shiny app, and make a PR to the safetyGraphics repo.
-
 # Appendix 3 - Full Custom Scripts for Examples
 
-## Full code Step-by-Step walkthrough
+## Full Code for Step-by-Step walkthrough
 
 ```
 #####################################################################
@@ -268,7 +264,7 @@ addChart(
 
 ```
 
-## Full code for Example 1
+## Full Code for Example 1
 
 ```
 custom_location<-"customBoxplot/"
@@ -321,7 +317,7 @@ addChart(
 
 ```
 
-## Full code for Example 2 
+## Full Code for Example 2 
 
 ```
 custom_location<-"customBoxplot/"
