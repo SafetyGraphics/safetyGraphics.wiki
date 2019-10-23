@@ -85,11 +85,13 @@ safetyGraphicsApp(
 
 As expected, you see our new "Bar Chart Title" setting under the settings tab. Let's change that option from the default value: 
 
-[[TODO insert screenshot]]
+<img width="470" alt="Screen Shot 2019-10-23 at 7 08 30 AM" src="https://user-images.githubusercontent.com/3680095/67382751-631eac00-f564-11e9-8f98-883f57ecf1a6.png">
 
 And here is our sweet new custom chart: 
 
-[[TODO insert screenshot]]
+![image](https://user-images.githubusercontent.com/3680095/67382917-a37e2a00-f564-11e9-9eb0-3060cff121d5.png)
+
+It looks like we've got the same number of observations for all labs in our sample data. 
 
 Three additional examples of this process are provided below. The appendices describe the technical framework in more detail and explains how to update the underlying metadata files to add a new default chart type to the application. 
  
