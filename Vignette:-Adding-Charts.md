@@ -37,7 +37,7 @@ Finally, note that the process for defining custom "htmlwidget" and "shiny modul
 
 ## Step 2 - Add custom settings to the App
 
-Next, we'll add any new settings to the app using the `addSetting()` function.  For our example above, we would add the `participant_label` setting as follows: 
+Next, we'll add any new settings to the app using the `addSetting()` function.  For our example above, we would add the `barChartTitle` setting as follows: 
 
 ```
 addSetting(
@@ -132,7 +132,7 @@ We can expand on our static boxplot from Example 1 by adding some interactivity.
 
 This example expands on the static boxplot example in the following ways:
 - Most of the underlying code for manipulating the dataset and creating the `ggplot2` figure is identical to the static boxplot example. However, we've added some conditional statements to modify the boxplot based on the user selections.
-- Instead of a single chart function, we now have two: the module UI function, and the module server function. The UI function has the same name as the server function, with `_UI` appended. These functions should be specified (our sourced from an external file) within customSettings.R.
+- Instead of a single chart function, we now have two: the module UI function, and the module server function. The UI function has the same name as the server function, with `_UI` appended. These functions should be specified (or sourced from an external file) within customSettings.R.
 - `data` and `settings` are passed to the module server function as reactive objects.
 
 The full code for the custom script is saved in appendix 3. 
