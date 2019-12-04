@@ -2,7 +2,9 @@
 
 1. Make a new branch of the safetyGraphics master [repository](https://github.com/SafetyGraphics/safetyGraphics).
 
-2. Create a new charting function using the guidelines in the examples above
+2. Create a new charting function using the guidelines in the Create new charts vignette, unless you're making an htmlwidget. Htmlwidgets are drawn using a custom process, and must follow the structure by the existing widgets. To add a widget , do the following: 
+ - add the js library to `inst/htmlwidgets/lib`
+ - update `inst/htmlwidgets/chartRenderer.yaml`
 
 3. Drop the file containing the charting function in the `inst/custom` directory, under the subfolder that matches the chart type (static, plotly, or Shiny module).
 
@@ -19,8 +21,7 @@
    - Run `data-raw/csv_to_rda.R` to save the files to `data/`.
    - Add chart to documentation file for settingsMetadata: `R/settingsMetadata.R`. Append `chart_` to the name of your chart function/file and add it as an item in the list.
 
-5. Update package dependencies.
-If you've added a plotly chart:
+5. Update package dependencies. For example, if you've added a plotly chart:
    - Add plotly to DESCRIPTION file Imports
    - Add `library(plotly)` to top of `global.R` file under `inst/safetyGraphics_app`
  
