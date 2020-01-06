@@ -1,9 +1,9 @@
 # Overview
-safetyGraphics is designed to serve as a flexible and extensible platform for analyzing clinical trial safety. This vignette shows how users can easily add custom charts to the safetyGraphics shiny app.
+The safetyGraphics package is designed to serve as a flexible and extensible platform for analyzing clinical trial safety. This vignette shows how users can easily add custom charts to the safetyGraphics shiny app.
 
 As of the v1.1 release, safetyGraphics supports 4 types of charts - Static charts, Plotly charts, Shiny Modules and HTML widgets. Behind the scenes, all 4 chart types have two major technical components: **code** and **metadata**. As such, making a custom chart requires the user to create an R script that defines the chart's code and metadata. The examples below describe the step-by-step process for creating a chart.
 
-# Creating a Custom Chart - Step-by-Step
+# Steps to Create a Custom Chart
 
 There are 4 steps required to create a custom chart for use in `safetyGraphics`:
 
@@ -12,7 +12,44 @@ There are 4 steps required to create a custom chart for use in `safetyGraphics`:
 3. Add the chart to the app
 4. Initialize the app
 
-Let's look at these steps in more detail. 
+The remainder of this vignette is dedicated to 4 examples that describe the process for creating custom charts in more detail.
+
+# Example 1 - Hello World
+
+To create a trivially simple custom chart, make a file called `customSettings.R` with the following code: 
+
+```
+# Step 1 - Write custom chart code 
+helloWorld <- function(data,settings){
+  plot(-1:1, -1:1)
+  text(runif(20, -1,1),runif(20, -1,1),"Hello World")
+}
+
+# Step 2 - Initialize Custom Settings 
+# Not Applicable!
+
+# Step 3 - Initialize the custom chart 
+addChart( 
+  chart=”hello_world”,
+  main=”helloWorld",
+  label=”Hello World”, 
+)
+```
+
+Then initialize the app (Step 4) by running: 
+
+```
+> setwd('/path/to/the/file/above')
+> safetyGraphicsApp()
+```
+
+Once the app opens, click the charts tab to view the new custom "hello_world" chart. 
+
+![image](https://user-images.githubusercontent.com/3680095/71821298-c0080980-305f-11ea-979e-6574ac30f706.png)
+
+# Example 2 - Detailed Walkthrough
+
+Our second example goes through the chart creation process for a more complex example step-by-step. Full code for this example is found in appendix 1. 
 
 ## Step 1 - Create custom chart code
 
@@ -95,7 +132,7 @@ It looks like we've got the same number of observations for all labs in our samp
 
 Three additional examples of this process are provided below. The appendices describe the technical framework in more detail and explains how to update the underlying metadata files to add a new default chart type to the application. 
  
-# Example 1 - Custom Static Graphic
+# Example 3 - Custom Static Graphic
 
 Now let's create a custom chart that shows the distribution of lab values with a simple Box plot using `ggplot2`. The charting function is shown below, and the full script with `addSetting()` and `addChart()` is saved in Appendix 3:
 
@@ -124,7 +161,7 @@ This example expands on the initial barplot example in the following ways:
 - The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
 - The `labdist()` charting function performs some simple data manipulation to prepare the data for the plot (see the derivation of `mapped_data`. Because our settings object is generated dynamically, it is often helpful to convert these dynamic text strings into consistent names to be used in downstream charting functions that use non-standard evaluation.
  
-# Example 2 - Custom Shiny Module 
+# Example 4 - Custom Shiny Module 
 
 We can expand on our static boxplot from Example 1 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, transform the y-axis scale, and show/hide outliers:
 
@@ -226,7 +263,7 @@ If you've added a plotly chart:
 7. Rebuild the R package, test out the Shiny app, and make a PR to the safetyGraphics repo.
 # Appendix 3 - Full Custom Scripts for Examples
 
-## Full Code for Step-by-Step walkthrough
+## Full Code for Example 2
 
 ```
 #####################################################################
@@ -270,7 +307,7 @@ addChart(
 
 ```
 
-## Full Code for Example 1
+## Full Code for Example 3
 
 ```
 custom_location<-"customBoxplot/"
@@ -323,7 +360,7 @@ addChart(
 
 ```
 
-## Full Code for Example 2 
+## Full Code for Example 4
 
 ```
 custom_location<-"customBoxplot/"
