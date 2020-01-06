@@ -12,7 +12,7 @@ There are 4 steps required to create a custom chart for use in `safetyGraphics`:
 3. Add the chart to the app
 4. Initialize the app
 
-The remainder of this vignette is dedicated to 4 examples that describe the process for creating custom charts in more detail.
+The remainder of this vignette is dedicated to 4 examples that describe the process for creating custom charts in more detail. Note that full code for all examples are available in Appendix 3 at the end of this vignette. 
 
 # Example 1 - Hello World
 
@@ -49,7 +49,7 @@ Once the app opens, click the charts tab to view the new custom "hello_world" ch
 
 # Example 2 - Detailed Walkthrough
 
-Our second example goes through the chart creation process for a more complex example step-by-step. Full code for this example is found in appendix 1. 
+Our second example goes through the chart creation process step-by-step for a more realistic example. An understanding of the underlying infrastructure for safetyGraphics will help here, so we recommend reviewing the first [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide) and the [Technical Details Appendix](#Appendix-1-Technical-Details) at the end of this document before diving in.
 
 ## Step 1 - Create custom chart code
 
@@ -172,7 +172,7 @@ This example expands on the static boxplot example in the following ways:
 - Instead of a single chart function, we now have two: the module UI function, and the module server function. The UI function has the same name as the server function, with `_UI` appended. These functions should be specified (or sourced from an external file) within customSettings.R.
 - `data` and `settings` are passed to the module server function as reactive objects.
 
-The full code for the custom script is saved in appendix 3. 
+The full code for the custom script is saved in Appendix 3. 
 
 # Example 3 - Custom htmlwidget
 
@@ -180,7 +180,7 @@ Custom `htmlwidgets` are not currently supported via `addChart()` and addSetting
 
 For now, please contact the package development team or [file an issue on GitHub](https://github.com/SafetyGraphics/safetyGraphics/issues) if you would like to add a custom `htmlwidget` to safetyGraphics, and we can discuss technical details.  
 
-# Appendix 1 - Settings Framework Technical Details
+# Appendix 1 - Technical Details
 
 This appendix provides a detailed technical description of the settings framework used in the application. As described in the [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#update-settings), the settings Shiny module allows users to make a [wide](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-1---mapping-non-standard-data) [range](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide#case-study-2---adding-customizations) of customizations to the charts for any given study. Understanding the underlying technical details of this settings customization process is perhaps the most complicated aspect of designing custom charts for `safetyGraphics`. This appendix is broken in to 2 sections, the first describes the structure of the settings themselves, the second describes the metadata used to generate the settings when the package is built. 
 
@@ -261,6 +261,7 @@ If you've added a plotly chart:
 6. Update package documentation with `devtools::document()`.  
 
 7. Rebuild the R package, test out the Shiny app, and make a PR to the safetyGraphics repo.
+
 # Appendix 3 - Full Custom Scripts for Examples
 
 ## Full Code for Example 2
