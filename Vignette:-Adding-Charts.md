@@ -49,28 +49,59 @@ Once the app opens, click the charts tab to view the new custom "hello_world" ch
 
 # Example 2 - Detailed Walkthrough
 
-Our second example goes through the chart creation process step-by-step for a more realistic example. An understanding of the underlying infrastructure for safetyGraphics will help here, so we recommend reviewing the first [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide) and the [Technical Details Appendix](#Appendix-1-Technical-Details) at the end of this document before diving in.
+Our second example goes through the chart creation process step-by-step for a more realistic example. An understanding of the underlying infrastructure for safetyGraphics will help here, so we recommend reviewing the first [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide) and the [Technical Details Appendix](#Appendix-1---Technical-Details) at the end of this document before diving in.
 
 ## Step 1 - Create custom chart code
 
-The first, and most complicated, step is to write the code for the custom chart. All common charting packages are supported including `ggplot2`, `lattice` and base R graphics. As a trivial example, here is the code for a simple bar chart that counts number of observations present for each type of lab measurement collected. 
+The first, and most complicated, step is to write the code for the custom chart. It's easiest to break this process down in to 3 smaller steps.  
+
+1. Create customSettings.R script
+2. Make static code using sample data
+3. Covert static chart code to Function
+
+### Step 1.1 - Create customSettings.R Script
+
+First, Create a file called customSettings.R and save it in your working directory. All of the code in the following steps goes in this file. Note that when you run the app, custom medatadata files will be saved in your working directory, so you might want to call setwd() and put this somewhere out of the way. 
+
+### Step 1.2 - Make Static Code Using Sample Data
+
+Next, write some sample code for your chart using a sample data set (the `adlbc` data set included with safetyGraphics is a good option). Note that all common charting packages are supported including `ggplot2`, `lattice` and base R graphics.  Our example makes a histogram showing the distribution of lab values: 
 
 ```
-countLabs<- function(data, settings){
-  counts <- table(data[[setting$measure_col]])
-  barplot(counts, main=settings$barChartTitle)
-}
+library(safetyGraphics)
+ggplot(
+	data = adlbc, 
+	aes(x = PARAM, y = AVAL)
+) +
+ geom_boxplot(fill =‘blue’) +
+ scale_y_log10() +
+ theme_bw() +
+ theme(
+  axis.text.x = element_text(angle = 25, hjust = 1), 	
+  axis.text = element_text(size = 12), 
+  axis.title = element_text(size = 12)
+)
 ```
 
-Let's work through the different pieces of this custom chart. First and foremost, notice that the code to create the chart is wrapped in a function that takes 2 parameters as inputs: `data` and `settings`. When the chart function is called by Shiny, these parameters are generated dynamically within the app; `data` represents the user selection in the Data module, and `settings` represents the selections in the Settings Module. 
+As expected, running this code creates a simple box plot. 
 
-The `data` parameter is saved as a `data.frame`, and a preview of the current data is conveniently available in the data tab.  The `settings` parameter is saved as a `list` and is slightly more complex. Each setting shown on the settings page has a unique ID (called a `text_key` in the package) that gives its position in the settings `list`. In our example, the "Measure column" setting has the ID `measure_col` and is accessed in the charting function via `settings$measure_col`. Additional technical documentation about the `settings` list is provided in Appendix 1.
+![image](https://user-images.githubusercontent.com/3680095/71827082-70303f00-306d-11ea-8224-0944efca95ec.png)
 
-Note that line 2 in the function above references the measure column dynamically by combining `data` and `settings` like so: `data[[setting$measure_col]]`. This pattern, as opposed of directly specifying a column name like `data$PARAM`, allows the chart to work with any data standard. The important pattern is used repeatedly across all `safetyGraphics` charts. 
+### Step 1.3 - Covert Static Chart Code to a Function
 
-Line 3 of our sample function draws the bar chart using the counts created with the `table()` statement in line 2. Line 3 also introduces a custom setting - `settings$barChartTitle` - so that the user can provide a custom title for the chart in the shiny app if desired. All custom settings must be initialized using the `addSetting()` function; this process is described in Step 2 below. 
- 
-Finally, note that the process for defining custom "htmlwidget" and "shiny module" charts is slightly different than the sample code above; examples 2 and 3 below provide basic examples of those chart types. 
+After the chart is working on the sample data, you need to update it to a function that will work with any data set that the user loads in the shiny app.  Replace hard coded parameters with references to the settings defined in the safetyGraphics metadata object as shown below. 
+
+![image](https://user-images.githubusercontent.com/3680095/71827242-d026e580-306d-11ea-9d93-e111912c18e9.png)
+
+Some additional notes about this process are provided below. This is really the hardest part of creating a custom chart, so don't hesitate to [ask us questions](https://github.com/SafetyGraphics/safetyGraphics/issues) if you run in to problems. 
+ - The code to create the chart must be wrapped in a function that takes 2 parameters as inputs: `data` and `settings` as shown in line 1 above. When the chart function is called by Shiny, these parameters are generated dynamically within the app; `data` represents the user selection in the Data module, and `settings` represents the selections in the Settings Module.
+  - The `data` parameter is saved as a `data.frame`, and a preview of the current data is conveniently available in the data tab.  
+  - The `settings` parameter is saved as a `list` and is slightly more complex. Each setting shown on the settings page has a unique ID (called a `text_key` in the package) that gives its position in the settings `list`. In our example, the "Measure column" setting has the ID `measure_col` and is accessed in the charting function via `settings$measure_col`. Additional technical documentation about the `settings` list is provided in Appendix 1.
+- Lines 2-7 above create a new data frame called `mapped_data`. This isn't required, but it simplifies the code somewhat and helps to avoid non-standard evaluation in the chart function. 
+- Note that we dynamically identify the `Value` and `Measure` columns in lines 4 and 5 by referencing the `settings` object.  This code, as opposed of directly specifying a column name like `data$PARAM`, allows the chart to work with any data standard.
+- Line 8 initializes the chart using `ggplot()` with the newly derived `mapped_data`.
+- Line 12 introduces a custom setting - `settings[["boxcolor"]]` - so that the user can specify a color for the bars in the shiny app if desired. All custom settings must be initialized using the `addSetting()` function; this process is described in Step 2 below. 
+- Finally, note that the process for defining custom "htmlwidget" and "shiny module" charts is slightly different than the sample code above; examples 3 provides basic example for a shiny module, and htmlwidgets are discussed in Appendix 2. 
 
 ## Step 2 - Add custom settings to the App
 
