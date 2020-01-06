@@ -87,7 +87,7 @@ As expected, running this code creates a simple box plot.
 
 ![image](https://user-images.githubusercontent.com/3680095/71827082-70303f00-306d-11ea-8224-0944efca95ec.png)
 
-### Step 1.3 - Covert Static Chart Code to a Function
+### Step 1.3 - Convert Static Chart Code to a Function
 
 After the chart is working on the sample data, you need to update it to a function that will work with any data set that the user loads in the shiny app.  Replace hard coded parameters with references to the settings defined in the safetyGraphics metadata object as shown below. 
 
