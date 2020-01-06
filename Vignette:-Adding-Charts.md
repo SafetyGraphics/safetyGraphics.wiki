@@ -91,7 +91,7 @@ As expected, running this code creates a simple box plot.
 
 After the chart is working on the sample data, you need to update it to a function that will work with any data set that the user loads in the shiny app.  Replace hard coded parameters with references to the settings defined in the safetyGraphics metadata object as shown below. 
 
-![image](https://user-images.githubusercontent.com/3680095/71827242-d026e580-306d-11ea-9d93-e111912c18e9.png)
+![image](https://user-images.githubusercontent.com/3680095/71829373-7bd23480-3072-11ea-9ac5-9b6dbb0c82d3.png)
 
 Some additional notes about this process are provided below. This is really the hardest part of creating a custom chart, so don't hesitate to [ask us questions](https://github.com/SafetyGraphics/safetyGraphics/issues) if you run in to problems. 
  - The code to create the chart must be wrapped in a function that takes 2 parameters as inputs: `data` and `settings` as shown in line 1 above. When the chart function is called by Shiny, these parameters are generated dynamically within the app; `data` represents the user selection in the Data module, and `settings` represents the selections in the Settings Module.
@@ -99,102 +99,68 @@ Some additional notes about this process are provided below. This is really the 
   - The `settings` parameter is saved as a `list` and is slightly more complex. Each setting shown on the settings page has a unique ID (called a `text_key` in the package) that gives its position in the settings `list`. In our example, the "Measure column" setting has the ID `measure_col` and is accessed in the charting function via `settings$measure_col`. Additional technical documentation about the `settings` list is provided in Appendix 1.
 - Lines 2-7 above create a new data frame called `mapped_data`. This isn't required, but it simplifies the code somewhat and helps to avoid non-standard evaluation in the chart function. 
 - Note that we dynamically identify the `Value` and `Measure` columns in lines 4 and 5 by referencing the `settings` object.  This code, as opposed of directly specifying a column name like `data$PARAM`, allows the chart to work with any data standard.
-- Line 8 initializes the chart using `ggplot()` with the newly derived `mapped_data`.
-- Line 12 introduces a custom setting - `settings[["boxcolor"]]` - so that the user can specify a color for the bars in the shiny app if desired. All custom settings must be initialized using the `addSetting()` function; this process is described in Step 2 below. 
+- Line 9 initializes the chart using `ggplot()` with the newly derived `mapped_data`.
+- Line 13 introduces a custom setting - `settings[["boxcolor"]]` - so that the user can specify a color for the bars in the shiny app if desired. All custom settings must be initialized using the `addSetting()` function; this process is described in Step 2 below. 
 - Finally, note that the process for defining custom "htmlwidget" and "shiny module" charts is slightly different than the sample code above; examples 3 provides basic example for a shiny module, and htmlwidgets are discussed in Appendix 2. 
 
 ## Step 2 - Add custom settings to the App
 
-Next, we'll add any new settings to the app using the `addSetting()` function.  For our example above, we would add the `barChartTitle` setting as follows: 
+Next, we'll add any new settings to the app by calling the `addSetting()` function in our `customSettings.R` function.  
+
+First, we need to determine which settings are already defined. As noted above, our chart uses 3 settings: `value_col`, `measure_col` and `box_color`. In most cases you can just examine the  `settingsMetadata` data frame. Either view it with view(settingsMetadata) or use code like this:
+ 
+![image](https://user-images.githubusercontent.com/3680095/71829757-52fe6f00-3073-11ea-94c1-cee5e9e03553.png)
+
+In some complex cases, it might be easier to examine the metadata object directly. To do this, you can create a shell settings object and then check to see if the settings exist:
+
+![image](https://user-images.githubusercontent.com/3680095/71829821-73c6c480-3073-11ea-973c-37281762a0b0.png)
+
+As shown in the output above, our example uses 2 pre-loaded settings (`measure_col` and `value_col`) and one new setting (`boxcolor`). We add boxcolor to the metadata using the `addSetting()` function as shown below. 
 
 ```
-addSetting(
-  text_key="barChartTitle", 
-  label="Bar Chart Title", 
-  description="Title for the Lab Count Bar Chart", 
-  setting_type="character", 
+addSetting( 
+  text_key="boxcolor", 
+  label="Box Plot Color", 
+  description="The color of the boxes",
+  setting_type="character",
   setting_cat="appearance", 
-  default="Lab Count", 
-  settingsLocation=getwd()
-)
+  default="gray"
+) 
 ```
 
-Repeat as needed for multiple settings. For full details about each parameter see `?addSetting`. 
-
-Finally, note that if all of the settings used by your chart are already defined, you can skip this step. The full list of predefined settings can be found in the `safetyGraphics::settingsMetadata` dataset included with the package. 
+You could repeat as needed for multiple settings. For full details about each parameter see `?addSetting`, which matches up with the column names in `?settingsMetadata`.
 
 ## Step 3 - Add the chart to the App
 
 Next, we need to add the chart itself to the app using `addChart()`. We'd add the example above as follows:
 
 ```
-addChart(
-  chart="count_labs", #all lower case
-  main="countLabs",  #the name of your function created in step 1
-  label="Count Labs - Demo",
-  settingsLocation = getwd(),
-  requiredSettings=c("measure_col","barChartTitle"),
-  type="static"
-)
+addChart( 
+  chart="labdist", 
+  main="labdist", 
+  label="Lab Distribution - static", 
+  requiredSettings=c("boxcolor","value_col","measure_col"),
+  type="static”
+ )
 ```
 
-For full details about each parameter see `?addChart`.
+For full details about each parameter see `?addChart`, which matches up with the column names in `?chartMetadata`.
 
 ## Step 4 - Initialize the app
 
-Finally, we need to initialize the app using the updates we've made in the steps above. The easiest way to wrap up the code from Steps 1, 2 and 3 in a custom R script, then reference that script in a call to `safetyGraphicsApp()` (see Appendix 3 for the full script ready to copy/paste). For example, if you save your custom script as `/customChart/mySettings.R` then you would use the following to initialize the app:
+Finally, make sure your working directory is set to the location of you customSettings.R and call safetyGraphicsApp(). The settings page for the new “Lab Distribution – Static” chart will look like this:
 
-``` 
-safetyGraphicsApp(
-  settingsLocation="/customChart", 
-  customSettings="mySettings.R"
-)
-``` 
+![image](https://user-images.githubusercontent.com/3680095/71830375-973e3f00-3074-11ea-8162-88cec1bebda4.png)
 
-As expected, you see our new "Bar Chart Title" setting under the settings tab. Let's change that option from the default value: 
+And here is the chart: 
 
-<img width="470" alt="Screen Shot 2019-10-23 at 7 08 30 AM" src="https://user-images.githubusercontent.com/3680095/67382751-631eac00-f564-11e9-8f98-883f57ecf1a6.png">
+![image](https://user-images.githubusercontent.com/3680095/71830432-b9d05800-3074-11ea-8e95-613d4f06290e.png)
 
-And here is our sweet new custom chart: 
-
-![image](https://user-images.githubusercontent.com/3680095/67382917-a37e2a00-f564-11e9-9eb0-3060cff121d5.png)
-
-It looks like we've got the same number of observations for all labs in our sample data. 
-
-Three additional examples of this process are provided below. The appendices describe the technical framework in more detail and explains how to update the underlying metadata files to add a new default chart type to the application. 
+There are options that will let save the custom code in other locations and/or automatically add a chart each time you run the app. See ?safetyGraphicsApp, ?addChart and ?addSettings for details. 
  
-# Example 3 - Custom Static Graphic
+# Example 3 - Interactive Histogram
 
-Now let's create a custom chart that shows the distribution of lab values with a simple Box plot using `ggplot2`. The charting function is shown below, and the full script with `addSetting()` and `addChart()` is saved in Appendix 3:
-
-```
-labdist<-function(data,settings){
-  mapped_data <- data %>%
-    select(Value = settings[["value_col"]], Measure = settings[["measure_col"]])%>%
-    filter(!is.na(Value))
-  
-  ggplot(data = mapped_data, aes(x = Measure, y = Value)) + 
-    geom_boxplot(fill = settings[["boxcolor"]]) +
-    scale_y_log10() +
-    theme_bw() + 
-    theme(axis.text.x = element_text(angle = 25, hjust = 1),
-          axis.text = element_text(size = 12),
-          axis.title = element_text(size = 12))
-}
-```
-
-And here's the chart:
-
-![](https://user-images.githubusercontent.com/14199771/67016263-eacc6c80-f0c5-11e9-9f03-9cc1f12a5a1d.png)
-
-This example expands on the initial barplot example in the following ways: 
-- The path of the chart script is saved as `custom_location` at the top of the script and re-used throughout. 
-- The custom script is saved as "/customBoxplot/customSettings.R".  Which simplifies calling the app to: `safetyGraphicsApp(settingsLocation="/customBoxplot")` since "customSettings.R" is the default value for the `customSettings` parameter.
-- The `labdist()` charting function performs some simple data manipulation to prepare the data for the plot (see the derivation of `mapped_data`. Because our settings object is generated dynamically, it is often helpful to convert these dynamic text strings into consistent names to be used in downstream charting functions that use non-standard evaluation.
- 
-# Example 4 - Custom Shiny Module 
-
-We can expand on our static boxplot from Example 1 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, transform the y-axis scale, and show/hide outliers:
+We can expand on our static boxplot from Example 2 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, transform the y-axis scale, and show/hide outliers:
 
 ![](https://user-images.githubusercontent.com/14199771/67016434-2ff09e80-f0c6-11e9-892b-94e57438ca9a.png)
 
@@ -205,7 +171,7 @@ This example expands on the static boxplot example in the following ways:
 
 The full code for the custom script is saved in Appendix 3. 
 
-# Example 3 - Custom htmlwidget
+# Example 4 - Custom htmlwidget (Coming soon!)
 
 Custom `htmlwidgets` are not currently supported via `addChart()` and addSetting()`, but we plan to add support in future release. 
 
@@ -295,51 +261,27 @@ If you've added a plotly chart:
 
 # Appendix 3 - Full Custom Scripts for Examples
 
-## Full Code for Example 2
+## Full Code for Example 1 - Hello World
 
 ```
-#####################################################################
-# Step 1 - Write custom chart code
-#####################################################################
-countLabs<- function(data, settings){
-  counts <- table(data[[setting$measure_col]])
-  barplot(counts, main=settings$barChartTitle)
+# Step 1 - Write custom chart code 
+helloWorld <- function(data,settings){
+  plot(-1:1, -1:1)
+  text(runif(20, -1,1),runif(20, -1,1),"Hello World")
 }
 
-#####################################################################
-# Step 2 - Initialize Custom Settings
-#####################################################################
-addSetting(
-  text_key="barChartTitle", 
-  label="Bar Chart Title", 
-  description="Title for the Lab Count Bar Chart", 
-  setting_type="character", 
-  setting_cat="appearance", 
-  default="Lab Count", 
-  settingsLocation=getwd()
+# Step 2 - Initialize Custom Settings 
+# Not Applicable!
+
+# Step 3 - Initialize the custom chart 
+addChart( 
+  chart=”hello_world”,
+  main=”helloWorld",
+  label=”Hello World”, 
 )
-
-#####################################################################
-# Step 3 - Initialize the custom chart
-#####################################################################
-addChart(
-  chart="count_labs", #all lower case
-  main="countLabs",  #the name of your function created in step 1
-  label="Count Labs - Demo",
-  settingsLocation = getwd(),
-  requiredSettings=c("measure_col","barChartTitle"),
-  type="static"
-)
-
-# To initialize the chart run:
-# safetyGraphicsApp(
-#  settingsLocation="/customChart", 
-#  customSettings="mySettings.R"
-#)
-
 ```
 
-## Full Code for Example 3
+## Full Code for Example 2 - Static Histogram
 
 ```
 custom_location<-"customBoxplot/"
@@ -386,13 +328,9 @@ addChart(
   requiredSettings=c("boxcolor","value_col","measure_col"),
   type="static"
 )
-
-#To call the app run: 
-#safetyGraphicsApp(settingsLocation="/customBoxplot")
-
 ```
 
-## Full Code for Example 4
+## Full Code for Example 3 - Interactive Histogram
 
 ```
 custom_location<-"customBoxplot/"
