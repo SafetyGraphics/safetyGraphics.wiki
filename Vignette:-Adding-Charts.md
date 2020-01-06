@@ -229,7 +229,7 @@ The `addChart()` and  `addSetting()` functions (and their evil twins `removeChar
 
 - **Standards Metadata (standardsMetadata.csv)**: This file contains information about the default values for the settings for each data standard (specifically for data mapping settings). The file helps the Shiny app automatically detect data standards in uploaded files and automate settings configuration if the data is in a standard format. The structure of the file is 1 row per setting and 1 column per data standard. While all settings are represented, all rows corresponding to non-data mapping settings should be left blank.
 
-# Appendix 2 - Step-by-Step Process for Contributing a New a Default Chart to safetyGraphics Package
+# Appendix 2 - Step-by-Step Process for Contributing a New Default Chart to safetyGraphics Package
 
 1. Make a new branch of the safetyGraphics master [repository](https://github.com/SafetyGraphics/safetyGraphics).
 
