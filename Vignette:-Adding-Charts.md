@@ -39,8 +39,8 @@ addChart(
 Then initialize the app (Step 4) by running: 
 
 ```
-> setwd('/path/to/the/file/above')
-> safetyGraphicsApp()
+setwd('/path/to/the/file/above')
+safetyGraphicsApp()
 ```
 
 Once the app opens, click the charts tab to view the new custom "hello_world" chart. 
