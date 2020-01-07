@@ -45,7 +45,7 @@ Then initialize the app (Step 4) by running:
 
 Once the app opens, click the charts tab to view the new custom "hello_world" chart. 
 
-![image](https://user-images.githubusercontent.com/3680095/71821298-c0080980-305f-11ea-979e-6574ac30f706.png)
+<img src="https://user-images.githubusercontent.com/3680095/71821298-c0080980-305f-11ea-979e-6574ac30f706.png" style='max-width:700px'>
 
 # Example 2 - Detailed Walkthrough
 
@@ -85,13 +85,14 @@ ggplot(
 
 As expected, running this code creates a simple box plot. 
 
-![image](https://user-images.githubusercontent.com/3680095/71827082-70303f00-306d-11ea-8224-0944efca95ec.png)
+<img src="https://user-images.githubusercontent.com/3680095/71827082-70303f00-306d-11ea-8224-0944efca95ec.png" style='max-width:700px'>
 
 ### Step 1.3 - Convert Static Chart Code to a Function
 
 After the chart is working on the sample data, you need to update it to a function that will work with any data set that the user loads in the shiny app.  Replace hard coded parameters with references to the settings defined in the safetyGraphics metadata object as shown below. 
 
-![image](https://user-images.githubusercontent.com/3680095/71829373-7bd23480-3072-11ea-9ac5-9b6dbb0c82d3.png)
+<img src="https://user-images.githubusercontent.com/3680095/71829373-7bd23480-3072-11ea-9ac5-9b6dbb0c82d3.png" style='max-width:700px'>
+
 
 Some additional notes about this process are provided below. This is really the hardest part of creating a custom chart, so don't hesitate to [ask us questions](https://github.com/SafetyGraphics/safetyGraphics/issues) if you run in to problems. 
  - The code to create the chart must be wrapped in a function that takes 2 parameters as inputs: `data` and `settings` as shown in line 1 above. When the chart function is called by Shiny, these parameters are generated dynamically within the app; `data` represents the user selection in the Data module, and `settings` represents the selections in the Settings Module.
@@ -109,11 +110,11 @@ Next, we'll add any new settings to the app by calling the `addSetting()` functi
 
 First, we need to determine which settings are already defined. As noted above, our chart uses 3 settings: `value_col`, `measure_col` and `box_color`. In most cases you can just examine the  `settingsMetadata` data frame. Either view it with view(settingsMetadata) or use code like this:
  
-![image](https://user-images.githubusercontent.com/3680095/71829757-52fe6f00-3073-11ea-94c1-cee5e9e03553.png)
+<img src="https://user-images.githubusercontent.com/3680095/71829757-52fe6f00-3073-11ea-94c1-cee5e9e03553.png" style='max-width:700px'>
 
 In some complex cases, it might be easier to examine the metadata object directly. To do this, you can create a shell settings object and then check to see if the settings exist:
 
-![image](https://user-images.githubusercontent.com/3680095/71829821-73c6c480-3073-11ea-973c-37281762a0b0.png)
+<img src="https://user-images.githubusercontent.com/3680095/71829821-73c6c480-3073-11ea-973c-37281762a0b0.png" style='max-width:700px'>
 
 As shown in the output above, our example uses 2 pre-loaded settings (`measure_col` and `value_col`) and one new setting (`boxcolor`). We add boxcolor to the metadata using the `addSetting()` function as shown below. 
 
@@ -150,11 +151,11 @@ For full details about each parameter see `?addChart`, which matches up with the
 
 Finally, make sure your working directory is set to the location of you customSettings.R and call safetyGraphicsApp(). The settings page for the new “Lab Distribution – Static” chart will look like this:
 
-![image](https://user-images.githubusercontent.com/3680095/71830375-973e3f00-3074-11ea-8162-88cec1bebda4.png)
+<img src="https://user-images.githubusercontent.com/3680095/71830375-973e3f00-3074-11ea-8162-88cec1bebda4.png" style='max-width:700px'>
 
 And here is the chart: 
 
-![image](https://user-images.githubusercontent.com/3680095/71830432-b9d05800-3074-11ea-8e95-613d4f06290e.png)
+<img src="https://user-images.githubusercontent.com/3680095/71830432-b9d05800-3074-11ea-8e95-613d4f06290e.png" style='max-width:700px'>
 
 There are options that will let you save the custom code in other locations and/or automatically add a chart each time you run the app. See ?safetyGraphicsApp, ?addChart and ?addSettings for details. 
  
@@ -162,7 +163,7 @@ There are options that will let you save the custom code in other locations and/
 
 We can expand on our static boxplot from Example 2 by adding some interactivity.  Placing our boxplot in a Shiny module will allow the user to make chart-specific aesthetic adjustments on the fly.  In this example, we've added the ability to add/remove individual data points, transform the y-axis scale, and show/hide outliers:
 
-![](https://user-images.githubusercontent.com/14199771/67016434-2ff09e80-f0c6-11e9-892b-94e57438ca9a.png)
+<img src="https://user-images.githubusercontent.com/14199771/67016434-2ff09e80-f0c6-11e9-892b-94e57438ca9a.png" style='max-width:700px'>
 
 This example expands on the static boxplot example in the following ways:
 - Most of the underlying code for manipulating the dataset and creating the `ggplot2` figure is identical to the static boxplot example. However, we've added some conditional statements to modify the boxplot based on the user selections.
@@ -185,7 +186,7 @@ This appendix provides a detailed technical description of the settings framewor
 
 Behind the scenes, the settings are stored as a `list`, which is updated in real time as the user makes changes in the Shiny settings module. A small chunk of a typical settings `list` is shown below. Note that this was generated using `generateSettings(standard="adam")`. More details on this and other functions related to settings is provided below. 
 
-![image](https://user-images.githubusercontent.com/3680095/67284859-ca792500-f4ac-11e9-9c70-fc0565447b7b.png)
+<img src="https://user-images.githubusercontent.com/3680095/67284859-ca792500-f4ac-11e9-9c70-fc0565447b7b.png" style='max-width:700px'>
 
 As described in the examples above, the current settings `list` is passed directly to the chart function whenever a user views a chart in the shiny app. Each control in the settings module is tied to a single component in the setting `list` using a unique key. That unique key defines the setting's position in the list. You can see the unique key for any setting by hovering over the title for the control in the shiny app. As an example, the "ID column" control has a unique key of "id_col", which is accessible in the settings `list` via `settings$id_col`, which would resolve to "USUBJID", the default value for the ADaM data standard, in our sample settings above. The settings framework also supports nested settings. A double dash "--" indicates a level of nesting in the `list`, so a setting ID of "measure_values--ALT" would be accessed as `settings[["measure_values"]][["ALT"]]`, which would resolve to "Alanine Aminotransferase (U/L)" in our sample settings. 
 
