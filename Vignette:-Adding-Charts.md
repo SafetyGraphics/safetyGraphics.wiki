@@ -49,7 +49,7 @@ Once the app opens, click the charts tab to view the new custom "hello_world" ch
 
 # Example 2 - Detailed Walkthrough
 
-Our second example goes through the chart creation process step-by-step for a more realistic example. An understanding of the underlying infrastructure for safetyGraphics will help here, so we recommend reviewing the first [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide) and the [Technical Details Appendix](#Appendix-1---Technical-Details) at the end of this document before diving in.
+Our second example goes through the chart creation process step-by-step for a more realistic example. An understanding of the underlying infrastructure for safetyGraphics will help here, so we recommend reviewing the first [introductory vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Vignette:-Shiny-User-Guide) before diving in. 
 
 ## Step 1 - Create custom chart code
 
@@ -93,8 +93,8 @@ After the chart is working on the sample data, you need to update it to a functi
 
 <img src="https://user-images.githubusercontent.com/3680095/71829373-7bd23480-3072-11ea-9ac5-9b6dbb0c82d3.png" style='max-width:700px'>
 
+This is the hardest part of creating a custom chart, so we've provided some additional notes about this process below. There is also a [technical appendix]() at the end of this document that provides more details about the metadata objects used in this step. Finally, feel free to ask [ask us questions](https://github.com/SafetyGraphics/safetyGraphics/issues) if you run in to problems. 
 
-Some additional notes about this process are provided below. This is really the hardest part of creating a custom chart, so don't hesitate to [ask us questions](https://github.com/SafetyGraphics/safetyGraphics/issues) if you run in to problems. 
  - The code to create the chart must be wrapped in a function that takes 2 parameters as inputs: `data` and `settings` as shown in line 1 above. When the chart function is called by Shiny, these parameters are generated dynamically within the app; `data` represents the user selection in the Data module, and `settings` represents the selections in the Settings Module.
   - The `data` parameter is saved as a `data.frame`, and a preview of the current data is conveniently available in the data tab.  
   - The `settings` parameter is saved as a `list` and is slightly more complex. Each setting shown on the settings page has a unique ID (called a `text_key` in the package) that gives its position in the settings `list`. In our example, the "Measure column" setting has the ID `measure_col` and is accessed in the charting function via `settings$measure_col`. Additional technical documentation about the `settings` list is provided in Appendix 1.
