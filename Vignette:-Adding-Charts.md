@@ -109,11 +109,11 @@ This is the hardest part of creating a custom chart, so we've provided some addi
 
 Next, we'll add any new settings to the app by calling the `addSetting()` function in our `customSettings.R` function.  
 
-First, we need to determine which settings are already defined. As noted above, our chart uses 3 settings: `value_col`, `measure_col` and `box_color`. In most cases you can just examine the  `settingsMetadata` data frame. Either view it with view(settingsMetadata) or use code like this:
+First, we need to determine which settings are already defined. As noted above, our chart uses 3 settings: `value_col`, `measure_col` and `box_color`. In most cases you can just examine the  `settingsMetadata` data frame, which contains all settings available in safetyGraphics, along with details about each. Either view it with view(settingsMetadata) or use code like this:
  
 <img src="https://user-images.githubusercontent.com/3680095/71829757-52fe6f00-3073-11ea-94c1-cee5e9e03553.png" style='max-width:700px'>
 
-In some complex cases, it might be easier to examine the metadata object directly. To do this, you can create a shell settings object and then check to see if the settings exist:
+In some complex cases, it might be easier to examine the metadata object directly (rather than the data frame representation). To do this, you can create a shell settings object and then check to see if the settings exist:
 
 <img src="https://user-images.githubusercontent.com/3680095/71829821-73c6c480-3073-11ea-973c-37281762a0b0.png" style='max-width:700px'>
 
