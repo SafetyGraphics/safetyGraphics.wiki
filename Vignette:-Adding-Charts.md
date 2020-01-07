@@ -55,11 +55,11 @@ Our second example goes through the chart creation process step-by-step for a mo
 
 The first, and most complicated, step is to write the code for the custom chart. It's easiest to break this process down in to 3 smaller steps.  
 
-1. Create customSettings.R script
+1. Create customSettings.R file
 2. Make static code using sample data
 3. Covert static chart code to Function
 
-### Step 1.1 - Create customSettings.R Script
+### Step 1.1 - Create customSettings.R file
 
 First, Create a file called customSettings.R and save it in your working directory. All of the code in the following steps goes in this file. Note that when you run the app, custom medatadata files will be saved in your working directory, so you might want to call setwd() and put this somewhere out of the way. 
 
