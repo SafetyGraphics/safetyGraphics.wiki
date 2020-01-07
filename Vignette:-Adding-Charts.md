@@ -103,7 +103,7 @@ This is the hardest part of creating a custom chart, so we've provided some addi
 - Note that we dynamically identify the `Value` and `Measure` columns in lines 4 and 5 by referencing the `settings` object.  This code, as opposed to directly specifying a column name like `data$PARAM`, allows the chart to work with any data standard.
 - Line 9 initializes the chart using `ggplot()` with the newly derived `mapped_data`.
 - Line 13 introduces a custom setting - `settings[["boxcolor"]]` - so that the user can specify a color for the bars in the shiny app if desired. All custom settings must be initialized using the `addSetting()` function; this process is described in Step 2 below. 
-- Finally, note that the process for defining custom "htmlwidget" and "shiny module" charts is slightly different than the sample code above; examples 3 provides basic example for a shiny module, and htmlwidgets are discussed in Appendix 2. 
+- Finally, note that the process for defining custom "htmlwidget" and "shiny module" charts is slightly different than the sample code above; example 3 provides basic example for a shiny module, and htmlwidgets are discussed in Appendix 2. 
 
 ## Step 2 - Add custom settings to the App
 
