@@ -69,6 +69,7 @@ Next, write some sample code for your chart using a sample data set (the `adlbc`
 
 ```
 library(safetyGraphics)
+library(ggplot2)
 ggplot(
 	data = adlbc, 
 	aes(x = PARAM, y = AVAL)
