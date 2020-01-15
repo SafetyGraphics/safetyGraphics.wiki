@@ -16,14 +16,14 @@ AdAM_Partial<-read.csv(paste0(data_url,'SampleData_PartialADaM.csv'))
 NoStandard<-read.csv (paste0(data_url,'SampleData_NoStandard.csv'))
 AdAM <- adlbc # this reloads the sample data, which will be ignored unless it's loaded in to the session
 
-#Initialize the app
+#Initialize the app with data from the session
 safetyGraphicsApp(loadData=TRUE)
 
 ```
 
-Clicking on the data tab shows the 5 pre-loaded data sets. 
+Clicking on the data tab shows the 5 pre-loaded data sets with their different data standards. 
 
-<img src="https://user-images.githubusercontent.com/3680095/72439124-4fa26c00-3774-11ea-93f8-c014fe71caa4.png" style='max-width:200px'>
+<img src="https://user-images.githubusercontent.com/3680095/72439124-4fa26c00-3774-11ea-93f8-c014fe71caa4.png" width=300>
 
 This data load process can easily be combined with the chart workflow described below (including `customSettings.R` programs) to create easily reusable, custom workflows. 
 
