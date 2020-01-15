@@ -14,7 +14,7 @@ SDTM<-read.csv(paste0(data_url,'SampleData_SDTM.csv'))
 SDTM_Partial<-read.csv(paste0(data_url,'SampleData_PartialSDTM.csv'))
 AdAM_Partial<-read.csv(paste0(data_url,'SampleData_PartialADaM.csv'))
 NoStandard<-read.csv (paste0(data_url,'SampleData_NoStandard.csv'))
-AdAM <- adlbc # loadData=TRUE overrides the default behavior where adlbc is automatically preloaded into the app
+AdAM <- adlbc #loadData=TRUE overrides the default behavior where adlbc is automatically preloaded into the app
 
 #Initialize the app with data from the session
 safetyGraphicsApp(loadData=TRUE)
