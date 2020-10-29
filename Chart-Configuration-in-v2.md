@@ -51,6 +51,24 @@ A [shiny module]() using the typical workflow.
 - `ui` *required* - name of the module's ui function
 - `init` - same as above.
 
+# Adding Custom Charts to safetyGraphics
+
+The charts in the app are defined using the `charts` parameter in `safetyGraphicsApp()`. There are 2 functions that can be used to easily generate a custom list of charts: 
+- `MakeChartConfig(files, dirs)` - Takes a list of yaml config files and/or directories containing yaml config files and returns a list object with the all configs found in those locations (relative to the working directory). This is frequently used behind the scenes since the default value for the `charts` parameter in `safetyGraphicsApp()` is `MakeChartList(dirs="inst/config/charts")`. 
+- `AddChartConfig(charts, file)` - Adds the config(s) found single yaml file to an existing charts list. 
+
+To add a single chart defined in "myCustomChart.yaml" to the safetyGraphics you could run:
+
+```
+defaultCharts<-MakeChartConfig(dirs="inst/config/charts")
+customCharts<-addChartConfig(defaultCharts,"myCustomChart.yaml") 
+
+#Or the code below gives the same result
+#customCharts <-MakeChartConfig(dirs="inst/config/charts", files=c("myCustomChart.yaml"))  
+
+safetyGraphicsApp(charts=customCharts)
+```
+
 
 
 
