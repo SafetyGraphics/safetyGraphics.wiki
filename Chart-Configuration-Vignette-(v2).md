@@ -1,47 +1,69 @@
 # Overview
 
-The safetyGraphics shiny app can be used to display a wide variety of charts. This vignette provides details about how to add charts to safetyGraphics, and then walks through several examples with step-by-step instructions.
+The safetyGraphics shiny app can be used to display a wide variety of charts. This vignette provides technical details about charting process including technical specifications and step-by-step instructions. Let's start with an example!
 
-# Steps to Add a Chart
+# Example 1 - Outlier Explorer 
 
-There are 3 steps required to add a chart in `safetyGraphics`
-
-1. Create a configuration file
-2. Create workflow functions (if needed)
-3. Initialize the app
-
-Let's take a look at a simple example and then discuss technical details.
-
-# Example 1 - Labs Box Plot
-
-To create a simple chart, first create a "labsBoxPlot.yaml" configuration file in your working directory: 
-```
-label: Example 1 - Box Plot of Lab Data
-type: plot
-domain: labs
-workflow:
-  main: labsBoxPlot
-```
-
-Next, create `labsBoxPlot.R` in the same location: 
+In this section, we create a spaghetti plot and add it to the safetyGraphics app; the following sections circle back and walk through the details. First, create a stand-alone plot for a single data set:
 
 ```
-labsBoxPlot <- function(data,settings){
-    mapped_data <- data %>%
-        select(
-             CustomValue = settings[["value_col"]], 
-             CustomMeasure = settings[["measure_col"]]
-        )
+# Load labs data
+labs <- read.csv(
+    'https://raw.githubusercontent.com/RhoInc/data-library/master/data/clinical-trials/renderer-specific/adbds.csv',
+    stringsAsFactors = FALSE, 
+    na.strings = c("NA","")
+)
 
-    ggplot(data = mapped_data, aes(x = CustomMeasure, y = CustomValue)) + geom_boxplot() 
+# Define data mapping using a format similar to a safetyGraphics mapping 
+settings <- list(
+  id_col="USUBJID",
+  value_col="STRESN",
+  measure_col="TEST",
+  studyday_col="DY",
+)
+
+# Define a plotting function that takes data and settings as inputs 
+spaghettiPlot <- function( data, settings ){
+    # define plot aes - note use of standard evaluation! 
+    plot_aes <- aes_(
+        x=as.name(settings$studyday_col), 
+        y=as.name(settings$value_col), 
+        group=as.name(settings$id_col)
+    )
+    #create the plot
+    p<-ggplot(data = labs, aes_(x = measure_col, y = CustomValue)) +
+    geom_path(alpha=0.15) + 
+    facet_wrap(
+        as.name(measure_col),
+         scales="free_y"
+    )
+    return(p)
 }
+
+# draw the plot
+spaghettiPlot(labs, settings)
+
 ```
 
-Finally, save the files in your working directory and initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
+OK - we've got a plot with panels:
 
 <insert screenshot>
 
-Next, we'll discuss more details regarding the chart configuration and workflow functions. 
+To add this chart to safetyGraphics, create a ".yaml" configuration file in your working directory: 
+
+```
+label: Example 1 - Spaghetti Plot 
+type: plot
+domain: labs
+workflow:
+  main: spaghettiPlot
+```
+
+Finally, just initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
+
+<insert screenshot>
+
+Notice that the chart ran just fine with with the default labs data in safetyGraphics. Next, we'll discuss more details regarding the chart configuration and workflow functions. 
 
 # Chart Configuration
 
@@ -107,3 +129,13 @@ customCharts<-addChartConfig(defaultCharts,"myCustomChart.yaml")
 
 safetyGraphicsApp(charts=customCharts)
 ```
+
+# Steps to Add a Chart
+
+There are 3 steps required to add a chart in `safetyGraphics`
+
+1. Create a configuration file
+2. Create workflow functions (if needed)
+3. Initialize the app
+
+Let's take a look at an example and then discuss technical details.
