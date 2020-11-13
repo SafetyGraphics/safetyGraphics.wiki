@@ -1,20 +1,20 @@
 # Overview
 
-The safetyGraphics shiny app can be used to display a wide variety of charts. Several charts are included by default, and many more can be added! This vignette provides details about how to add charts to safetyGraphics, and then walks through several examples with step-by-step instructions.
+The safetyGraphics shiny app can be used to display a wide variety of charts. This vignette provides details about how to add charts to safetyGraphics, and then walks through several examples with step-by-step instructions.
 
 # Steps to Add a Chart
 
 There are 3 steps required to add a chart in `safetyGraphics`
 
 1. Create a configuration file
-2. Create workflow functions
+2. Create workflow functions (if needed)
 3. Initialize the app
 
 Let's take a look at a simple example and then discuss technical details.
 
 # Example 1 - Labs Box Plot
 
-To create a simple chart, first create a "labsBoxPlot.yaml" configuration file with the following content: 
+To create a simple chart, first create a "labsBoxPlot.yaml" configuration file in your working directory: 
 ```
 label: Example 1 - Box Plot of Lab Data
 type: plot
@@ -44,6 +44,7 @@ Finally, save the files in your working directory and initialize the app by call
 Next, we'll discuss more details regarding the chart configuration and workflow functions. 
 
 # Chart Configuration
+
 Chart configuration files are typically saved as YAML - the parameters used in the YAML file are:
 
 - type: Type of chart. This generally syncs up with [shiny outputs/renderers](). See ?chartsTab for a full list of options. *Required* 
@@ -52,7 +53,7 @@ Chart configuration files are typically saved as YAML - the parameters used in t
 - package: The package where the `{htmlwidget}` is saved *Required when type is "htmlwidget". Optional otherwise.*
 - workflow: One or more items in the workflow used to create the chart. More detail about the in the following section. *Required* 
 
-The YAML configuration files are generally processed using `safetyGraphics::makeChartConfig()`, which converts them to an R list which is then passed to `safetyGraphicsApp()`. This process adds a few additional parameters:
+Before the app is initialized, the raw YAML configuration files are typically converted to a list using `safetyGraphics::makeChartConfig()`. This process adds a few additional parameters:
 
 - name: Name of the chart - pulled from the YAML file name. 
 - path: Full path of the YAML file
@@ -60,9 +61,7 @@ The YAML configuration files are generally processed using `safetyGraphics::make
  
 # Workflow Configuration
 
-The workflow section of the configuration defines the process used to draw a chart by identifying one or more R functions that are loaded in to shiny and then used to create the chart. Every workflow must define how the chart is drawn, and many workflows will also customize the `data` and `mapping` objects used by safetyGraphics so that they can be used by the charts. 
-
-Any number of functions can be identified, but only a few key functions will be called directly by the shiny app (other functions can then be called within those key functions as needed). The exact parameterization of the workflow is different for different chart types, so the details for each type of chart are defined below. 
+The workflow section in YAML identifies one or more R functions that are used to create the chart. Every workflow must define how the chart is drawn, and some workflows also customize the default `data` and `settings` objects provided by safetyGraphics so that they can be used by the charts. The exact parameterization of the workflow is different for different chart types, so the details for each type of chart are defined below. 
 
 ## Workflow - Default
 
@@ -87,6 +86,9 @@ A [shiny module]() using the typical workflow.
 # Workflow Functions
 
 <Section describing function creation coming soon> 
+
+- Any number of functions can be identified, but only a few key functions will be called directly by the shiny app (other functions can then be called within those key functions as needed).
+
 
 # Adding Custom Charts to safetyGraphics
 
