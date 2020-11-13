@@ -47,7 +47,7 @@ spaghettiPlot(labs, settings)
 
 OK - we've got a plot with panels:
 
-<insert screenshot>
+**insert screenshot**
 
 To add this chart to safetyGraphics, create a ".yaml" configuration file in your working directory: 
 
@@ -61,7 +61,7 @@ workflow:
 
 Finally, just initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
 
-<insert screenshot>
+**insert screenshot**
 
 Notice that the chart ran just fine with with the default labs data in safetyGraphics. Next, we'll discuss more details regarding the chart configuration and workflow functions. 
 
