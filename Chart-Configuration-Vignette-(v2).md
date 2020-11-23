@@ -75,13 +75,98 @@ Finally, note that this particular example is inspired by `safetyCharts::safety_
 
 # Example 2 - Shiny Module
 
+In addition to static charts, safetyGraphics also support Shiny Modules. Once you're [familiar](https://shiny.rstudio.com/articles/modules.html) [with](https://mastering-shiny.org/scaling-modules.html) [modules](https://emilyriederer.netlify.app/post/shiny-modules/), they are relatively straightforward to use with safetyGraphics. Let's take a look at a simple module that extends the functionality of static chart from the example above. Once again, this example is based upon `safetyCharts`, and you can see the [code](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/mod_safetyOutlierExplorer.R) and [config](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerModule.yaml) on GitHub. 
 
+The main difference from a static chart is that the workflow section of the YAML file must specify `ui` and `server` functions instead of a `main` charting function. In our example, we define a simple UI function that allows users to select which lab measurements should be included in the plot: 
 
-# Example 3 - HTML widget
+``` 
+safetyOutlierExplorer_ui <- function(id) {
+    ns <- NS(id) 
+    sidebar<-sidebarPanel(
+        selectizeInput(
+            ns("measures"), 
+            "Select Measures", 
+            multiple=TRUE, 
+            choices=c("")
+        )
+    )
+    main<-mainPanel(plotOutput(ns("outlierExplorer")))
+    ui<-fluidPage(
+        sidebarLayout(
+            sidebar,
+            main,
+            position = c("right"),
+            fluid=TRUE
+        )
+    )
+    return(ui)
+}
+``` 
 
-# Example 4 - Chart with Custom Initialization Function
+And then a server function that populates the control for selecting measurements and then draws the plot - using the same ggplot2 function as above! Note that the server function takes a single reactive `params` object containing the data (`params$data`) and settings (`param$settings`) as input. 
 
+``` 
+safetyOutlierExplorer_server <- function(input, output, session, params) {
 
+    ns <- session$ns
+    # Populate control with measures and select all by default
+    observe({
+        measure_col <- params()$settings$measure_col
+        measures <- unique(params()$data[[measure_col]])
+        updateSelectizeInput(
+            session, 
+            "measures",
+            choices = measures,
+            selected = measures
+        )
+    })
+
+    # cusomize selected measures based on input
+    settingsR <- reactive({
+        settings <- params()$settings
+        settings$measure_values <- input$measures
+        return(settings)
+    })
+
+    #draw the chart
+    output$outlierExplorer <- renderPlot({safety_outlier_explorer(params()$data, settingsR())})
+}
+```
+
+Finally, the YAML file looks like this  - just the workflow and label changes from Example 1: 
+
+```
+label: Outlier Explorer (module)
+type: module
+domain: labs
+workflow:
+  ui: safetyOutlierExplorer_ui
+  server: safetyOutlierExplorer_server
+``` 
+
+Initializing the app as usual with `safetyGraphicsApp(chartSettingsPaths=getwd())` gives: 
+![image](https://user-images.githubusercontent.com/3680095/100016330-3d875600-2da7-11eb-9fe9-e4d22fb5b5be.png)
+
+And unselecting a few measures gives: 
+![image](https://user-images.githubusercontent.com/3680095/100016436-69a2d700-2da7-11eb-9ee0-53f0104206db.png)
+
+# Example 3 - htmlwidgets and init functions
+
+You can also add custom htmlwidgets to safetyGraphics. In fact, many of the [default charts](https://github.com/SafetyGraphics/safetyCharts/tree/dev/inst/htmlwidgets) imported from safetyCharts are javascript libraries that are imported as htmlwidgets. Like shiny modules, htmlwidgets are relatively simple to use once you are [familiar with the basics](https://www.htmlwidgets.org/). 
+
+The biggest differences between widgets and other charts in safetyGraphics are: 
+
+1. The widget must be contained in a package, which must be specified in the YAML file. 
+2. The widget expects a `widget` item giving the name of the widget in the YAML workflow. 
+3. By default, the data and settings for a widget are passed in a list (`list(data=data, settings=settings)`) to the `x` parameter in `htmlwidget::createWidget`.  
+
+Items 1 and 2 above are simple enough, but #3 is likely to create problems unless the widget is designed specifically for usage with safetyGraphics. That is, if the widget isn't expecting `x$settings` to be a list that it uses to configure the chart, it probably isn't going to work as expected. 
+
+Fortunately, there's a workaround built in to safetyGraphics in the form of `init` workflow functions. Init functions run before the chart is drawn, and can be used to create custom parameterizations. The init function should take `data` and `settings` as inputs and return `params` which should be a list which is then provided to the chart (see the appendix for more details). As an example, let's create an init function that allows us to look at Adverse Events using the existing `sunburstR` package. 
+
+```
+Coming soon!
+```
 
 # Appendix #1 - Chart Configuration Specifications
 
