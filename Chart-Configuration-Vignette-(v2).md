@@ -209,3 +209,19 @@ A [shiny module]() using the typical workflow.
 - `server` *required* - name of the module's server function
 - `ui` *required* - name of the module's ui function
 - `init` - same as above.
+
+# Appendix 2 - Technical workflow
+
+This appendix attempts to describe most of the technical process used to render a chart using the standard safetyGraphics workflow. 
+
+1. `safetyGraphicsApp()` is called with the default settings with a `chartSettingsPaths`. 
+2.  `app_startup` calls `MakeChartConfig()`. If no path was specified, it looks for charts in the `inst/config` folder of safetyCharts. 
+3. `MakeChartConfig` converts YAML files in the specified directories to a list (code)
+4. `MakeChartConfig` attempts to save the functions defined in the workflow section of the YAML to that same list under a `functions` parameter.
+5. That list of charts is returned to `safetyGraphicsApp()` and then promptly passed to  `app_server` as the `charts` parameter. 
+6. `app_server` then creates modules for each chart.  First, `UIs` are created via `chartsNav` (here) which then calls `ChartsTabUI` (here) which then calls the UI for each specific renderer. 
+7. Then servers are created via `chartsTab` (here), which is where the workflow magic is implemented. 
+8. A parameters object containing mappings and data for the chart are defined based on the specified domain (here)
+9. Then, `init` functions are called to update those parameters if they are defined in the workflow (here). 
+10. Next, those parameters are passed to the correct `chartRendererXXX` functions along with any relevant components of the chart object.
+11. Finally, `chartRendererXXX`  just calls the relevant render function!
