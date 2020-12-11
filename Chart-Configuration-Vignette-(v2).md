@@ -2,7 +2,7 @@
 
 The `safetyGraphics` shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions, but first we need to talk about a 2nd package ...
 
-# Introducing the safetyCharts R package
+# Introducing {safetyCharts}
 
 While this is technically a vignette for {safetyGraphics}, the {safetyCharts} package is just as important here. The roles of the packages can be summarized in just a few words: 
 
