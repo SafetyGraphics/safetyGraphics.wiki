@@ -1,6 +1,16 @@
-# Overview
+# Introduction
 
-The `safetyGraphics` shiny app can be used to display a wide variety of charts. The `safetyCharts` package contains many charts that are included by default, but users can also add charts from other packages or create their own charts from scratch. This vignette provides technical details about charting process including technical specifications and step-by-step instructions. 
+The `safetyGraphics` shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions, but first we need to talk about a 2nd package ...
+
+# Introducing the safetyCharts R package
+
+While this is technically a vignette for {safetyGraphics}, the {safetyCharts} package is just as important here. The roles of the packages can be summarized in just a few words: 
+
+ **The {safetyGraphics} platform displays charts from {safetyCharts}.**
+ 
+This relationship is central to the technical framework for the safetyGraphics app. By itself, the `safetyGraphics` **platform** really doesn't do much! In fact, none of the content on the charting tab is actually found in the `safetyGraphics` package; it's all imported from elsewhere! As you might've guessed, much of that content lives in the `safetyCharts` package. `safetyCharts` has over a dozen charts that are configured to work with safetyGraphics, but can also be used on their own. If you haven't done so, it's worth reviewing the [Intro to safetyCharts Vignette]() (coming soon-ish), which describes how {safetyCharts} in more detail. 
+
+While {safetyGraphics} and {safetyCharts} are designed to work seamlessly together, users can also add charts from other packages. In fact, many of the charts in {safetyCharts} serve are really just wrappers that makes charts from other packages easier to use in {safetyGraphics}. The rest of this vignette provides a series of step-by-step examples detailing how this process works for different types of charts. 
 
 # Example 1 - Static Outlier Explorer 
 
