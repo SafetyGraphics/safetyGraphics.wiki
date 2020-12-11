@@ -1,0 +1,18 @@
+- Data Pipelines and Security Vignette
+    - Intro
+    - Common Safety Graphics Workflows 
+        - Use Hosted Test App - on rstudio.io using sample data 
+        - Use Charts Exported by the App - list some ways to use the exports 
+        - Run App using process created in #427 - point and click to identify data and config
+        - Run App Locally with RStudio - pass in your own data and config
+        - Deploy App to Rstudio connect - And other server technology?
+        - Others? 
+    - Data Sources 
+        - Data loading overview
+        - Notes on specific data sources
+            - data frames - pass them to safetyGraphicsApp()
+            - Other flat files (SAS files, CSV, tab-delimited) - convert to data frame with {haven} then pass them to safetyGraphicsApp()
+            - Database
+                - DB snapshots - Talk about server configuration concerns/strategy. maybe link to some useful packages
+                - Live DB connections - data is not reactive in the app, so this is probably not going to be supported in v2. We should say this.
+    - Security/Validation/QC FAQ - answer any questions and link to useful documentation for R and Shiny. refer to the various workflows above as needed. 
