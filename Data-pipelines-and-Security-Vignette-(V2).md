@@ -32,5 +32,5 @@
     + **Q**: Is {safetyGraphics} validated? 
         - **A** see above, to be expanded
     + **Q**: How do I avoid R not choking on the huge volume of lab data? (from @AlbrechtDurer)
-        - **A** <<coming soon>>
+        - **A** <<Early draft response - needs updates!>> This is a very good question @AlbrechtDurer, and in my experience the answer is complex and varies for different use cases. Focusing on specific toxicities helps, but probably isn't enough in really big studies. In those cases, I think the most important thing is to design a good data pipeline that includes both a database backend (as opposed to loading all of your study data each time you initialize the app) and visualizations that summarize the data in a reasonable way (as opposed to just plotting every single data point in a scatter plot no matter what). Fortunately this is all doable in R, and improvements in this area are our radar for safetyGraphics after v2 goes live.
 
