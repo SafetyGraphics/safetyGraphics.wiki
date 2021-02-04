@@ -31,3 +31,6 @@
         - **A**: No, we advise against loading non-authorized, private, or non-deidentified patient data outside of your organization's firewall. Consult with your IT and QA first. There is huge risk associated with confidentiality, IP, and patient privacy. Also refer to [ShinyApps.io Chapter 8 Security and Compliance](https://docs.rstudio.com/shinyapps.io/security-and-compliance.html). 
     + **Q**: Is {safetyGraphics} validated? 
         - **A** see above, to be expanded
+    + **Q**: How do I avoid R not choking on the huge volume of lab data? (from @AlbrechtDurer)
+        - **A** <<coming soon>>
+
