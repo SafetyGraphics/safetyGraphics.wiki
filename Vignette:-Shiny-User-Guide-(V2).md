@@ -4,7 +4,7 @@ The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface
 
 # Starting the Shiny App
 
-After opening RStudio and making sure you are running R version 3.5 or higher, the application can be started with just a few lines of code. In general, you'll want to load the latest stable release from CRAN: 
+After opening RStudio and making sure you are running R version 3.5 or higher, the application can be started with just a few lines of code. To run the app using demo data from the {safetyCharts} package: 
 
 ```
 install.packages("safetyGraphics") 
@@ -22,27 +22,7 @@ library("safetyGraphics")
 safetyGraphicsApp()
 ```
 
-## Loading Large Files
-
-By default, Shiny only allows users to load files smaller than 5mb. If you want to load a larger file, use the maxFileSize setting when calling the app:
-
-```
-safetyGraphicsApp(maxFileSize = 100)
-```
-
-# Typical Workflow
-
-After opening the app, you will typically follow the workflow below. In short, you will load data (once), tweak settings and view charts (maybe more than once), and then export a snapshot of the charts for other users. 
-
-<img src="https://user-images.githubusercontent.com/3680095/51403731-f4b14700-1b16-11e9-9d5a-fb31df48bb87.png" width="80%" >
-
-This workflow lines up with the items in the toolbar for the App.
-
-<img src="https://user-images.githubusercontent.com/26064686/58193918-276c7700-7c92-11e9-80c9-f2eb77ba5d7c.png"  width="90%">
-
-More information about each step in the process is shown below.
-
-## Load Data
+## Loading Data
 
 When you open the app, you are taken to the Home Tab which contains some general information about the app and links to helpful documentation. Click on the Data Tab and you should see the "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
