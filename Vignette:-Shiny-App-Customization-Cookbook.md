@@ -68,3 +68,15 @@ safetyGraphicsApp(charts=notWidgets)
 ```
 
 For more information about chart customization, including details on how to add new charts, see this [vignette](). #TODO ADD LINK
+
+## Example 5 - Non-standard data
+
+Finally, let's consider how we would start the app for non-standard data. {safetyGraphics} automatically detects AdAM and SDTM data when possible, but for non-standard data, the user must provide a data mapping. This can be done in the app using the data/mapping tab, or can be done when the app is initialized by passing a `mapping` data.frame to `safetyGraphicsApp()`. For example:
+
+```
+notAdAM <- list(labs=safetyData::adam_adlbc %>% rename(id = USUBJID))
+idMapping<- data.frame(domain="labs", text_key="id_col", current="id")
+safetyGraphicsApp(data=notAdam, mapping=idMapping)
+```
+
+Note that the source code to generate the current mapping in the app is available under the settings/metadata tab. 
