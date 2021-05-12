@@ -80,3 +80,48 @@ safetyGraphicsApp(data=notAdam, mapping=idMapping)
 ```
 
 Note that the source code to generate the current mapping in the app is available under the settings/metadata tab. 
+
+## Example 6 - Non-standard data #2
+
+For a more realistic example, consider [this labs data set (csv)](https://raw.githubusercontent.com/SafetyGraphics/SafetyGraphics.github.io/master/pilot/SampleData_NoStandard.csv). The data can be loaded in to safetyGraphics with the code below, but several items in the mapping page need to be filled in:
+
+```
+labs <- read.csv("https://raw.githubusercontent.com/SafetyGraphics/SafetyGraphics.github.io/master/pilot/SampleData_NoStandard.csv")
+safetyGraphics::safetyGraphicsApp(domainData=list(labs=labs))
+```
+
+
+<img src="https://user-images.githubusercontent.com/3680095/117977142-85227f80-b2fe-11eb-9f86-bbeb8ffb8bf4.png" alt="drawing" width="200"/>
+
+After filling in these values, you can click on the setting icon in the header, then metadata and finally on the code sub-header, to see this view: 
+
+![image](https://user-images.githubusercontent.com/3680095/117977441-cfa3fc00-b2fe-11eb-90ca-0a7b709ceade.png)
+
+The code on this page can then be used to restart the app *with the specified settings pre-populated*. The final code looks like this: 
+
+```
+customMapping<-
+structure(list(
+    domain = c("labs", "labs", "labs", "labs", "labs", 
+"labs", "labs", "labs", "labs", "labs", "labs", "labs", "labs", 
+"labs", "labs", "labs", "labs", "labs", "labs"), 
+    text_key = c("id_col", 
+"value_col", "measure_col", "measure_values--ALT", "measure_values--AST", 
+"measure_values--TB", "measure_values--ALP", "normal_col_low", 
+"normal_col_high", "studyday_col", "visit_col", "visitn_col", 
+"unit_col", "baseline_flag_col", "baseline_flag_values", "analysis_flag_col", 
+"analysis_flag_values", "detail_col", "filter_cols"), 
+    current = c("ID", 
+"LBSTRESN", "LBTEST", "Aminotransferase, alanine (ALT)", "Aminotransferase, aspartate (AST)", 
+"Total Bilirubin", "Alkaline phosphatase (ALP)", "LBSTNRLO", 
+"LBSTNRHI", "LBDY", "VIS", "VISN", "LBSTRESU", "", "", "", "", 
+"", "")), 
+    row.names = c(NA, -19L), 
+    class = "data.frame") # call `safetyGraphics(mapping=customMapping)` to restart the app using this mapping
+
+safetyGraphics::safetyGraphicsApp(
+    domainData=list(labs=labs),
+    mapping=customMapping   
+)
+``` 
+
