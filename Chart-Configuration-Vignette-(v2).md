@@ -8,28 +8,24 @@ While this is technically a vignette for {safetyGraphics}, the {safetyCharts} pa
 
  **The {safetyGraphics} platform displays charts from {safetyCharts}.**
  
-This relationship is central to the technical framework for the safetyGraphics app. By itself, the `safetyGraphics` **platform** really doesn't do much! In fact, none of the content on the charting tab is actually found in the `safetyGraphics` package; it's all imported from elsewhere! As you might've guessed, much of that content lives in the `safetyCharts` package. `safetyCharts` has over a dozen charts that are configured to work with safetyGraphics, but can also be used on their own. If you haven't done so, it's worth reviewing the [Intro to safetyCharts Vignette]() (coming soon-ish), which describes how {safetyCharts} in more detail. 
+This relationship is central to the technical framework for the safetyGraphics app. By itself, the `safetyGraphics` **platform** really doesn't do much! In fact, none of the content on the charting tab is actually found in the `safetyGraphics` package; it's all imported from elsewhere! As you might've guessed, much of the default content lives in the `safetyCharts` package. `safetyCharts` has over a dozen charts that are configured to work with {safetyGraphics}, but can also be used on their own. 
 
-While {safetyGraphics} and {safetyCharts} are designed to work seamlessly together, users can also add charts from other packages. In fact, many of the charts in {safetyCharts} serve are really just wrappers that makes charts from other packages easier to use in {safetyGraphics}. The rest of this vignette provides a series of step-by-step examples detailing how this process works for different types of charts. 
+While {safetyGraphics} and {safetyCharts} are designed to work seamlessly together, users can also add charts from other packages. In fact, many of the charts in {safetyCharts} are really just wrappers that load charts from other packages for use in {safetyGraphics}. The rest of this vignette provides a series of step-by-step examples detailing how this process works for different types of charts. 
 
 # Example 1 - Static Outlier Explorer 
 
-In this section, we create a spaghetti plot for tracking outliers in lab data. First, consider the code to create a stand-alone plot for a single data set:
+In this section, we create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
 
 ```
-# Load labs data
-labs <- read.csv(
-    'https://raw.githubusercontent.com/RhoInc/data-library/master/data/clinical-trials/renderer-specific/adbds.csv',
-    stringsAsFactors = FALSE, 
-    na.strings = c("NA","")
-)
+#Use sample clinical trial data sets from the {safetyData} package
+library(safetyData) 
 
 # Define data mapping using a format similar to a safetyGraphics mapping 
 settings <- list(
     id_col="USUBJID",
-    value_col="STRESN",
-    measure_col="TEST",
-    studyday_col="DY"
+    value_col="LBSTRESN",
+    measure_col="LBTEST",
+    studyday_col="LBDY"
 )
 
 # Define a plotting function that takes data and settings as inputs 
@@ -51,14 +47,16 @@ spaghettiPlot <- function( data, settings ){
 }
 
 # draw the plot
-spaghettiPlot(labs, settings)
+spaghettiPlot(safetyData::adam_lbs, settings)
 ```
 
 Running the code above should create a plot with panels:
 
-![image](https://user-images.githubusercontent.com/3680095/100007816-9dc3cb00-2d9a-11eb-8a82-3d9a77e6a402.png)
+TODO: Add screenshot
 
-Adding this chart to safetyGraphics allows us to create the chart with any labs data set using our standard safetyGraphics workflow. First, create a ".yaml" configuration file in your working directory: 
+With very minor modifications, this chart can be added to the safetyGraphics shiny app, which allows us to create the chart with any labs data set using our standard safetyGraphics workflow. 
+
+First, create a ".yaml" configuration file in your working directory: 
 
 ```
 label: Example 1 - Spaghetti Plot 
@@ -68,24 +66,32 @@ workflow:
   main: spaghettiPlot
 ```
 
-This YAML file tells safetyGraphics everything it needs to know to render the chart; See appendix 1 for a full specification for all chart types.  With the charting function and configuration well defined, we can initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
+TODO: Update YAML config with new params, and confirm that the chart still runs as expected
+
+This YAML file tells safetyGraphics everything it needs to know to render the chart (See Appendix 1 for a full specification for all chart types).  With the charting function and configuration well defined, we can initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
 
 ![image](https://user-images.githubusercontent.com/3680095/100011100-3e1bee80-2d9f-11eb-941a-0e23500d1ef7.png)
 
-If you looked closely at the code above you may have noticed some details that allowed the chart to run with a different data set. First, the chart was written as a function taking `data` and `settings` as inputs. Though it can be overridden if needed, this is the expected parameterization for most safetyGraphics charts. Second, the references in settings used mapping parameters that are already defined in `safetyGraphics::meta`. These mappings allow users to dynamically define data attributes for any labs data set, allowing the chart to be reused across many different types of data. 
+If you looked closely at the code above you may have noticed some details that allowed the chart to run in the {safetyGraphics} shiny app with different data sets. First, the chart was written as a function taking `data` and `settings` as inputs. Though it can be overridden if needed, this is the expected parameterization for most charts in {safetyGraphics}. Second, the references in settings used mapping parameters that are already defined in `safetyGraphics::meta`. These mappings allow users to dynamically define data attributes for any labs data set, allowing the chart to be reused across many different types of data. 
 
-Finally, you may have noticed that the `spaghettiPlot` function is referenced in the `main` item the YAML `workflow`. This tells safetyGraphics which function to use to call the chart. In fact, the other components in the initial code chunk aren't used at all in safetyGraphics. The workflow shown in that first code chunk can be helpful when developing a new chart, but should be simplified once the chart function has been created. As such, we propose the following as a more reusable workflow, which we'll use in the remaining examples:
+Finally, you may have noticed that the `spaghettiPlot` function is referenced in the `main` item the YAML `workflow`. This tells safetyGraphics which function to use to call the chart. In fact, the other components in the initial code chunk aren't used at all in safetyGraphics. The workflow shown in that first code chunk can be helpful when developing a new chart, but should be simplified once the chart function has been created.
+
+As such, we propose the following as a more reusable workflow, which we'll use in the remaining examples:
 
 1. Create a new R Project.
 2. Save the `spaghettiPlot()` function as `spaghettiPlot.R` 
-2. Create the `spaghettiPlot.yaml` file
-3. Call `safetyGraphicsApp(chartSettingsPaths=getwd())` to start the app. 
+3. Create the `spaghettiPlot.yaml` file
+4. Call `safetyGraphicsApp(chartSettingsPaths=getwd())` to start the app. 
 
 Finally, note that this particular example is inspired by `safetyCharts::safety_outlier_explorer`, so if you'd like to see a more complex implementation of this spaghetti plot, you can see the [charting function](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/safety_outlier_explorer.R) and [yaml configuration file](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerStatic.yaml) on GitHub.
 
+TODO: Update spaghetti plot links
+
 # Example 2 - Shiny Module
 
-In addition to static charts, safetyGraphics also support Shiny Modules. Once you're [familiar](https://shiny.rstudio.com/articles/modules.html) [with](https://mastering-shiny.org/scaling-modules.html) [modules](https://emilyriederer.netlify.app/post/shiny-modules/), they are relatively straightforward to use with safetyGraphics. Let's take a look at a simple module that extends the functionality of static chart from the example above. Once again, this example is based upon `safetyCharts`, and you can see the [code](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/mod_safetyOutlierExplorer.R) and [config](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerModule.yaml) on GitHub. 
+In addition to static charts, safetyGraphics also support Shiny Modules. Once you're [familiar](https://shiny.rstudio.com/articles/modules.html) [with](https://mastering-shiny.org/scaling-modules.html) [modules](https://emilyriederer.netlify.app/post/shiny-modules/), they are relatively straightforward to use with safetyGraphics. Let's take a look at a simple module that extends the functionality of the static chart from the example above. Once again, this example is based upon `safetyCharts`, and you can see the [code](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/mod_safetyOutlierExplorer.R) and [config](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerModule.yaml) on GitHub. 
+
+TODO: Update spaghetti plot module links
 
 The main difference from a static chart is that the workflow section of the YAML file must specify `ui` and `server` functions instead of a `main` charting function. In our example, we define a simple UI function that allows users to select which lab measurements should be included in the plot: 
 
@@ -131,7 +137,7 @@ safetyOutlierExplorer_server <- function(input, output, session, params) {
         )
     })
 
-    # cusomize selected measures based on input
+    # customize selected measures based on input
     settingsR <- reactive({
         settings <- params()$settings
         settings$measure_values <- input$measures
@@ -154,11 +160,15 @@ workflow:
   server: safetyOutlierExplorer_server
 ``` 
 
+# TODO Add new YAML params
+
 Initializing the app as usual with `safetyGraphicsApp(chartSettingsPaths=getwd())` gives: 
 ![image](https://user-images.githubusercontent.com/3680095/100016330-3d875600-2da7-11eb-9fe9-e4d22fb5b5be.png)
 
 And unselecting a few measures gives: 
 ![image](https://user-images.githubusercontent.com/3680095/100016436-69a2d700-2da7-11eb-9ee0-53f0104206db.png)
+
+# TODO Update images
 
 # Example 3 - htmlwidgets and init functions
 
@@ -175,7 +185,7 @@ Items 1 and 2 above are simple enough, but #3 is likely to create problems unles
 Fortunately, there's a workaround built in to safetyGraphics in the form of `init` workflow functions. Init functions run before the chart is drawn, and can be used to create custom parameterizations. The init function should take `data` and `settings` as inputs and return `params` which should be a list which is then provided to the chart (see the appendix for more details). As an example, let's create an init function that allows us to look at Adverse Events using the existing `sunburstR` package. 
 
 ```
-Coming soon!
+TODO: Coming soon!
 ```
 
 # Appendix #1 - Chart Configuration Specifications
@@ -224,7 +234,7 @@ A [shiny module]() using the typical workflow.
 
 This appendix attempts to describe most of the technical process used to render a chart using the standard safetyGraphics workflow. 
 
-1. `safetyGraphicsApp()` is called with the default settings with a `chartSettingsPaths`. 
+1. `safetyGraphicsApp()` is called with the default settings or with a `chartSettingsPaths`. 
 2.  `app_startup` calls `MakeChartConfig()`. If no path was specified, it looks for charts in the `inst/config` folder of safetyCharts. 
 3. `MakeChartConfig` converts YAML files in the specified directories to a list (code)
 4. `MakeChartConfig` attempts to save the functions defined in the workflow section of the YAML to that same list under a `functions` parameter.
