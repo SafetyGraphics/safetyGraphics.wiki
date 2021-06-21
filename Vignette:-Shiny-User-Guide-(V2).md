@@ -2,9 +2,9 @@
 
 The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface to create shareable safety graphics for any study. 
 
-# Starting the Shiny App
+# Starting the safetyGraphics Demo
 
-After opening RStudio and making sure you are running R version 3.5 or higher, the application can be started with just a few lines of code. To run the app using demo data from the {safetyCharts} package: 
+The shiny application can be started using demo data from the {safetyData} package with just a few lines of code. Opening RStudio, and make sure you're using R version 4.0 or higher and then run:
 
 ```
 install.packages("safetyGraphics") 
@@ -12,19 +12,25 @@ library("safetyGraphics")
 safetyGraphicsApp()
 ```
 
-To load the latest development release from GitHub with `devtools`: 
+You can also access a hosted version of the demo app [here](https://git866.shinyapps.io/safetyGraphics_v2_demo/). 
 
-```
-install.packages("devtools")
-library("devtools")
-devtools::install_github("SafetyGraphics/safetyGraphics")
-library("safetyGraphics") 
-safetyGraphicsApp()
-```
+## Loading Study Data
 
-## Loading Data
+There are 2 primary ways to load your study data in to the safetyGraphics shiny app: 
 
-When you open the app, you are taken to the Home Tab which contains some general information about the app and links to helpful documentation. Click on the Data Tab and you should see the "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
+1. Using `safetyGraphicsInit()` shiny interface
+2. Passing data directly to `safetyGraphicsApp()`
+
+`safetyGraphicsInit()` is a simple app that allows users to select charts and then load the data required via a point-and-click interface as shown below:
+
+
+The app dynamically determines which data sets are required for the selected charts and updates the loading UI the charts selection changes: 
+
+![image](https://user-images.githubusercontent.com/3680095/122675368-0e06c380-d1a7-11eb-8fc7-2742e2c5e62d.png)
+
+ 
+
+ When you open the app, you are taken to the Home Tab which contains some general information about the app and links to helpful documentation. Click on the Data Tab and you should see the "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
 <img src="https://user-images.githubusercontent.com/26064686/58193832-f4c27e80-7c91-11e9-918f-2fed9e034183.png"  width="90%">
 
