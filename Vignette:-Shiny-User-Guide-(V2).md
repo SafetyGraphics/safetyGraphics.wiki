@@ -30,6 +30,8 @@ The app dynamically determines which data sets are required for the selected cha
 
  
 
+---------------------------------------------------------------------
+
  When you open the app, you are taken to the Home Tab which contains some general information about the app and links to helpful documentation. Click on the Data Tab and you should see the "Data Upload" and "Data Preview" panels. The preview for the pre-loaded "Example data" dataset is shown by default.
 
 <img src="https://user-images.githubusercontent.com/26064686/58193832-f4c27e80-7c91-11e9-918f-2fed9e034183.png"  width="90%">
