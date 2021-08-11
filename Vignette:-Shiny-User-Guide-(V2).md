@@ -1,18 +1,21 @@
 # Overview
 
-The `safetyGraphics` Shiny app provides an easy-to-use point-and-click interface to create shareable safety graphics for any study. 
+The `safetyGraphics` Shiny app provides an easy-to-use shiny application that can be used to create shareable safety graphics for any study. 
 
-# Starting the safetyGraphics Demo
+# safetyGraphics Demo
 
-The shiny application can be started using demo data from the {safetyData} package with just a few lines of code. Opening RStudio, and make sure you're using R version 4.0 or higher and then run:
+A demo of shiny application using demo data from the [{safetyData} package](https://github.com/SafetyGraphics/safetyData) is hosted [here](https://jwildfire.shinyapps.io/safetyGraphics/). An overview page loads when the app is opened: 
+
+![image](https://user-images.githubusercontent.com/3680095/129045822-da67d223-bc25-42ee-81c5-3c07bfcac2bd.png)
+
+
+The demo app can also be be initialized with just a few lines of code. Open RStudio, make sure you're using R version 4.0 or higher, and then run:
 
 ```
 install.packages("safetyGraphics") 
 library("safetyGraphics") 
 safetyGraphicsApp()
 ```
-
-You can also access a hosted version of the demo app [here](https://git866.shinyapps.io/safetyGraphics_v2_demo/). 
 
 ## Loading Study Data
 
@@ -21,13 +24,21 @@ There are 2 primary ways to load your study data in to the safetyGraphics shiny 
 1. Using `safetyGraphicsInit()` shiny interface
 2. Passing data directly to `safetyGraphicsApp()`
 
+### Loading data with `safetyGraphicsInit()` 
+
 `safetyGraphicsInit()` is a simple app that allows users to select charts and then load the data required via a point-and-click interface as shown below:
 
+![image](https://user-images.githubusercontent.com/3680095/129047100-9203201e-124c-456f-b9fc-0b5c79b47a52.png)
 
-The app dynamically determines which data sets are required for the selected charts and updates the loading UI the charts selection changes: 
+The app dynamically determines which data sets are required for the selected charts and updates the "Data Loader" UI when the charts selection changes: 
 
-![image](https://user-images.githubusercontent.com/3680095/122675368-0e06c380-d1a7-11eb-8fc7-2742e2c5e62d.png)
+![image](https://user-images.githubusercontent.com/3680095/129047478-c1583ffa-2b3c-4e5c-9d51-2bd9c93e7c97.png)
 
+Clicking "Load Data" lets you select a data set for the given data domain using the import functionality from the [`{datamods}` package](https://github.com/dreamRs/datamods#import) which allows you to select objects that are loaded in your R session or load files. `{datamods}` supports loading text files, Excel, SAS or SPSS format... anything that [{rio}](https://cran.r-project.org/web/packages/rio/index.html) can handle. 
+
+Once you've loaded files for all of the active data domains, the "Run App" button will become active. Click it to initialize the app. 
+
+### Passing data to `safetyGraphicsApp()`
  
 
 ---------------------------------------------------------------------
