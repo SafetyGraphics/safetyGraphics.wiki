@@ -1,4 +1,4 @@
-#Overview
+# Overview
 
 The `safetyGraphics` package includes both standard unit tests for the supporting R functions  via the `testthat` package and automated browser tests for the shiny application via the `shinytest` package. 
 
