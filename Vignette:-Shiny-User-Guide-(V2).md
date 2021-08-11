@@ -1,21 +1,44 @@
 # Overview
 
-The `safetyGraphics` Shiny app provides an easy-to-use shiny application that can be used to create shareable safety graphics for any study. 
+The `safetyGraphics` Shiny app provides an easy-to-use shiny application that can be used to create shareable safety graphics for any study. This vignette provides an overview of the app's functionality, shows how to load your own data in to the app and provides links to technical resources explaining how to customize the app.  
 
 # safetyGraphics Demo
 
-A demo of shiny application using demo data from the [{safetyData} package](https://github.com/SafetyGraphics/safetyData) is hosted [here](https://jwildfire.shinyapps.io/safetyGraphics/). An overview page loads when the app is opened: 
+A demo of shiny application using demo data from the [{safetyData} package](https://github.com/SafetyGraphics/safetyData) is hosted [here](https://jwildfire.shinyapps.io/safetyGraphics/) or can be initialized with the `safetyGraphicsApp()` function in the R console. Let's take a quick look at the various pages in the app.
+
+## Home Tab
+
+A home page with a basic overview of the app loads when the app is opened.
 
 ![image](https://user-images.githubusercontent.com/3680095/129045822-da67d223-bc25-42ee-81c5-3c07bfcac2bd.png)
 
+## Mapping Tab
 
-The demo app can also be be initialized with just a few lines of code. Open RStudio, make sure you're using R version 4.0 or higher, and then run:
+The Mapping tab is used to tell charts which data columns and fields to use for various chart components. 
 
-```
-install.packages("safetyGraphics") 
-library("safetyGraphics") 
-safetyGraphicsApp()
-```
+![image](https://user-images.githubusercontent.com/3680095/129053835-117fc779-0bda-4b8c-8ffe-0df8f5316a06.png)
+
+This mapping process makes it easy to re-use charts across many different studies. The demo data has 3 data domains (labs, adverse events (aes) and demographics (dm)), but others can be added as well. The mapping tab is automatically filled in for common data standards, like the ADaM data shown here, but can also be filled in manually for non-standard data. 
+
+## Filtering Tab
+
+The Filtering tab allows users to interactively select which participants to include in charts. 
+
+![image](https://user-images.githubusercontent.com/3680095/129056678-2e1dc2e0-15f9-435c-abff-326076ed3c8d.png)
+
+This tab is created using the filter functionality included in the [{datamods} pacakge](https://github.com/dreamRs/datamods#filter). Whenever data is filtered in this tab, those filtered data are used in all charts (across all data domains). Note that the number of participants selected is always shown in the upper right hand corner of the app. 
+
+## Charts Tab
+
+Clicking the Charts tab opens a dropdown menu containing a series of charts related to clinical trial safety. Clicking the [Hepatic Safety Explorer](https://github.com/safetyGraphics/hep-explorer) opens this page:
+
+![image](https://user-images.githubusercontent.com/3680095/129057688-14ed7de8-66c3-432e-840c-641eb0c29f27.png)
+
+safetyGraphics supports many different kinds of charts including web-based interactive graphics using {htmlwidgets} (like the chart shown above), static plots, plotly plots and custom shiny modules. Each chart has a header that provides details about the chart, links to chart-specific resources and buttons that allow users to download a stand-alone html report or a .R file that reproduces the chart. See the [Custom Charts Vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Chart-Configuration-Vignette-(v2)) for lots more detail about the safetyGraphics charting framework. 
+
+## Settings Tab
+
+Finally, the settings tab - shown as a gear icon ⚙️ -  
 
 ## Loading Study Data
 
@@ -30,16 +53,37 @@ There are 2 primary ways to load your study data in to the safetyGraphics shiny 
 
 ![image](https://user-images.githubusercontent.com/3680095/129047100-9203201e-124c-456f-b9fc-0b5c79b47a52.png)
 
-The app dynamically determines which data sets are required for the selected charts and updates the "Data Loader" UI when the charts selection changes: 
+The app dynamically determines which data sets are required for the selected charts and updates the "Data Loader" UI when the charts selection changes.
 
 ![image](https://user-images.githubusercontent.com/3680095/129047478-c1583ffa-2b3c-4e5c-9d51-2bd9c93e7c97.png)
 
-Clicking "Load Data" lets you select a data set for the given data domain using the import functionality from the [`{datamods}` package](https://github.com/dreamRs/datamods#import) which allows you to select objects that are loaded in your R session or load files. `{datamods}` supports loading text files, Excel, SAS or SPSS format... anything that [{rio}](https://cran.r-project.org/web/packages/rio/index.html) can handle. 
+The charts selected above just use data from the labs domain. Clicking the "Load" button next to "labs - <No data loaded>" lets you select a labs data set using the import functionality from the [`{datamods}` package](https://github.com/dreamRs/datamods#import) which allows you to select objects that are loaded in your R session or load data files from your file system. `{datamods}` supports loading anything that [{rio}](https://cran.r-project.org/web/packages/rio/index.html) can handle including text files, Excel, SAS and SPSS format. 
 
 Once you've loaded files for all of the active data domains, the "Run App" button will become active. Click it to initialize the app. 
 
 ### Passing data to `safetyGraphicsApp()`
  
+You can also initialize the app with custom data directly from the R console. The basic workflow is as follows: 
+
+1. Load your data in to the R session
+2. Save your data as a named list. The name of each list item should correspond to a safetyGraphics data domain. 
+3. Run `safetyGraphicsApp()` using the `domainData` to pass the list of data frames. 
+
+Here is a simple example of running the app with custom SDTM data from the safetyData library: 
+
+```
+library(safetyData)
+sdtm <- list(
+    dm=safetyData::sdtm_dm,
+    aes=safetyData::sdtm_ae,
+    labs=safetyData::sdtm_lb
+)
+
+safetyGraphics::safetyGraphicsApp(domainData=sdtm)
+```
+
+`safetyGraphicsApp()` also allows for additional customizations including selecting charts and loading custom metadata (see `?safetyGraphicsApp` for details). Also, note that this example and several other more advanced use-cases are included in the `safetyGraphics Cookbook - Advanced Examples` Vignette. 
+
 
 ---------------------------------------------------------------------
 
