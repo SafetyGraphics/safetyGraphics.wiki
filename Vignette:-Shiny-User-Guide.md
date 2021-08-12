@@ -1,14 +1,16 @@
 # Overview
 
-The `safetyGraphics` Shiny app provides an easy-to-use shiny application that can be used to create shareable safety graphics for any study. This vignette provides an overview of the app's functionality, shows how to load your own data in to the app and provides links to technical resources explaining how to customize the app.  
+The `safetyGraphics` shiny app provides an easy-to-use shiny interface for creating shareable safety graphics for any study. This vignette provides an overview of the app's functionality, shows how to initialize the app with your own study data, and provides links to technical resources explaining how to customize the app.  
 
 # safetyGraphics Demo
 
-A demo of shiny application using demo data from the [{safetyData} package](https://github.com/SafetyGraphics/safetyData) is hosted [here](https://jwildfire.shinyapps.io/safetyGraphics/) or can be initialized with the `safetyGraphicsApp()` function in the R console. Let's take a quick look at the various pages in the app.
+A demo of shiny application using data from the [{safetyData} package](https://github.com/SafetyGraphics/safetyData) is hosted [here](https://jwildfire.shinyapps.io/safetyGraphics/). The app can also be initialized with the `safetyGraphicsApp()` function in the R console - see Appendix 1 for details. 
+
+Let's take a quick look at the various pages in the app.
 
 ## Home Tab
 
-A home page with a basic overview of the app loads when the app is opened.
+A home page has a basic overview of the app.
 
 ![image](https://user-images.githubusercontent.com/3680095/129045822-da67d223-bc25-42ee-81c5-3c07bfcac2bd.png)
 
@@ -95,3 +97,32 @@ Several additional vignettes are available for more advanced topics:
 
 The {safetyGraphics} app is maintained by the Interactive Safety Graphics (ISG) subteam of the ASA Biopharm-DIA Safety Working Group. You can learn more about the team and find links to recent presentations and publications at our [home page](https://safetygraphics.github.io/).  
 
+# Appendix 1 - Initialization code
+
+We suggest running the app in RStudio with R version 4.0 or higher. The following code installs the {safetyGraphics} package and initializes the app demo: 
+
+```
+install.packages('safetyGraphics')
+library(safetyGraphics)
+safetyGraphicsApp() 
+```
+
+Or to use the initialization workflow: 
+
+```
+install.packages('safetyGraphics')
+library(safetyGraphics)
+safetyGraphicsInit() 
+```
+
+Or you can install the most recent development version of {safetyGraphics} and the companion package {safetyCharts} directly from GitHub:
+
+```
+install.packages("devtools")
+library(devtools)
+devtools::install_github("safetyGraphics/safetyGraphics") 
+library(safetyGraphics)
+devtools::install_github("safetyGraphics/safetyCharts") 
+library(safetyCharts)
+safetyGraphicsApp() #or safetyGraphicsInit()
+```
