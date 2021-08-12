@@ -1,24 +1,26 @@
 # Introduction
 
-The `safetyGraphics` shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions, but first we need to talk about a 2nd package ...
+The `{safetyGraphics}` shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions for adding new charts, but first we need to talk about a 2nd package ...
 
-# Introducing {safetyCharts}
+# Introducing `{safetyCharts}`
 
-While this is technically a vignette for {safetyGraphics}, the {safetyCharts} package is just as important here. The roles of the packages can be summarized in just a few words: 
+While this is technically a vignette for `{safetyGraphics}`, the `{safetyCharts}` package is just as important here. The roles of the packages can be summarized in just a few words: 
 
  **The {safetyGraphics} platform displays charts from {safetyCharts}.**
  
-This relationship is central to the technical framework for the safetyGraphics app. By itself, the `safetyGraphics` **platform** really doesn't do much! In fact, none of the content on the charting tab is actually found in the `safetyGraphics` package; it's all imported from elsewhere! As you might've guessed, much of the default content lives in the `safetyCharts` package. `safetyCharts` has over a dozen charts that are configured to work with {safetyGraphics}, but can also be used on their own. 
+This relationship is central to the technical framework for the safetyGraphics app. By itself, the `safetyGraphics` **platform** really doesn't do much! In fact, none of the content on the Charts tab is actually found in the `safetyGraphics` package; it's all imported from elsewhere! As you've probably guessed, the default charts live in the `safetyCharts` package. `safetyCharts` has over a dozen charts that are configured to work with {safetyGraphics}, but can also easily be used independently. 
 
-While {safetyGraphics} and {safetyCharts} are designed to work seamlessly together, users can also add charts from other packages. In fact, many of the charts in {safetyCharts} are really just wrappers that load charts from other packages for use in {safetyGraphics}. The rest of this vignette provides a series of step-by-step examples detailing how this process works for different types of charts. 
+While {safetyGraphics} and {safetyCharts} are designed to work seamlessly together, users can also add charts from other packages. In fact, several charts in {safetyCharts} are just wrappers that load charts from other packages for use in {safetyGraphics}. The rest of this vignette provides a series of step-by-step examples detailing how this process works for different types of charts. 
 
 # Example 1 - Static Outlier Explorer 
 
-In this section, we create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
+In this section, we use `{ggplot2}` to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
 
 ```
-#Use sample clinical trial data sets from the {safetyData} package
+# Use sample clinical trial data sets from the {safetyData} package
 library(safetyData) 
+library(ggplot2)
+library(dplyr)
 
 # Define data mapping using a format similar to a safetyGraphics mapping 
 settings <- list(
@@ -36,6 +38,7 @@ spaghettiPlot <- function( data, settings ){
         y=as.name(settings$value_col), 
         group=as.name(settings$id_col)
     )
+
     #create the plot
     p<-ggplot(data = data, plot_aes) +
         geom_path(alpha=0.15) + 
@@ -46,13 +49,16 @@ spaghettiPlot <- function( data, settings ){
     return(p)
 }
 
-# draw the plot
-spaghettiPlot(safetyData::adam_lbs, settings)
+spaghettiPlot(
+    safetyData::sdtm_lb %>% 
+        filter(LBTEST %in% c("Albumin","Bilirubin","Calcium","Chloride")), 
+    settings
+)
 ```
 
 Running the code above should create a plot with panels:
 
-TODO: Add screenshot
+![image](https://user-images.githubusercontent.com/3680095/129230685-35b297be-34df-4766-a158-8028ff23ddde.png)
 
 With very minor modifications, this chart can be added to the safetyGraphics shiny app, which allows us to create the chart with any labs data set using our standard safetyGraphics workflow. 
 
