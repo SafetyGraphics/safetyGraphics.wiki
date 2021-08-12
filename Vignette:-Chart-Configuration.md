@@ -60,24 +60,27 @@ Running the code above should create a plot with panels:
 
 ![image](https://user-images.githubusercontent.com/3680095/129230685-35b297be-34df-4766-a158-8028ff23ddde.png)
 
-With very minor modifications, this chart can be added to the safetyGraphics shiny app, which allows us to create the chart with any labs data set using our standard safetyGraphics workflow. 
-
-First, create a ".yaml" configuration file in your working directory: 
+With minor modifications, this chart can be added to the {safetyGraphics} shiny app, which allows us to create the chart with any labs data set. First, we need to create a configuration that captures information about the chart for use in the app. 
 
 ```
-label: Example 1 - Spaghetti Plot 
+env: safetyGraphics
+label: Outlier Explorer
 type: plot
-domain: labs
+domain: 
+  - labs
 workflow:
-  main: spaghettiPlot
+  main: safety_outlier_explorer
+links:
+  safetyCharts: https://github.com/SafetyGraphics/safetycharts
 ```
 
-TODO: Update YAML config with new params, and confirm that the chart still runs as expected
-
-This YAML file tells safetyGraphics everything it needs to know to render the chart (See Appendix 1 for a full specification for all chart types).  With the charting function and configuration well defined, we can initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
+This YAML file tells safetyGraphics everything it needs to know to render the chart. We'll discuss this configuration more later, and Appendix 1 has a full specification for all chart types.  With the charting function and configuration well defined, we can initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
 
 ![image](https://user-images.githubusercontent.com/3680095/100011100-3e1bee80-2d9f-11eb-941a-0e23500d1ef7.png)
 
+# Charting Framework 
+
+The example above provides a good baseline for 
 If you looked closely at the code above you may have noticed some details that allowed the chart to run in the {safetyGraphics} shiny app with different data sets. First, the chart was written as a function taking `data` and `settings` as inputs. Though it can be overridden if needed, this is the expected parameterization for most charts in {safetyGraphics}. Second, the references in settings used mapping parameters that are already defined in `safetyGraphics::meta`. These mappings allow users to dynamically define data attributes for any labs data set, allowing the chart to be reused across many different types of data. 
 
 Finally, you may have noticed that the `spaghettiPlot` function is referenced in the `main` item the YAML `workflow`. This tells safetyGraphics which function to use to call the chart. In fact, the other components in the initial code chunk aren't used at all in safetyGraphics. The workflow shown in that first code chunk can be helpful when developing a new chart, but should be simplified once the chart function has been created.
