@@ -1,10 +1,10 @@
 # Introduction
 
-The `{safetyGraphics}` shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions for adding new charts, but first we need to talk about a 2nd package ...
+The {safetyGraphics} shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions for adding new charts, but first we need to talk about a 2nd package ...
 
-# Introducing `{safetyCharts}`
+# Introducing {safetyCharts}
 
-While this is technically a vignette for `{safetyGraphics}`, the `{safetyCharts}` package is just as important here. The roles of the packages can be summarized in just a few words: 
+While this is technically a vignette for {safetyGraphics}, the {safetyCharts} package is just as important here. The roles of the packages can be summarized in just a few words: 
 
  **The {safetyGraphics} platform displays charts from {safetyCharts}.**
  
@@ -49,7 +49,7 @@ helloworld_chart<-list(
 safetyGraphicsApp(charts=list(prepareChart(helloworld_chart))
 ```
 
-It's also easy to add a custom chart to the default charts in `{safetyCharts}` using the `makeChartConfig()` function: 
+It's also easy to add a custom chart to the default charts in {safetyCharts} using the `makeChartConfig()` function: 
 
 ```
 charts <- makeChartConfig(package="safetyCharts") # or just makeChartConfig() since safetyCharts is included by default
@@ -59,7 +59,7 @@ safetyGraphicsApp(charts=charts)
 
 # Example 2 - Static Outlier Explorer 
 
-Now let's consider a more complex example that uses the real `data` and `settings` provided in `safetyGraphics` In this section, we use `{ggplot2}` to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
+Now let's consider a more complex example that uses the real `data` and `settings` provided in `safetyGraphics` In this section, we use {ggplot2} to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
 
 ```
 # Use sample clinical trial data sets from the {safetyData} package
@@ -241,7 +241,7 @@ Chart configuration files are typically saved as YAML - the parameters used in t
 - type: Type of chart. This generally syncs up with [shiny outputs/renderers](). See ?chartsTab for a full list of options. *Required* 
 - label: A short description of the chart. *Optional. The name of the YAML file is used by default.*
 - domain: The data domain(s) used in the chart *Optional. "Multiple" by default.*
-- package: The package where the `{htmlwidget}` is saved *Required when type is "htmlwidget". Optional otherwise.*
+- package: The package where the {htmlwidget} is saved *Required when type is "htmlwidget". Optional otherwise.*
 - workflow: One or more items in the workflow used to create the chart. More detail about the in the following section. *Required* 
 
 Before the app is initialized, the raw YAML configuration files are typically converted to a list using `safetyGraphics::makeChartConfig()`. This process adds a few additional parameters:
