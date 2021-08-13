@@ -19,17 +19,47 @@ To add a chart to safetyGraphics, the two components are required:
 1. A Configuration Object 
 2. A Chart Function 
 
-The configuration file captures metadata about the chart for use in the app and is typically saved as a YAML file. Several example configuration files are provided in the examples below and YAML Configuration files for {safetyCharts} are saved here. A full technical specification of the chart configuration object is provided in Appendix 1. 
+The configuration file captures metadata about the chart for use in the app and is typically saved as a YAML file. Several example configuration files are provided in the examples below, and YAML Configuration files for {safetyCharts} are saved [here](https://github.com/SafetyGraphics/safetyCharts/tree/dev/inst/config). A full technical specification of the chart configuration object is provided in Appendix 1. 
 
 The chart function typically takes a list of `settings` and a list of `data` as inputs and returns a chart object ready to be displayed in the app. Details of charting functions vary somewhat for different chart types, as explained in the examples below. 
 
+# Example 1 - Hello World
 
+Once you've created the configuration and chart functions, the chart can be added to the app using the `prepareChart()` function and the `charts` parameter in `safetyGraphicsApp()`.  Consider this simple "Hello World" example: 
 
+```
+# Chart Function
+helloWorld <- function(data,settings){
+    plot(-1:1, -1:1)
+    text(runif(20, -1,1),runif(20, -1,1),"Hello World")
+}
 
+# Chart Configuration
+helloworld_chart<-list(
+    env="safetyGraphics",
+    name="HelloWorld",
+    label="Hello World!",
+    type="plot",
+    domain="aes",
+    workflow=list(
+        main="helloWorld"
+    )
+)
 
-# Example 1 - Static Outlier Explorer 
+safetyGraphicsApp(charts=list(prepareChart(helloworld_chart))
+```
 
-In this section, we use `{ggplot2}` to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
+It's also easy to add a custom chart to the default charts in `{safetyCharts}` using the `makeChartConfig()` function: 
+
+```
+charts <- makeChartConfig(package="safetyCharts") # or just makeChartConfig() since safetyCharts is included by default
+charts$helloworld<-prepareChart(helloworld_chart)
+safetyGraphicsApp(charts=charts)
+```
+
+# Example 2 - Static Outlier Explorer 
+
+Now let's consider a more complex example that uses the real `data` and `settings` provided in `safetyGraphics` In this section, we use `{ggplot2}` to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
 
 ```
 # Use sample clinical trial data sets from the {safetyData} package
@@ -101,7 +131,7 @@ Finally, note that this particular example is inspired by `safetyCharts::safety_
 
 TODO: Update spaghetti plot links
 
-# Example 2 - Shiny Module
+# Example 3 - Shiny Module
 
 In addition to static charts, safetyGraphics also support Shiny Modules. Once you're [familiar](https://shiny.rstudio.com/articles/modules.html) [with](https://mastering-shiny.org/scaling-modules.html) [modules](https://emilyriederer.netlify.app/post/shiny-modules/), they are relatively straightforward to use with safetyGraphics. Let's take a look at a simple module that extends the functionality of the static chart from the example above. Once again, this example is based upon `safetyCharts`, and you can see the [code](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/mod_safetyOutlierExplorer.R) and [config](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerModule.yaml) on GitHub. 
 
@@ -184,7 +214,7 @@ And unselecting a few measures gives:
 
 # TODO Update images
 
-# Example 3 - htmlwidgets and init functions
+# Example 4 - htmlwidgets and init functions
 
 You can also add custom htmlwidgets to safetyGraphics. In fact, many of the [default charts](https://github.com/SafetyGraphics/safetyCharts/tree/dev/inst/htmlwidgets) imported from safetyCharts are javascript libraries that are imported as htmlwidgets. Like shiny modules, htmlwidgets are relatively simple to use once you are [familiar with the basics](https://www.htmlwidgets.org/). 
 
