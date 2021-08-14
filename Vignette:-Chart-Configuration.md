@@ -1,10 +1,10 @@
 # Introduction
 
-The {safetyGraphics} shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions for adding new charts, but first we need to talk about a 2nd package ...
+The `{safetyGraphics}` shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions for adding new charts, but first we need to talk about a 2nd package ...
 
-# Introducing {safetyCharts}
+# Introducing `{safetyCharts}`
 
-While this is technically a vignette for {safetyGraphics}, the {safetyCharts} package is just as important here. The roles of the packages can be summarized in just a few words: 
+While this is technically a vignette for `{safetyGraphics}`, the `{safetyCharts}` package is just as important here. The roles of the packages can be summarized in just a few words: 
 
  **The {safetyGraphics} platform displays charts from {safetyCharts}.**
  
@@ -12,54 +12,26 @@ This relationship is central to the technical framework for the safetyGraphics a
 
 While {safetyGraphics} and {safetyCharts} are designed to work seamlessly together, users can also add charts from other packages. In fact, several charts in {safetyCharts} are just wrappers that load charts from other packages for use in {safetyGraphics}. The rest of this vignette provides a series of step-by-step examples detailing how this process works for different types of charts. 
 
-# {safetyGraphics} Chart Components and Workflow
+# {safetyGraphics} Chart Framework
 
 To add a chart to safetyGraphics, the two components are required: 
 
-1. A Configuration Object 
-2. A Chart Function 
-
-The configuration file captures metadata about the chart for use in the app and is typically saved as a YAML file. Several example configuration files are provided in the examples below, and YAML Configuration files for {safetyCharts} are saved [here](https://github.com/SafetyGraphics/safetyCharts/tree/dev/inst/config). A full technical specification of the chart configuration object is provided in Appendix 1. 
+1. A Chart Function 
+2. A Configuration Object 
 
 The chart function typically takes a list of `settings` and a list of `data` as inputs and returns a chart object ready to be displayed in the app. Details of charting functions vary somewhat for different chart types, as explained in the examples below. 
 
-# Example 1 - Hello World
+The configuration file captures metadata about the chart for use in the app and is typically saved as a YAML file. Several example configuration files are provided in the examples below and YAML Configuration files for {safetyCharts} are saved here. A full technical specification of the chart configuration object is provided in Appendix 1. 
 
-Once you've created the configuration and chart functions, the chart can be added to the app using the `prepareChart()` function and the `charts` parameter in `safetyGraphicsApp()`.  Consider this simple "Hello World" example: 
+Once these components are defined, 
 
-```
-# Chart Function
-helloWorld <- function(data,settings){
-    plot(-1:1, -1:1)
-    text(runif(20, -1,1),runif(20, -1,1),"Hello World")
-}
 
-# Chart Configuration
-helloworld_chart<-list(
-    env="safetyGraphics",
-    name="HelloWorld",
-    label="Hello World!",
-    type="plot",
-    domain="aes",
-    workflow=list(
-        main="helloWorld"
-    )
-)
 
-safetyGraphicsApp(charts=list(prepareChart(helloworld_chart))
-```
 
-It's also easy to add a custom chart to the default charts in {safetyCharts} using the `makeChartConfig()` function: 
 
-```
-charts <- makeChartConfig(package="safetyCharts") # or just makeChartConfig() since safetyCharts is included by default
-charts$helloworld<-prepareChart(helloworld_chart)
-safetyGraphicsApp(charts=charts)
-```
+# Example 1 - Static Outlier Explorer 
 
-# Example 2 - Static Outlier Explorer 
-
-Now let's consider a more complex example that uses the real `data` and `settings` provided in `safetyGraphics` In this section, we use {ggplot2} to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
+In this section, we use `{ggplot2}` to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
 
 ```
 # Use sample clinical trial data sets from the {safetyData} package
@@ -131,7 +103,7 @@ Finally, note that this particular example is inspired by `safetyCharts::safety_
 
 TODO: Update spaghetti plot links
 
-# Example 3 - Shiny Module
+# Example 2 - Shiny Module
 
 In addition to static charts, safetyGraphics also support Shiny Modules. Once you're [familiar](https://shiny.rstudio.com/articles/modules.html) [with](https://mastering-shiny.org/scaling-modules.html) [modules](https://emilyriederer.netlify.app/post/shiny-modules/), they are relatively straightforward to use with safetyGraphics. Let's take a look at a simple module that extends the functionality of the static chart from the example above. Once again, this example is based upon `safetyCharts`, and you can see the [code](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/mod_safetyOutlierExplorer.R) and [config](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerModule.yaml) on GitHub. 
 
@@ -214,7 +186,7 @@ And unselecting a few measures gives:
 
 # TODO Update images
 
-# Example 4 - htmlwidgets and init functions
+# Example 3 - htmlwidgets and init functions
 
 You can also add custom htmlwidgets to safetyGraphics. In fact, many of the [default charts](https://github.com/SafetyGraphics/safetyCharts/tree/dev/inst/htmlwidgets) imported from safetyCharts are javascript libraries that are imported as htmlwidgets. Like shiny modules, htmlwidgets are relatively simple to use once you are [familiar with the basics](https://www.htmlwidgets.org/). 
 
@@ -241,7 +213,7 @@ Chart configuration files are typically saved as YAML - the parameters used in t
 - type: Type of chart. This generally syncs up with [shiny outputs/renderers](). See ?chartsTab for a full list of options. *Required* 
 - label: A short description of the chart. *Optional. The name of the YAML file is used by default.*
 - domain: The data domain(s) used in the chart *Optional. "Multiple" by default.*
-- package: The package where the {htmlwidget} is saved *Required when type is "htmlwidget". Optional otherwise.*
+- package: The package where the `{htmlwidget}` is saved *Required when type is "htmlwidget". Optional otherwise.*
 - workflow: One or more items in the workflow used to create the chart. More detail about the in the following section. *Required* 
 
 Before the app is initialized, the raw YAML configuration files are typically converted to a list using `safetyGraphics::makeChartConfig()`. This process adds a few additional parameters:
