@@ -146,7 +146,7 @@ Finally, note that this particular example is inspired by `safetyCharts::safety_
 
 In addition to static charts, safetyGraphics also support Shiny Modules. Once you're [familiar](https://shiny.rstudio.com/articles/modules.html) [with](https://mastering-shiny.org/scaling-modules.html) [modules](https://emilyriederer.netlify.app/post/shiny-modules/), they are relatively straightforward to use with safetyGraphics. Let's take a look at a simple module that extends the functionality of the static chart from the example above. Once again, this example is based upon `safetyCharts`, and you can see the [code](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/mod_safetyOutlierExplorer.R) and [config](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerModule.yaml) on GitHub. 
 
-The main difference from a static chart is that the workflow section of the YAML file must specify `ui` and `server` functions instead of a `main` charting function. In our example, we define a simple UI function that allows users to select which lab measurements should be included in the plot: 
+The config object for a module differs from a static chart is that the workflow section of the YAML file must specify `ui` and `server` functions instead of a `main` charting function. In our example, we define a simple UI function that allows users to select which lab measurements should be included in the plot: 
 
 ``` 
 safetyOutlierExplorer_ui <- function(id) {
@@ -172,7 +172,7 @@ safetyOutlierExplorer_ui <- function(id) {
 }
 ``` 
 
-And then a server function that populates the control for selecting measurements and then draws the plot - using the same ggplot2 function as above! Note that the server function takes a single reactive `params` object containing the data (`params$data`) and settings (`param$settings`) as input. 
+Next we define a server function that populates the control for selecting measurements and then draws the plot using [`safetyCharts::safety_outlier_explorer()`](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/safety_outlier_explorer.R) charting function - which is based on the `spaghettiPlot()` function as above! Note that the server function takes a single reactive `params` object containing the data (`params$data`) and settings (`param$settings`) as input. 
 
 ``` 
 safetyOutlierExplorer_server <- function(input, output, session, params) {
@@ -205,23 +205,21 @@ safetyOutlierExplorer_server <- function(input, output, session, params) {
 Finally, the YAML file looks like this  - just the workflow and label changes from Example 1: 
 
 ```
-label: Outlier Explorer (module)
+env: safetyGraphics
+label: Outlier Explorer - Module
 type: module
-domain: labs
+package: safetyCharts
+domain: 
+  - labs
 workflow:
   ui: safetyOutlierExplorer_ui
   server: safetyOutlierExplorer_server
+links:
+  safetyCharts: https://github.com/SafetyGraphics/safetycharts
 ``` 
 
-# TODO Add new YAML params
-
-Initializing the app as usual with `safetyGraphicsApp(chartSettingsPaths=getwd())` gives: 
-![image](https://user-images.githubusercontent.com/3680095/100016330-3d875600-2da7-11eb-9fe9-e4d22fb5b5be.png)
-
-And unselecting a few measures gives: 
-![image](https://user-images.githubusercontent.com/3680095/100016436-69a2d700-2da7-11eb-9ee0-53f0104206db.png)
-
-# TODO Update images
+Initializing the app as usual with `prepareChart()` and unselecting a few measures gives the following display: 
+![image](https://user-images.githubusercontent.com/3680095/129578650-56ee66ea-591b-42a1-9a7f-7aa3a5247a18.png)
 
 # Example 4 - htmlwidgets and init functions
 
