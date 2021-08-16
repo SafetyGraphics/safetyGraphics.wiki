@@ -1,6 +1,6 @@
 # Introduction
 
-The {safetyGraphics} shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including technical specifications and step-by-step instructions for adding new charts, but first we need to talk about a 2nd package ...
+The {safetyGraphics} shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including step-by-step instructions for adding new charts and technical specifications, but first we need to talk about a 2nd package ...
 
 # Introducing {safetyCharts}
 
@@ -25,7 +25,7 @@ The chart function typically takes a list of `settings` and a list of `data` as 
 
 # Example 1 - Hello World
 
-Once you've created the configuration and chart functions, the chart can be added to the app using the `prepareChart()` function and the `charts` parameter in `safetyGraphicsApp()`.  Consider this simple "Hello World" example: 
+Once you've created the configuration and chart functions, the chart can be added to the app using the `prepareChart()` function and/or the `charts` parameter in `safetyGraphicsApp()`. Consider this simple "Hello World" example: 
 
 ```
 # Chart Function
@@ -52,14 +52,18 @@ safetyGraphicsApp(charts=list(prepareChart(helloworld_chart))
 It's also easy to add a custom chart to the default charts in {safetyCharts} using the `makeChartConfig()` function: 
 
 ```
-charts <- makeChartConfig(package="safetyCharts") # or just makeChartConfig() since safetyCharts is included by default
+charts <- makeChartConfig(packages="safetyCharts") # or just makeChartConfig() since safetyCharts is included by default
 charts$helloworld<-prepareChart(helloworld_chart)
 safetyGraphicsApp(charts=charts)
 ```
 
+Here's our Hello World the chart running in the app: 
+
+![image](https://user-images.githubusercontent.com/3680095/129573224-0164a7ca-bb40-4c2a-af7e-83fa3750f6c8.png)
+
 # Example 2 - Static Outlier Explorer 
 
-Now let's consider a more complex example that uses the real `data` and `settings` provided in `safetyGraphics` In this section, we use {ggplot2} to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
+Now let's consider a more complex example that uses the `data` and `settings` provided in `safetyGraphics`. In this section, we use {ggplot2} to create a spaghetti plot for tracking outliers in lab data. First, consider the following code which creates a stand-alone plot for a single data set:
 
 ```
 # Use sample clinical trial data sets from the {safetyData} package
@@ -67,7 +71,7 @@ library(safetyData)
 library(ggplot2)
 library(dplyr)
 
-# Define data mapping using a format similar to a safetyGraphics mapping 
+# Define data mapping using a format similar to a reactive safetyGraphics mapping 
 settings <- list(
     id_col="USUBJID",
     value_col="LBSTRESN",
@@ -105,11 +109,11 @@ Running the code above should create a plot with panels:
 
 ![image](https://user-images.githubusercontent.com/3680095/129230685-35b297be-34df-4766-a158-8028ff23ddde.png)
 
-With minor modifications, this chart can be added to the {safetyGraphics} shiny app, which allows us to create the chart with any labs data set. First, we need to create a configuration that captures information about the chart for use in the app. 
+With minor modifications, this chart can be added to the {safetyGraphics} shiny app, which allows us to create the chart with any labs data set. The `spaghettiPlot()` function above is already written to work with safetyGraphics, so we just need to create the chart configuration object. This time we'll capture the configuration in a [YAML](https://yaml.org/) file.
 
 ```
 env: safetyGraphics
-label: Outlier Explorer
+label: Spaghetti Plot
 type: plot
 domain: 
   - labs
@@ -119,23 +123,28 @@ links:
   safetyCharts: https://github.com/SafetyGraphics/safetycharts
 ```
 
-This YAML file tells safetyGraphics everything it needs to know to render the chart. We'll discuss this configuration more later, and Appendix 1 has a full specification for all chart types.  With the charting function and configuration well defined, we can initialize the app by calling `safetyGraphicsApp(chartSettingsPaths=getwd())`. Under the charts tab, you'll see this beauty: 
+With the charting function loaded in to our session and the configuration file saved in our working directory as `spaghetti.yaml`, we can add the chart to the app as follows: 
 
-![image](https://user-images.githubusercontent.com/3680095/100011100-3e1bee80-2d9f-11eb-941a-0e23500d1ef7.png)
+```
+library(yaml)
+charts <- makeChartConfig(packages="safetyCharts") # or just makeChartConfig() since safetyCharts is included by default
+charts$spaghetti<-prepareChart(read_yaml('spaghetti.yaml'))
+safetyGraphicsApp(charts=charts)
+```
+
+Under the charts tab, you'll see this beauty: 
+
+![image](https://user-images.githubusercontent.com/3680095/129575084-71b08ad4-4f09-479b-b1c3-b4845c115717.png)
 
 If you looked closely at the code above you may have noticed some details that allowed the chart to run in the {safetyGraphics} shiny app with different data sets. First, the chart was written as a function taking `data` and `settings` as inputs. Though it can be overridden if needed, this is the expected parameterization for most charts in {safetyGraphics}. Second, the references in settings used mapping parameters that are already defined in `safetyGraphics::meta`. These mappings allow users to dynamically define data attributes for any labs data set, allowing the chart to be reused across many different types of data. 
 
-Finally, you may have noticed that the `spaghettiPlot` function is referenced in the `main` item the YAML `workflow`. This tells safetyGraphics which function to use to call the chart. In fact, the other components in the initial code chunk aren't used at all in safetyGraphics. The workflow shown in that first code chunk can be helpful when developing a new chart, but should be simplified once the chart function has been created.
+Finally, you may have noticed that the `spaghettiPlot` function is referenced in the `main` item the YAML `workflow`. This tells the app which function to use to call the chart. The workflow shown in the initial code chunk can be helpful when developing a new chart, but should be simplified once the reusable chart function has been created. In fact, the other components in the initial code chunk aren't used at all in the app. Instead those mappings and data references are replaced by reactive references to the current settings. These updates can be seen clearly in R code exported for a chart created in the app. 
 
 Finally, note that this particular example is inspired by `safetyCharts::safety_outlier_explorer`, so if you'd like to see a more complex implementation of this spaghetti plot, you can see the [charting function](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/safety_outlier_explorer.R) and [yaml configuration file](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerStatic.yaml) on GitHub.
-
-TODO: Update spaghetti plot links
 
 # Example 3 - Shiny Module
 
 In addition to static charts, safetyGraphics also support Shiny Modules. Once you're [familiar](https://shiny.rstudio.com/articles/modules.html) [with](https://mastering-shiny.org/scaling-modules.html) [modules](https://emilyriederer.netlify.app/post/shiny-modules/), they are relatively straightforward to use with safetyGraphics. Let's take a look at a simple module that extends the functionality of the static chart from the example above. Once again, this example is based upon `safetyCharts`, and you can see the [code](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/mod_safetyOutlierExplorer.R) and [config](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerModule.yaml) on GitHub. 
-
-TODO: Update spaghetti plot module links
 
 The main difference from a static chart is that the workflow section of the YAML file must specify `ui` and `server` functions instead of a `main` charting function. In our example, we define a simple UI function that allows users to select which lab measurements should be included in the plot: 
 
