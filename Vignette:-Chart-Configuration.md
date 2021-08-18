@@ -243,6 +243,9 @@ TODO: Coming soon!
 
 ## Configuration Overview
 
+# TODO add description
+
+![image](https://user-images.githubusercontent.com/31833867/129916177-21f28a4f-ef3c-4b41-ae96-267794b465f1.png)
 Chart configuration files are typically saved as YAML - the parameters used in the YAML file are:
 
 - type: Type of chart. This generally syncs up with [shiny outputs/renderers](). See ?chartsTab for a full list of options. *Required* 
