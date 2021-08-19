@@ -251,7 +251,7 @@ The rest of the [chart configuration YAML](https://github.com/SafetyGraphics/saf
 
 ## Configuration Overview
 
-# TODO add description
+In {safetyGraphics}, charts are defined with lists that have several required parameters. 
 
 ![image](https://user-images.githubusercontent.com/31833867/129916177-21f28a4f-ef3c-4b41-ae96-267794b465f1.png)
 
