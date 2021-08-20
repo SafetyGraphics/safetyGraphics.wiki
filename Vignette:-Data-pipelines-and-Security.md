@@ -27,8 +27,45 @@
     - Security/Validation/QC FAQ - answer any questions and link to useful documentation for R and Shiny. refer to the various workflows above as needed.
 
 - FAQ
-    + **Q**: can I deploy `safetyGraphics` to shinyapps.io to explore trial data from my organization? 
+ 
+    + **Q**: Can I deploy `safetyGraphics` to shinyapps.io to explore trial data from my organization? 
         - **A**: No, we advise against loading non-authorized, private, or non-deidentified patient data outside of your organization's firewall. Consult with your IT and QA first. There is huge risk associated with confidentiality, IP, and patient privacy. Also refer to [ShinyApps.io Chapter 8 Security and Compliance](https://docs.rstudio.com/shinyapps.io/security-and-compliance.html). 
+    + **Q**: Can I deploy `safetyGraphics` to an internal rsconnect server?
+        - **A**: Yes - the easiest way to do this is likely to deploy a customized app using shiny modules. In general, you'll want to use wrap `safetyGraphicsServer()`, `safetyGraphicsUI()` and `app_startup()` in the context of `shiny_app` and then call rsconnect::deployApp(). The script below shows the app deployed at [https://jwildfire.shinyapps.io/safetyGraphics/](https://jwildfire.shinyapps.io/safetyGraphics/) using demo data.
+
+```
+library(safetyGraphics)
+library(shiny)
+
+domainData<-list(
+    labs=safetyData::adam_adlbc, 
+    aes=safetyData::adam_adae, 
+    dm=safetyData::adam_adsl
+)
+
+config <- app_startup(
+    domainData=domainData, 
+    meta=safetyGraphics::meta, 
+    autoMapping = TRUE, 
+    filterDomain="dm" 
+)
+
+shinyApp(
+    ui =  safetyGraphicsUI("sg",config$meta, config$domainData, config$mapping, config$standards),
+    server = function(input,output,session){
+        callModule(
+            safetyGraphicsServer,
+            "sg",
+            config$meta, 
+            config$mapping, 
+            config$domainData, 
+            config$charts, 
+            config$filterDomain
+        )
+    }
+)
+
+```
     + **Q**: Is {safetyGraphics} validated? 
         - **A** see above, to be expanded
     + **Q**: How do I avoid R not choking on the huge volume of lab data? (from @AlbrechtDurer)
