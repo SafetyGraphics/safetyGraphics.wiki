@@ -278,18 +278,31 @@ Each item in the `charts` list should be a list() with the following parameters:
    - `workflow$ui` and `workflow$server`: names of functions to render shiny ui and server. Automatically generated in `prepareChart()` unless `chart$type` is "module". **Required** when `chart$type` is 'module'
 - `functions`: a list of functions used to create the chart. Typically generated at runtime by `prepareChart()` using information in `chart$workflow`, `chart$type` and `chart$package`. Not recommended to generate manually. Type: *list of functions*. **Required**
  
-# Appendix 2 - Technical workflow
+## Default Technical workflow
 
-This appendix attempts to describe most of the technical process used to render a chart using the standard safetyGraphics workflow. 
+This appendix describe the technical process used to render a chart when safetyGraphicsApp() is called with the default parameters. 
 
-1. `safetyGraphicsApp()` is called with the default settings or with a `chartSettingsPaths`. 
-2. `app_startup` calls `MakeChartConfig()`. If no path was specified, it looks for charts in the `inst/config` folder of safetyCharts. 
-3. `MakeChartConfig` converts YAML files in the specified directories to a list (code)
-4. `MakeChartConfig` attempts to save the functions defined in the workflow section of the YAML to that same list under a `functions` parameter.
-5. That list of charts is returned to `safetyGraphicsApp()` and then promptly passed to  `app_server` as the `charts` parameter. 
-6. `app_server` then creates modules for each chart.  First, `UIs` are created via `chartsNav` (here) which then calls `ChartsTabUI` (here) which then calls the UI for each specific renderer. 
-7. Then servers are created via `chartsTab` (here), which is where the workflow magic is implemented. 
-8. A parameters object containing mappings and data for the chart are defined based on the specified domain (here)
-9. Then, `init` functions are called to update those parameters if they are defined in the workflow (here). 
-10. Next, those parameters are passed to the correct `chartRendererXXX` functions along with any relevant components of the chart object.
-11. Finally, `chartRendererXXX`  just calls the relevant render function!
+1. `safetyGraphicsApp()` is called with `charts` and `chartSettingsPath` as NULL (the default).
+2. `app_startup` is called, which then immediately calls `makeChartConfig()`. 
+3.  `makeChartConfig()` looks for charts in the safetyCharts package (the default) since no path was specified. The function looks for the package in all current `.libPaths()` and then looks in the `inst/config` folder once the package is found. 
+4. `makeChartConfig` loads YAML configuration files in the specified directories and saves them to a list. `name` and `path` parameters are added. 
+5. `makeChartConfig` calls `prepareChart` for each chart configuration. `prepareChart` sets default values for `order`, `name` and `export`, and then binds relevant functions to a `chart$functions` list based on the chart's `type`, `workflow` and `package`.
+6. That list of charts is then returned to `app_startup()` which runs a few actions on each chart: 
+   - If `chart$functions` is missing, `prepareChart` is called (not relevant in the default workflow, but useful for adding custom charts)
+   - If `chart$order` is negative, the chart is dropped with a message.
+   - If `chart$env` is not "safetyGraphics", the chart is dropped with a message. 
+   - If `chart$domains` has elements not found in the `dataDomains` passed to `app_startup(), the chart is dropped with a message.
+   - `charts` are re-ordered based on `chart$order`
+7. `app_startup` returns the list of charts to `safetyGraphicsApp` which then then passes them along to `safetyGraphicsServer` as the `charts` parameter. 
+8. `safetyGraphicsServer` then creates modules for each chart.  First, `UIs` are created via `chartsNav()` which then calls:
+    -  `makeChartSummary` to create the chart header with links and metadata and ...
+    -  `ChartsTabUI` which then calls `chart$functions$ui` to create the proper UI element based on `chart$type`. 
+8. Next, `safetyGraphicsServer` draws the charts using `chartsTab()` which: 
+    - Creates a reactive `params` object containing mappings and data using `makeChartParams()` which:
+        - Subsets `domainData` based on `chart$domain`
+        - Calls `charts$functions$init` if provided
+        - Does custom formatting for `chart$type` of "htmlwidget"
+    - Chart is drawn using `chart$functions$server` and `chart$functions$main`
+    - Button to download R script is added to header. Script is created by `makeChartExport()`
+    - Button to download html report is added to header unless type="module". Report template is at "inst/reports/safetyGraphicsReport.Rmd"
+9. Finally, `safetyGraphicsServer` passes the charts to `settingsTab`, which uses them to help populate the `charts` and `code` subtabs. 
