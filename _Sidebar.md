@@ -1,5 +1,5 @@
 Vignettes
-- [Intro](Intro)
-- [Custom Charts](Chart-Configuration)
-- [Cookbook](Customization-Cookbook)
-- [Technical FAQ](Data-pipelines-and-Security-FAQ)
+- [Intro](Intro-Vignette)
+- [Custom Charts](Chart-Configuration-Vignette)
+- [Cookbook](Cookbook-Vignette)
+- [Technical FAQ](Technical-FAQ-Vignette)
