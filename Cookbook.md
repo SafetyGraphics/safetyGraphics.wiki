@@ -1,4 +1,4 @@
-# Overview
+# Cookbook Vignette
 
 This vignette contains a series of examples showing how to initialize the safetyGraphics Shiny app in different scenarios. For a general overview of the app see [this vignette](). For more details about adding custom charts, see [this vignette]().
 
