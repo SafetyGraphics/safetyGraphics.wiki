@@ -1,4 +1,4 @@
-Vignettes
+**Vignettes**
 - [Intro](Intro)
 - [Charts Configuration](ChartConfiguration)
 - [Cookbook](Cookbook)
