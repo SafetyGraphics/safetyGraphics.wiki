@@ -1,4 +1,4 @@
-# Introduction
+# Chart Configuration Vignette
 
 The {safetyGraphics} shiny app can be used to display a wide variety of charts. This vignette provides details about the charting process including step-by-step instructions for adding new charts and technical specifications, but first we need to talk about a 2nd package ...
 
