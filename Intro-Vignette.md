@@ -12,13 +12,13 @@ Let's take a quick look at the various pages in the app.
 
 A home page has a basic overview of the app.
 
-![image](https://user-images.githubusercontent.com/3680095/129045822-da67d223-bc25-42ee-81c5-3c07bfcac2bd.png)
+<img src="https://user-images.githubusercontent.com/3680095/129045822-da67d223-bc25-42ee-81c5-3c07bfcac2bd.png" style='max-width:700px'>
 
 ## Mapping Tab
 
 The Mapping tab is used to tell charts which data columns and fields to use for various chart components. 
 
-![image](https://user-images.githubusercontent.com/3680095/129053835-117fc779-0bda-4b8c-8ffe-0df8f5316a06.png)
+<img src="https://user-images.githubusercontent.com/3680095/129053835-117fc779-0bda-4b8c-8ffe-0df8f5316a06.png" style='max-width:700px'>
 
 This mapping process makes it easy to re-use charts across many different studies. You can see previews of the loaded data using the checkbox at the top of the page. The demo data has 3 data domains (labs, adverse events (aes) and demographics (dm)), but others can be added as well. The mapping tab is automatically filled in for common data standards, like the ADaM data shown here, but can also be filled in manually for non-standard data. 
 
@@ -26,7 +26,7 @@ This mapping process makes it easy to re-use charts across many different studie
 
 The Filtering tab allows users to interactively select which participants to include in charts. 
 
-![image](https://user-images.githubusercontent.com/3680095/129056678-2e1dc2e0-15f9-435c-abff-326076ed3c8d.png)
+<img src="https://user-images.githubusercontent.com/3680095/129056678-2e1dc2e0-15f9-435c-abff-326076ed3c8d.png" style='max-width:700px'>
 
 This tab is created using the filter functionality included in the [{datamods} package](https://github.com/dreamRs/datamods#filter). Whenever data is filtered in this tab, those filtered data are used in all charts (across all data domains). Note that the number of participants selected is always shown in the upper right hand corner of the app. 
 
@@ -34,7 +34,7 @@ This tab is created using the filter functionality included in the [{datamods} p
 
 Clicking the Charts tab opens a dropdown menu containing a series of charts related to clinical trial safety. Clicking the [Hepatic Safety Explorer](https://github.com/safetyGraphics/hep-explorer) opens this page:
 
-![image](https://user-images.githubusercontent.com/3680095/129057688-14ed7de8-66c3-432e-840c-641eb0c29f27.png)
+<img src="https://user-images.githubusercontent.com/3680095/129057688-14ed7de8-66c3-432e-840c-641eb0c29f27.png" style='max-width:700px'>
 
 safetyGraphics supports many different kinds of charts including web-based interactive graphics using {htmlwidgets} (like the chart shown above), static plots, plotly plots and custom shiny modules. Each chart has a header that provides details about the chart, links to chart-specific resources and buttons that allow users to download a stand-alone html report or a .R file that reproduces the chart. See the [Custom Charts Vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/Chart-Configuration-Vignette-(v2)) for more detail about the safetyGraphics charting framework. 
 
@@ -42,7 +42,7 @@ safetyGraphics supports many different kinds of charts including web-based inter
 
 Finally, the Settings tab - shown as a gear icon ⚙️ -  contains technical details that can be used to customize/troubleshoot the app. Clicking on the "Code" sub-tab (shown below) allows you to download a zip file that can be used to re-open the app with with any customizations that have been made during your current session. 
 
-![image](https://user-images.githubusercontent.com/3680095/129060242-9da1cda2-ab27-4b7c-95c4-c1dc4a52523a.png)
+<img src="https://user-images.githubusercontent.com/3680095/129060242-9da1cda2-ab27-4b7c-95c4-c1dc4a52523a.png" style='max-width:700px'>
 
 # Loading Study Data
 
@@ -55,11 +55,11 @@ There are 2 primary ways to load your study data in to the safetyGraphics shiny 
 
 The `safetyGraphicsInit()` function starts a simple app that allows users to select charts and then load the data required via a point-and-click interface as shown below:
 
-![image](https://user-images.githubusercontent.com/3680095/129047100-9203201e-124c-456f-b9fc-0b5c79b47a52.png)
+<img src="https://user-images.githubusercontent.com/3680095/129047100-9203201e-124c-456f-b9fc-0b5c79b47a52.png" style='max-width:700px'>
 
 The app dynamically determines which data sets are required for the selected charts and updates the "Data Loader" UI when the charts selection changes. Below, we've selected 2 charts from the labs domain - so the other data domains are automatically hidden. 
 
-![image](https://user-images.githubusercontent.com/3680095/129047478-c1583ffa-2b3c-4e5c-9d51-2bd9c93e7c97.png)
+<img src="https://user-images.githubusercontent.com/3680095/129047478-c1583ffa-2b3c-4e5c-9d51-2bd9c93e7c97.png" style='max-width:700px'>
 
 Once you've picked charts, click the "Load" buttons in the "Data Loader" section to select data files for each domain.  Data is loaded using the import functionality from the [`{datamods}` package](https://github.com/dreamRs/datamods#import) which allows you to select data  loaded in your R session or load data files directly from your file system. `{datamods}` supports any file format that [{rio}](https://cran.r-project.org/web/packages/rio/index.html) can handle including text files, Excel, SAS and SPSS format. 
 
