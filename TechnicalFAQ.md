@@ -1,4 +1,4 @@
-# Technical FAQ
+# Technical FAQ Vignette
 
 ## Q: Can I deploy `safetyGraphics` to shinyapps.io to explore trial data from my organization? 
 
