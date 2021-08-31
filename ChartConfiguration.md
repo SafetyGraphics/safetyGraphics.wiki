@@ -61,7 +61,7 @@ safetyGraphicsApp(charts=charts)
 
 Here's our Hello World the chart running in the app: 
 
-![image](https://user-images.githubusercontent.com/3680095/129573224-0164a7ca-bb40-4c2a-af7e-83fa3750f6c8.png)
+<img src="https://user-images.githubusercontent.com/3680095/129573224-0164a7ca-bb40-4c2a-af7e-83fa3750f6c8.png" style='max-width:700px'>
 
 # Example 2 - Static Outlier Explorer 
 
@@ -109,7 +109,7 @@ spaghettiPlot(
 
 Running the code above should create a plot with 4 panels:
 
-![image](https://user-images.githubusercontent.com/3680095/129230685-35b297be-34df-4766-a158-8028ff23ddde.png)
+<img src="https://user-images.githubusercontent.com/3680095/129230685-35b297be-34df-4766-a158-8028ff23ddde.png" style='max-width:700px'>
 
 With minor modifications, this chart can be added to the {safetyGraphics} shiny app, which allows us to create the chart with any mappings/data combination loaded in the app. The `spaghettiPlot()` function above is already written to work with safetyGraphics, so we just need to create the chart configuration object. This time we'll capture the configuration in a [YAML](https://yaml.org/) file.
 
@@ -135,7 +135,7 @@ safetyGraphicsApp(charts=charts)
 ```
 Under the charts tab, you'll see: 
 
-![image](https://user-images.githubusercontent.com/3680095/129575084-71b08ad4-4f09-479b-b1c3-b4845c115717.png)
+<img src="https://user-images.githubusercontent.com/3680095/129575084-71b08ad4-4f09-479b-b1c3-b4845c115717.png" style='max-width:700px'>
 
 If you look closely at the `spaghettiPlot()` code above, you'll noticed some details that make the chart work in the app:  
 
@@ -229,7 +229,7 @@ Initializing the app as usual by adding it to the chart list:
 `charts$outlierMod<-prepareChart(read_yaml('outlierMod.yaml'))`
 
 Unselecting a few measures gives the following display: 
-![image](https://user-images.githubusercontent.com/3680095/129578650-56ee66ea-591b-42a1-9a7f-7aa3a5247a18.png)
+<img src="https://user-images.githubusercontent.com/3680095/129578650-56ee66ea-591b-42a1-9a7f-7aa3a5247a18.png" style='max-width:700px'>
 
 # Example 4 - htmlwidgets and init functions
 
@@ -251,7 +251,7 @@ The rest of the [chart configuration YAML](https://github.com/SafetyGraphics/saf
 
 ## Configuration Overview
 
-![image](https://user-images.githubusercontent.com/3680095/130678922-1c499817-f3a4-4fa5-847a-cec6c6ade95e.png)
+<img src="https://user-images.githubusercontent.com/3680095/130678922-1c499817-f3a4-4fa5-847a-cec6c6ade95e.png" style='max-width:700px'>
 
 The diagram above summarizes the various components of the safetyGraphics charting framework: 
 - The `safetyGraphicsApp()` function allows users to specify which charts to include in the shiny app via the `charts` parameter, which expects a `list` of charts. 
