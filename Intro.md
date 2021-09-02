@@ -46,6 +46,8 @@ Finally, the Settings tab - shown as a gear icon ⚙️ -  contains technical de
 
 # Loading Study Data
 
+safetyGraphics supports a wide range of data formats and standards. Generally speaking, any clinical data can be loaded as long it meets the minimal data requirements described in [appendix 2](Intro#appendix-2---minimum-data-requirements).  
+
 There are 2 primary ways to load your study data in to the safetyGraphics shiny app: 
 
 1. Using `safetyGraphicsInit()` shiny interface
@@ -86,7 +88,12 @@ sdtm <- list(
 safetyGraphics::safetyGraphicsApp(domainData=sdtm)
 ```
 
-This example and other use cases are described in the `safetyGraphics Cookbook - Advanced Examples` Vignette.  
+This example and other use cases are described in [cookbook vignette](cookbook).
+
+
+## Large Data sets
+
+Use the `maxFileSize` option to load data sets larger than 5 mb in `safetyGraphicsInit` (e.g. `safetyGraphicsinit(maxFileSize=100)`).  `safetyGraphicsApp()` does not have size limits for data files, but note that large data (>100 mb) [may cause performance issues](TechnicalFAQ#q-how-do-i-avoid-r-not-choking-on-the-huge-volume-of-lab-data-from-albrechtdurer).
 
 # Additional Resources
 
