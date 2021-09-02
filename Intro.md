@@ -126,3 +126,12 @@ devtools::install_github("safetyGraphics/safetyCharts")
 library(safetyCharts)
 safetyGraphicsApp() #or safetyGraphicsInit()
 ```
+
+# Appendix 2 - Minimum Data Requirements
+
+Since the `safetyGraphics` framework supports adding custom charts (that may have custom settings), there are no universal data requirements for the app. However, the charts included by default version of the app are built so share requirements whenever possible. These requirements are captured in an included metadata file called `safetyGraphics::meta`. 
+
+The most basic requirements for the 3 default domains are: 
+- Lab results (`labs`) domain - Expects one record per person per visit per lab measurement with columns for: Participant ID, lab result, lab name, lower limit of normal, upper limit of normal, study day, study visit (numeric), study visit (character). See `safetyGraphics::meta %>% filter(domain=="labs")` for additional details and optional columns used by some charts. 
+- Adverse Event (`aes`) domain - Expects one record per adverse event with columns for: Participant ID, AE Sequence, Study Day, AE Start day, AE end day, AE preferred term and AE body system. See `safetyGraphics::meta %>% filter(domain=="aes")`
+- Demographics (`dm`) domain - Expects one record per person with columns for: Participant ID, Sex, Race, Age and Study Treatment (optional) . See `safetyGraphics::meta %>% filter(domain=="dn")` for additional details. 
