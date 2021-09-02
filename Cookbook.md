@@ -67,19 +67,43 @@ notWidgets <- charts %>% purrr::keep(~.x$type != "htmlwidget")
 safetyGraphicsApp(charts=notWidgets)
 ```
 
-For more information about chart customization, including details on how to add new charts, see this [vignette](). #TODO ADD LINK
+## Example 6 - Add a chart
 
-## Example 5 - Non-standard data
+The code below adds a new simple chart showing participants' age distribution by sex. 
 
-Finally, let's consider how we would start the app for non-standard data. {safetyGraphics} automatically detects AdAM and SDTM data when possible, but for non-standard data, the user must provide a data mapping. This can be done in the app using the data/mapping tab, or can be done when the app is initialized by passing a `mapping` data.frame to `safetyGraphicsApp()`. For example:
+```
+ageDist <- function(data, settings){
+    p<-ggplot(data = data, aes_(x=as.name(settings$age_col))) +
+        geom_histogram() + 
+        facet_wrap(as.name(settings$sex_col))
+    return(p)
+}
+ageDist_chart<-list(
+    env="safetyGraphics",
+    name="ageDist",
+    label="Age Distribution",
+    type="plot",
+    domain="dm",
+    workflow=list(
+        main="ageDist"
+    )
+)
+charts <- makeChartConfig() 
+charts$ageDist<-ageDist_chart
+safetyGraphicsApp(charts=charts)
+```
+  
+For extensive details on adding and customizing different types of charts, see this [vignette](chartConfiguration).
+
+## Example 6 - Non-standard data
+
+Next, let's initialize the the app with non-standard data. {safetyGraphics} automatically detects AdAM and SDTM data when possible, but for non-standard data, the user must provide a data mapping. This can be done in the app using the data/mapping tab, or can be done when the app is initialized by passing a `mapping` list to `safetyGraphicsApp()`. For example:
 
 ```
 notAdAM <- list(labs=safetyData::adam_adlbc %>% rename(id = USUBJID))
-idMapping<- data.frame(domain="labs", text_key="id_col", current="id")
-safetyGraphicsApp(data=notAdam, mapping=idMapping)
+idMapping<- list(labs=list(id_col="id"))
+safetyGraphicsApp(domainData=notAdAM, mapping=idMapping)
 ```
-
-Note that the source code to generate the current mapping in the app is available under the settings/metadata tab. 
 
 ## Example 6 - Non-standard data #2
 
@@ -89,7 +113,6 @@ For a more realistic example, consider [this labs data set (csv)](https://raw.gi
 labs <- read.csv("https://raw.githubusercontent.com/SafetyGraphics/SafetyGraphics.github.io/master/pilot/SampleData_NoStandard.csv")
 safetyGraphics::safetyGraphicsApp(domainData=list(labs=labs))
 ```
-
 
 <img src="https://user-images.githubusercontent.com/3680095/117977142-85227f80-b2fe-11eb-9f86-bbeb8ffb8bf4.png" alt="drawing" width="200"/>
 
