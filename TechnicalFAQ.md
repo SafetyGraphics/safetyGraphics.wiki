@@ -40,7 +40,7 @@ As an open source tool with a flexible data pipeline, many other use cases have 
 
 ## Q: Do I have to use a certain data standard with safetyGraphics? 
 
-**A**: No. Any standard (or non-standard) data can be loaded as long as it meets some minimum data requirements (*). Default CDISC standards are included with the app (see `?safetyGraphics::meta`) so that data mappings can be automatically populated when AdAM and SDTM data are loaded. Other data standards require the user to make updates in the mapping tab - see the [cookbook vignette](cookbook) for examples. (* - For example,  the labs data domain should be one record per person per measure per visit and include the columns listed in `safetyGraphics::meta`.)
+**A**: No. Any standard (or non-standard) data can be loaded as long as it meets the [minimum data requirements](Intro#appendix-2---minimum-data-requirements) for the selected data domain. Metadata capturing default CDISC standards are included with the app (see `?safetyGraphics::meta`) so that data mappings can be automatically populated when AdAM and SDTM data are loaded. Other data standards require the user to manually complete the data mapping in the mapping tab - see the [cookbook vignette](cookbook) for examples. 
 
 ## Q: What data sources does safetyGraphics support? How do I load custom data? 
 
