@@ -33,9 +33,9 @@ Whenever new questions come in, we'll update the version of [this FAQ in our wik
 - Analysts and Clinicians evaluating safety signals in completed studies
 
 As an open source tool with a flexible data pipeline, many other use cases have been discussed: 
-- Data review by Data Safety Monitoring Boards [1]()
-- Submissions to FDA [2]()
-- Visualizing Analysis results data [4]()
+- Data review by Data Safety Monitoring Boards ([link](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7833551/pdf/main.pdf))
+- Submissions to FDA ([link](https://phuse.s3.eu-central-1.amazonaws.com/Advance/Data+Visualisation+and+Open+Source+Technology/Interactive+Data+Visualizations+for+Decision+Making+in+Submissions+%E2%80%93%C2%A0PHUSE+Webinar.pdf))
+- Visualizing Analysis results data ([link](https://github.com/phuse-org/aesummaries))
 - Risk based monitoring
 
 ## Q: Do I have to use a certain data standard with safetyGraphics? 
