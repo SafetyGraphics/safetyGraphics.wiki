@@ -40,9 +40,21 @@ As an open source tool with a flexible data pipeline, many other use cases have 
 
 ## Q: Do I have to use a certain data standard with safetyGraphics? 
 
-## Q: What data sources does safetyGraphics support? 
+**A** No. Any standard (or non-standard) data can be loaded as long as it meets some minimum data requirements (*). Default CDISC standards are included with the app (see `?safetyGraphics::meta`) so that data mappings can be automatically populated when AdAM and SDTM data are loaded. Other data standards require the user to make updates in the mapping tab - see the [cookbook vignette](cookbook) for examples. (* - For example,  the labs data domain should be one record per person per measure per visit and include the columns listed in `safetyGraphics::meta`.)
 
-## Q: How can the safetyGraphics app be deployed? 
+## Q: What data sources does safetyGraphics support? How do I load custom data? 
+
+**A** This topic is covered in detail in the [Loading data section of the Introductory vignette](Intro#loading-study-data)`safetyGraphics` is designed to support a flexible data pipeline that supports many data types.  In short, data can be loaded using the the `dataDomains` parameter in the `safetyGraphicsApp()` function or via the `safetyGraphicsInit()` graphical user interface. 
+
+`safetyGraphicsApp()` - custom data can be loaded via the `dataDomains` parameter, which should be a list containing `dataframes` or `tibbles` for each clinical domain; that list can be populated by importing data from any number of sources including databases, sas files or [any number of other sources](https://r4ds.had.co.nz/data-import.html). See the [cookbook vignette](cookbook) for some basic examples of loading custom data.
+
+`safetyGraphicsInit()` - allows users to load tabular data from a variety of sources using the point-and-click interface provided in the {datamods} package. 
+
+More detail is provided in the [Loading data section of the Introductory vignette](Intro#loading-study-data)
+
+## Q: How can the safetyGraphics app be shared? 
+
+**A** The safetyGraphics app can be shared using [standard shiny methodology](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/). More details for a specific use cases are given in the next few questions. 
 
 ## Q: Can I deploy `safetyGraphics` to shinyapps.io to explore trial data from my organization? 
 
@@ -85,6 +97,8 @@ shinyApp(
 )
 
 ```
+
+# Misc. 
 
 ## Q: How do I avoid R not choking on the huge volume of lab data? (from @AlbrechtDurer)
 **A**  This is a very good question @AlbrechtDurer, and in my experience the answer is complex and varies for different use cases. Focusing on specific toxicities helps, but probably isn't enough in really big studies. In those cases, I think the most important thing is to design a good data pipeline that includes both a database backend (as opposed to loading all of your study data each time you initialize the app) and visualizations that summarize the data in a reasonable way (as opposed to just plotting every single data point in a scatter plot no matter what). Fortunately this is all doable in R, and improvements in this area are our radar for safetyGraphics after v2 goes live.
