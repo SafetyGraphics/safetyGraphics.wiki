@@ -116,9 +116,9 @@ safetyGraphics::safetyGraphicsApp(domainData=list(labs=labs))
 
 <img src="https://user-images.githubusercontent.com/3680095/117977142-85227f80-b2fe-11eb-9f86-bbeb8ffb8bf4.png" alt="drawing" width="200"/>
 
-Fortunately there is no need to fill this mapping in every time this data is loaded in to the app. After filling in these values once, you can export code to restart the app *with the specified settings pre-populated*. First, click on the setting icon in the header and then on "code" to see this page: 
+Fortunately there is no need to re-enter this mapping information in every time you re-start the app. After filling in these values once, you can export code to restart the app *with the specified settings pre-populated*. First, click on the setting icon in the header and then on "code" to see this page: 
 
-![image](https://user-images.githubusercontent.com/3680095/131856905-4c98f537-1bf0-46e5-98d7-821ea2546435.png)
+<img src="https://user-images.githubusercontent.com/3680095/131856905-4c98f537-1bf0-46e5-98d7-821ea2546435.png'  style='max-width:700px'>
 
 The YAML code provided here captures the updates you've made on the mapping page. To re-start the app with those settings, just save these YAML code in a new file called `customSettings.yaml` in your working directory, and then call: 
 
