@@ -54,7 +54,7 @@ More detail is provided in the [Loading data section of the Introductory vignett
 
 ## Q: How can the safetyGraphics app be shared? 
 
-**A** The safetyGraphics app can be shared using [standard shiny methodology](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/). More details for a specific use cases are given in the next few questions. 
+**A** The safetyGraphics app can be shared using [standard shiny methodology](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/). More details for a specific use cases are given in the next few questions. Charts created by safetyGraphics can also be exported and re-used. Charts created with [htmlwidgets](https://www.htmlwidgets.org/) are especially flexible and can be used in many contexts  - including in web applications outside of R.
 
 ## Q: Can I deploy `safetyGraphics` to shinyapps.io to explore trial data from my organization? 
 
