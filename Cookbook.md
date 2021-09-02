@@ -116,11 +116,11 @@ safetyGraphics::safetyGraphicsApp(domainData=list(labs=labs))
 
 <img src="https://user-images.githubusercontent.com/3680095/117977142-85227f80-b2fe-11eb-9f86-bbeb8ffb8bf4.png" alt="drawing" width="200"/>
 
-After filling in these values, you can click on the setting icon in the header, then metadata and finally on the code sub-header, to see this view: 
+Fortunately there is no need to fill this mapping in every time this data is loaded in to the app. After filling in these values once, you can export code to restart the app *with the specified settings pre-populated*. First, click on the setting icon in the header and then on "code" to see this page: 
 
 ![image](https://user-images.githubusercontent.com/3680095/131856905-4c98f537-1bf0-46e5-98d7-821ea2546435.png)
 
-The YAML code provided on this page can then be used to restart the app *with the specified settings pre-populated*; just save these settings in a new file called `customSettings.yaml` in your working directory, and then call: 
+The YAML code provided here captures the updates you've made on the mapping page. To re-start the app with those settings, just save these YAML code in a new file called `customSettings.yaml` in your working directory, and then call: 
 
 ```
 labs <- read.csv("https://raw.githubusercontent.com/SafetyGraphics/SafetyGraphics.github.io/master/pilot/SampleData_NoStandard.csv")
@@ -131,4 +131,4 @@ safetyGraphics::safetyGraphicsApp(
 )
 ``` 
 
-The setting page also provides `.zip` file with a fully re-usable version of the app. 
+Note, that for more complex customizations the setting page also provides `.zip` file with a fully re-usable version of the app. 
