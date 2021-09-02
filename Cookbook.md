@@ -131,4 +131,4 @@ safetyGraphics::safetyGraphicsApp(
 )
 ``` 
 
-Note, that for more complex customizations the setting page also provides `.zip` file with a fully re-usable version of the app. 
+Note, that for more complex customizations, the setting page also provides a `.zip` file with a fully re-usable version of the app. 
