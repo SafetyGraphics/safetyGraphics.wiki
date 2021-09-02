@@ -95,7 +95,7 @@ safetyGraphicsApp(charts=charts)
   
 For extensive details on adding and customizing different types of charts, see this [vignette](chartConfiguration).
 
-## Example 6 - Non-standard data
+## Example 7 - Non-standard data
 
 Next, let's initialize the the app with non-standard data. {safetyGraphics} automatically detects AdAM and SDTM data when possible, but for non-standard data, the user must provide a data mapping. This can be done in the app using the data/mapping tab, or can be done when the app is initialized by passing a `mapping` list to `safetyGraphicsApp()`. For example:
 
@@ -105,7 +105,7 @@ idMapping<- list(labs=list(id_col="id"))
 safetyGraphicsApp(domainData=notAdAM, mapping=idMapping)
 ```
 
-## Example 7 - Non-standard data #2
+## Example 8 - Non-standard data #2
 
 For a more realistic example, consider [this labs data set (csv)](https://raw.githubusercontent.com/SafetyGraphics/SafetyGraphics.github.io/master/pilot/SampleData_NoStandard.csv). The data can be loaded in to safetyGraphics with the code below, but several items in the mapping page need to be filled in:
 
