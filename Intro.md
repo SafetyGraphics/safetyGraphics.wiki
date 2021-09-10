@@ -100,7 +100,7 @@ Use the `maxFileSize` option to load data sets larger than 5 mb in `safetyGraphi
 Several additional vignettes are available for more advanced topics: 
 - [Chart Configuration Vignette](ChartConfiguration) - details about the charting process including technical specifications and step-by-step instructions
 - [Cookbook Vignette](Cookbook) - a series of examples showing how to initialize the safetyGraphics Shiny app in different scenarios
-- [Technical FAQ Vignette](TechnicalFAQ) Vignette - vignette discussing security, validation and other technical issues
+- [Technical FAQ Vignette](TechnicalFAQ) - vignette discussing security, validation and other technical issues
 
 The {safetyGraphics} app is maintained by the Interactive Safety Graphics (ISG) subteam of the ASA Biopharm-DIA Safety Working Group. You can learn more about the team and find links to recent presentations and publications at our [home page](https://safetygraphics.github.io/).  
 
