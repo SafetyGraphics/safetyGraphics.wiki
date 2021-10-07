@@ -116,6 +116,7 @@ With minor modifications, this chart can be added to the {safetyGraphics} shiny 
 ```
 env: safetyGraphics
 label: Spaghetti Plot
+name: spaghettiPlot
 type: plot
 domain: 
   - labs
@@ -214,6 +215,7 @@ Finally, the YAML configuration file looks like this  - just the workflow and la
 ```
 env: safetyGraphics
 label: Outlier Explorer - Module
+name: outlierExplorerMod
 type: module
 package: safetyCharts
 domain: 
