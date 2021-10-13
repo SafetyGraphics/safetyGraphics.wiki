@@ -7,7 +7,7 @@ Whenever new questions come in, we'll update the version of [this FAQ in our wik
 # Validation, Quality Control and Testing
 
 ## Q: Is the safetyGraphics package validated? 
-**A**: As of the version 2 release, the safetyGraphics package is intended for exploratory use only and is not validated or qualified per [21 CFR Part 11](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application). No warranty or guarantees are included as part of the package. Further, any formal validation should be fit for purpose and follow your organization's procedures. That said, extensive quality checks are built in to the package (see the question below for details) and into many of charts that are included by default. We follow the work of [R Validation hub](https://www.pharmar.org/) closely, and may release validation guidance based on the approach described in their [white paper](https://www.pharmar.org/white-paper/) at a future date. 
+**A**: As of the version 2 release, the safetyGraphics package is intended for exploratory use only and is not validated or qualified per [21 CFR Part 11](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application). No warranty or guarantees are included as part of the package. Further, any formal validation should be fit for purpose and follow your organization's procedures. That said, extensive quality checks are built in to the package (see the question below for details) and into many of charts that are included by default. We follow the work of [R Validation hub](https://www.pharmar.org/) closely, and may release validation guidance based on the approach described in their [white paper](https://www.pharmar.org/white-paper/) at a future date.
 
 ## Q: Can I validate charts created by safetyGraphics? 
 **A**: Study-specific instances of most safetyGraphics charts can be exported either as an R script or as a standalone html report. It may be possible to treat those outputs as standard TLFs (Tables, Listings and Figures) and conduct QC/Validation on them using standard statistical SOPs. Consult with your companies procedures to confirm. 
@@ -22,6 +22,21 @@ Whenever new questions come in, we'll update the version of [this FAQ in our wik
 - Formal Alpha/Beta user testing before major releases
 - Basic user tests conducted before minor release
 
+## Q: Is the safetyGraphics app ready for "production" use? 
+
+A: As of the v2 release, safetyGraphics is mostly used in an exploratory fashion for a [variety of use cases](https://github.com/SafetyGraphics/safetyGraphics/wiki/TechnicalFAQ#q-what-are-some-common-use-cases-for-safetygraphics). The details of a 'production' implementation of safetyGraphics in a GxP environment would largely be dictated the intended use of the tool. For example, using safetyGraphics as your primary safety oversight platform would likely require more work than using it as a supplemental exploratory tool for biostatisticians. 
+
+That said, the issues surrounding a 'production' deployment are mostly technical and operational at this point and could likely be overcome by a motivated organization with ample technical expertise. Some of the issues that would need to be addressed in a production deployment: 
+
+- Qualification documentation (Organization-specific)
+- Formalized deployment pipeline for Shiny with proper authentication and security (Organization-specific)
+- App Maintenance model (Organization-specific)
+- Data pipeline for study set-up and customization (Organization-specific)
+- Issues with big data set performance in htmlwidget renderers
+
+Many of these issues aren't specific to safetyGraphics and may be easier to address for an organization that has experience using R and Shiny in production. [As discussed above](https://github.com/SafetyGraphics/safetyGraphics/wiki/TechnicalFAQ#q-is-the-safetygraphics-package-validated), there is a significant push towards using R for many aspects of clinical trials. We plan to keep safetyGraphics up to date with emerging best practices and will provide supporting documentation whenever possible. 
+
+Finally, it is worth noting "Productionize” and “Validate” are slightly different. Joe Cheng (the primary author of Shiny) has a [nice talk](https://www.rstudio.com/resources/rstudioconf-2019/shiny-in-production-principles-practices-and-tools/) on this topic from a software engineering perspective.
  
 # Use Cases, Data Sources and Deployment
 
@@ -51,6 +66,7 @@ As an open source tool with a flexible data pipeline, many other use cases have 
 `safetyGraphicsInit()` - allows users to load tabular data from a variety of sources using the point-and-click interface provided in the {datamods} package. 
 
 More detail is provided in the [Loading data section of the Introductory vignette](Intro#loading-study-data)
+
 
 ## Q: How can the safetyGraphics app be shared? 
 
