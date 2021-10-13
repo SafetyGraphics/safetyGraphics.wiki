@@ -48,7 +48,7 @@ Finally, the Settings tab - shown as a gear icon ⚙️ -  contains technical de
 
 safetyGraphics supports a wide range of data formats and standards. Generally speaking, any clinical data can be loaded as long it meets the minimal data requirements described in [appendix 2](Intro#appendix-2---minimum-data-requirements).  
 
-There are 2 primary ways to load your study data in to the safetyGraphics shiny app: 
+There are 2 primary ways to load your study data into the safetyGraphics shiny app: 
 
 1. Using `safetyGraphicsInit()` shiny interface
 2. Passing data directly to `safetyGraphicsApp()`
@@ -136,7 +136,7 @@ safetyGraphicsApp() #or safetyGraphicsInit()
 
 # Appendix 2 - Minimum Data Requirements
 
-Since the `safetyGraphics` framework supports adding custom charts (that may have custom settings), there are no universal data requirements for the app. However, the charts included by default version of the app are built so share requirements whenever possible. These requirements are captured in an included metadata file called `safetyGraphics::meta`. 
+Since the `safetyGraphics` framework supports adding custom charts (that may have custom settings), there are no universal data requirements for the app. However, the charts included by default version of the app are built to share requirements whenever possible. These requirements are captured in an included metadata file called `safetyGraphics::meta`. 
 
 The most basic requirements for the 3 default domains are: 
 - **Lab results** (`labs`) domain - Expects one record per person per visit per lab measurement with columns for: Participant ID, lab result, lab name, lower limit of normal, upper limit of normal, study day, study visit (numeric), study visit (character). See `safetyGraphics::meta %>% filter(domain=="labs")` for additional details and optional columns used by some charts. 
