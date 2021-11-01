@@ -31,9 +31,13 @@ To run the app with no customizations using sample AdAM data from the {safetyDat
 safetyGraphics::safetyGraphicsApp()
 ```
 
+# Loading Custom Data
+
+The next several examples focus on study-specific customizations for loading and mapping data. 
+
 ## Example 2 - SDTM Data
 
-The data passed in to the safetyGraphics app can be customized using the `data` parameter in `safetyGraphicsApp()`. For example, to run the app with SDTM data saved in `{safetyData}`, call: 
+The data passed in to the safetyGraphics app can be customized using the `domainData` parameter in `safetyGraphicsApp()`. For example, to run the app with SDTM data saved in `{safetyData}`, call: 
 
 ```
 sdtm <- list(
@@ -56,46 +60,16 @@ safetyGraphics::safetyGraphicsApp(domainData=justLabs)
 
 Note that charts with missing data are automatically dropped and the filtering tab is not present since it requires demographics data by default. 
 
-## Example 4 - Drop Unwanted Charts
+## Example 4 - Loading other data formats
 
-Users can also generate a list of charts and then drop charts that they don't want to include. For example, if you wanted to drop charts with `type` of "htmlwidgets" you could run this code.
-
-```
-library(purrr)
-charts <- makeChartConfig() #gets charts from safetyCharts pacakge by default
-notWidgets <- charts %>% purrr::keep(~.x$type != "htmlwidget")
-safetyGraphicsApp(charts=notWidgets)
-```
-
-## Example 6 - Add a chart
-
-The code below adds a new simple chart showing participants' age distribution by sex. 
+Users can also import data from a wide-variety of data formats using standard R workflows and then initialize the app. The example below initializes the app using lab data saved as a sas transport file (.xpt)
 
 ```
-ageDist <- function(data, settings){
-    p<-ggplot(data = data, aes_(x=as.name(settings$age_col))) +
-        geom_histogram() + 
-        facet_wrap(as.name(settings$sex_col))
-    return(p)
-}
-ageDist_chart<-list(
-    env="safetyGraphics",
-    name="ageDist",
-    label="Age Distribution",
-    type="plot",
-    domain="dm",
-    workflow=list(
-        main="ageDist"
-    )
-)
-charts <- makeChartConfig() 
-charts$ageDist<-ageDist_chart
-safetyGraphicsApp(charts=charts)
+xptLabs <- haven::read_xpt('https://github.com/phuse-org/phuse-scripts/blob/master/data/adam/cdiscpilot01/adlbc.xpt?raw=true')
+safetyGraphics::safetyGraphicsApp(domainData=list(labs=xptLabs))
 ```
-  
-For extensive details on adding and customizing different types of charts, see this [vignette](chartConfiguration).
 
-## Example 7 - Non-standard data
+## Example 5 - Non-standard data
 
 Next, let's initialize the the app with non-standard data. {safetyGraphics} automatically detects AdAM and SDTM data when possible, but for non-standard data, the user must provide a data mapping. This can be done in the app using the data/mapping tab, or can be done when the app is initialized by passing a `mapping` list to `safetyGraphicsApp()`. For example:
 
@@ -105,7 +79,7 @@ idMapping<- list(labs=list(id_col="id"))
 safetyGraphicsApp(domainData=notAdAM, mapping=idMapping)
 ```
 
-## Example 8 - Non-standard data #2
+## Example 6 - Non-standard data #2
 
 For a more realistic example, consider [this labs data set (csv)](https://raw.githubusercontent.com/SafetyGraphics/SafetyGraphics.github.io/master/pilot/SampleData_NoStandard.csv). The data can be loaded in to safetyGraphics with the code below, but several items in the mapping page need to be filled in:
 
@@ -132,3 +106,157 @@ safetyGraphics::safetyGraphicsApp(
 ``` 
 
 Note, that for more complex customizations, the setting page also provides a `.zip` file with a fully re-usable version of the app. 
+
+# Custom Charts 
+
+The remaining examples focus on creating charts that are reusable across many studies. For extensive details on adding and customizing different types of charts, see this [vignette](chartConfiguration).
+
+## Example 7 - Drop Unwanted Charts
+
+Users can also generate a list of charts and then drop charts that they don't want to include. For example, if you wanted to drop charts with `type` of "htmlwidgets" you could run this code.
+
+```
+library(purrr)
+charts <- makeChartConfig() #gets charts from safetyCharts pacakge by default
+notWidgets <- charts %>% purrr::keep(~.x$type != "htmlwidget")
+safetyGraphicsApp(charts=notWidgets)
+```
+
+## Example 8 - Edit Default Charts
+
+Users can also make modifications to the default charts by editing the list of charts directly.
+
+```
+charts <- makeChartConfig() #gets charts from safetyCharts pacakge by default
+charts$aeTimelines$label <- "An AMAZING timeline"
+safetyGraphicsApp(charts=charts)
+```
+
+## Example 9 - Add Hello World Custom Chart
+
+This example creates a simple "hello world" chart that is not linked to the data or mapping loaded in the app. 
+
+```
+helloWorld <- function(data, settings){
+    plot(-1:1, -1:1)
+    text(runif(20, -1,1),runif(20, -1,1),"Hello World")
+}
+
+# Chart Configuration
+helloworld_chart<-list(
+    env="safetyGraphics",
+    name="HelloWorld",
+    label="Hello World!",
+    type="plot",
+    domain="aes",
+    workflow=list(
+        main="helloWorld"
+    )
+)
+
+safetyGraphicsApp(charts=list(helloworld_chart))
+```
+
+## Example 10 - Add a custom chart using data and settings
+
+The code below adds a new simple chart showing participants' age distribution by sex. 
+
+```
+ageDist <- function(data, settings){
+    p<-ggplot(data = data, aes_(x=as.name(settings$age_col))) +
+        geom_histogram() + 
+        facet_wrap(as.name(settings$sex_col))
+    return(p)
+}
+ageDist_chart<-list(
+    env="safetyGraphics",
+    name="ageDist",
+    label="Age Distribution",
+    type="plot",
+    domain="dm",
+    workflow=list(
+        main="ageDist"
+    )
+)
+charts <- makeChartConfig() 
+charts$ageDist<-ageDist_chart
+safetyGraphicsApp(charts=charts)
+```
+  
+## Example 11 - Create a Hello World Data Domain and Chart
+
+Here we extend example 9 to include the creating of a new data domain, which is passed to the `meta` option in `safetyGraphicsApp()`.
+
+```
+# Example 5.2 - Add brand new Hello World data domain ... with an awesome custom chart!!
+helloMeta <- tribble(
+  ~text_key, ~domain, ~label,       ~standard_hello, ~description,
+  "x_col",   "hello", "x position", "x",             "x position for points in hello world chart",   
+  "y_col",   "hello", "y position", "y",             "y position for points in hello world chart"   
+) %>% mutate(
+    col_key = text_key,
+    type="column"
+)
+
+detectStandard(domain='hello', data = iris, meta=helloMeta)
+
+helloData<-data.frame(x=runif(50, -1,1), y=runif(50, -1,1))
+
+helloWorld <- function(data, settings){
+    plot(-1:1, -1:1)
+    text(data[[settings$x_col]], data[[settings$y_col]], "Custom Hello Domain!")
+}
+
+helloChart<-prepareChart(
+    list(
+        env="safetyGraphics",
+        name="HelloWorld",
+        label="Hello World!",
+        type="plot",
+        domain="hello",
+        workflow=list(
+            main="helloWorld"
+        )
+    )
+)
+
+safetyGraphicsApp(
+    meta=helloMeta, 
+    domainData=list(hello=helloData), 
+    charts=list(helloChart)
+)
+```
+
+## Example 13 - Create an ECG Data Domain & Chart
+
+This example defines a new ECG data domain and adapts an existing chart for usage there. See [this PR](https://github.com/SafetyGraphics/safetyCharts/pull/90) for a full implementation of the ECG domain in safetyCharts. 
+
+```
+# 
+adeg <- readr::read_csv("https://physionet.org/files/ecgcipa/1.0.0/adeg.csv?download")
+
+ecg_meta <-tibble::tribble(
+     ~text_key, ~domain,                      ~label,                               ~description, ~standard_adam, ~standard_sdtm,
+      "id_col",   "ecg",                 "ID column", "Unique subject identifier variable name.",      "USUBJID",      "USUBJID",
+   "value_col",   "ecg",              "Value column",                 "QT result variable name.",         "AVAL",     "EGSTRESN",
+ "measure_col",   "ecg",            "Measure column",                 "QT measure variable name",        "PARAM",       "EGTEST",
+"studyday_col",   "ecg",          "Study Day column",                  "Visit day variable name",          "ADY",         "EGDY",
+   "visit_col",   "ecg",              "Visit column",                      "Visit variable name",         "ATPT",        "EGTPT",
+  "visitn_col",   "ecg",       "Visit number column",               "Visit number variable name",        "ATPTN",             NA,
+  "period_col",   "ecg",             "Period column",                     "Period variable name",      "APERIOD",             NA,
+    "unit_col",   "ecg",               "Unit column",            "Unit of measure variable name",        "AVALU",     "EGSTRESU"
+) %>% mutate(
+    col_key = text_key,
+    type="column"
+)
+
+qtOutliers<-read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') 
+qtOutliers$label <- "QT Outlier explorer"
+qtOutliers$domain <- "ecg"
+
+safetyGraphicsApp(
+    meta=ecg_meta, 
+    domainData=list(ecg=adeg), 
+    charts=list(prepareChart(qtOutliers))
+)
+```
