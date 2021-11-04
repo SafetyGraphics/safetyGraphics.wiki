@@ -84,17 +84,17 @@ settings <- list(
 # Define a plotting function that takes data and settings as inputs 
 spaghettiPlot <- function( data, settings ){
     # define plot aes - note use of standard evaluation! 
-    plot_aes <- aes_(
-        x=as.name(settings$studyday_col), 
-        y=as.name(settings$value_col), 
-        group=as.name(settings$id_col)
+    plot_aes <- aes(
+        x=.data[[settings$studyday_col]], 
+        y=.data[[settings$value_col]], 
+        group=.data[[settings$id_col]]
     )
 
     #create the plot
     p<-ggplot(data = data, plot_aes) +
         geom_path(alpha=0.15) + 
         facet_wrap(
-            as.name(settings$measure_col),
+            settings$measure_col,
             scales="free_y"
         )
     return(p)
