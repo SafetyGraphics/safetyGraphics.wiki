@@ -163,11 +163,12 @@ The code below adds a new simple chart showing participants' age distribution by
 
 ```
 ageDist <- function(data, settings){
-    p<-ggplot(data = data, aes_(x=as.name(settings$age_col))) +
+    p<-ggplot(data = data, aes(x=.data[[settings$age_col]])) +
         geom_histogram() + 
-        facet_wrap(as.name(settings$sex_col))
+        facet_wrap(settings$sex_col)
     return(p)
 }
+
 ageDist_chart<-list(
     env="safetyGraphics",
     name="ageDist",
