@@ -1,3 +1,3 @@
-# Welcome to the safetyGraphics wiki!
+# safetyGraphics wiki
 
-This package is under active development, and we use the wiki for various discussions and documentation. Feel free to poke around, but it's probably best to check out the readme or `?safetyGraphics` in R for the most up-to-date info about the library
+Welcome to the safetyGraphics wiki. This space is mostly used to update the safetyGraphics Vignettes listed in the sidebar. The vignettes are also added to CRAN whenever the safetyGraphics package is released there.
