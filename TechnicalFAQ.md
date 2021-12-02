@@ -4,6 +4,16 @@ This vignette answers frequently asked technical questions about {safetyGraphics
 
 Whenever new questions come in, we'll update the version of [this FAQ in our wiki](https://github.com/SafetyGraphics/safetyGraphics/wiki/TechnicalFAQ/) - so check there first if you have a question. We'll update the vignette on CRAN whenever a new version of the package is released. 
 
+# Contributing
+
+## Q: Can I contribute code to the project? 
+
+**A**: Yes! Check out our [contributor guidelines](https://github.com/SafetyGraphics/SafetyGraphics.github.io/blob/master/CONTRIBUTING.md). Feel free to follow-up with questions on the [discussion board](https://github.com/SafetyGraphics/safetyGraphics/discussions).
+
+## Q: Can I join the working group? 
+
+**A**: Sure - fill out this [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSd4wkSfaajuj3iaVHirqj8L05S3yH7GVGwopufWRMmjif4IDg/viewform) and we'll get in touch. 
+
 # Validation, Quality Control and Testing
 
 ## Q: Is the safetyGraphics package validated? 
