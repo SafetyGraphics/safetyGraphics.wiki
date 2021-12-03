@@ -1,8 +1,21 @@
 # Cookbook Vignette
 
-This vignette contains a series of examples showing how to initialize the safetyGraphics Shiny app in different scenarios. For a general overview of the app see [this vignette](Intro). For more details about adding custom charts, see [this vignette](ChartConfiguration).
+This vignette contains a series of examples showing how to initialize the safetyGraphics Shiny app in different scenarios.
 
-##  Setup and installation
+# Overview
+
+Most of the customization shown here is done by changing 4 key parameters in the `safetyGraphicsApp()` function:
+
+`domainData` – Domain-level Study Data 
+`mapping` – List identifying the key columns/fields in your data
+`charts` – Define the charts used in the app.
+`meta` – Metadata table with info about required columns and fields 
+
+`domainData` and `mapping` generally change for every study, while `charts` and `meta` can generally be re-used across many studies. 
+
+The examples here are generally provided with minimal explanation. For a more detailed discussion of the logic behind these examples see the [Chart Customization Vignette](https://github.com/SafetyGraphics/safetyGraphics/wiki/ChartConfiguration) or our [2021 R/Pharma Workshop](https://github.com/SafetyGraphics/RPharma2021-Workshop)
+
+#  Setup and installation
 
 safetyGraphics requires R v4 or higher. These examples have been tested using RStudio v1.4, but should work on other platforms with proper configuration. 
 
