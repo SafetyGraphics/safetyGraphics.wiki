@@ -12,7 +12,7 @@ Whenever new questions come in, we'll update the version of [this FAQ in our wik
 
 ## Q: Can I join the working group? 
 
-**A**:Yes. Fill out this [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSd4wkSfaajuj3iaVHirqj8L05S3yH7GVGwopufWRMmjif4IDg/viewform) and we'll get in touch. 
+**A**: Yes. Fill out this [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSd4wkSfaajuj3iaVHirqj8L05S3yH7GVGwopufWRMmjif4IDg/viewform) and we'll get in touch. 
 
 # Validation, Quality Control and Testing
 
