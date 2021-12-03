@@ -6,10 +6,10 @@ This vignette contains a series of examples showing how to initialize the safety
 
 Most of the customization shown here is done by changing 4 key parameters in the `safetyGraphicsApp()` function:
 
-`domainData` – Domain-level Study Data 
-`mapping` – List identifying the key columns/fields in your data
-`charts` – Define the charts used in the app.
-`meta` – Metadata table with info about required columns and fields 
+- `domainData` – Domain-level Study Data 
+- `mapping` – List identifying the key columns/fields in your data
+- `charts` – Define the charts used in the app.
+- `meta` – Metadata table with info about required columns and fields 
 
 `domainData` and `mapping` generally change for every study, while `charts` and `meta` can generally be re-used across many studies. 
 
