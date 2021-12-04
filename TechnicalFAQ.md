@@ -89,7 +89,7 @@ Just like the discussion regarding [Validation and Quality Control](https://gith
 
 ## Q: How can the safetyGraphics app be shared? 
 
-**A**: The safetyGraphics app can be shared using [standard shiny methodology](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/). More details for specific use cases are given in the next few questions. Charts created by safetyGraphics can also be exported and re-used. Charts created with [htmlwidgets](https://www.htmlwidgets.org/) are especially flexible and can be used in many contexts  - including in web applications outside of R.
+**A**: The safetyGraphics app can be shared using [standard shiny methodology](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/). More details for specific use cases are given in the next few questions. Charts created by safetyGraphics can also be exported and re-used. Charts created with [htmlwidgets](https://www.htmlwidgets.org/) are especially flexible and can be used in many contexts  - including in web applications outside of R. 
 
 ## Q: Do you recommend deploying the app to a dedicated server for internal usage?
 
@@ -99,42 +99,14 @@ Just like the discussion regarding [Validation and Quality Control](https://gith
 
 **A**: We advise against loading non-authorized, private, or non-deidentified patient data outside of your organization's firewall. Consult with your IT and QA first. There is huge risk associated with confidentiality, IP, and patient privacy. Also refer to [ShinyApps.io Chapter 8 Security and Compliance](https://docs.rstudio.com/shinyapps.io/security-and-compliance.html). 
 
-## **Q**: Can I deploy `safetyGraphics` to an internal [rsconnect](https://www.rstudio.com/products/connect/) server?
+## **Q**: Can I deploy `safetyGraphics` to an internal [RStudio Connect](https://www.rstudio.com/products/connect/) server?
 
-**A**: Yes - the easiest way to do this is likely to deploy a customized app using shiny modules. In general, you'll want to use wrap `safetyGraphicsServer()`, `safetyGraphicsUI()` and `app_startup()` in the context of `shiny_app` and then call rsconnect::deployApp(). The script below shows the code for the app deployed at [https://jwildfire.shinyapps.io/safetyGraphics/](https://jwildfire.shinyapps.io/safetyGraphics/) using demo data.
+**A**: Yes. The [script below](https://github.com/SafetyGraphics/safetyGraphics/blob/dev/inst/deploy/app.R) should be easy to deploy via the RStudio interface or by running `rsconnect::deployApp()` and can easily be customized to support custom data and charts. 
 
 ```
-library(safetyGraphics)
-library(shiny)
-
-domainData<-list(
-    labs=safetyData::adam_adlbc, 
-    aes=safetyData::adam_adae, 
-    dm=safetyData::adam_adsl
-)
-
-config <- app_startup(
-    domainData=domainData, 
-    meta=safetyGraphics::meta, 
-    autoMapping = TRUE, 
-    filterDomain="dm" 
-)
-
-shinyApp(
-    ui =  safetyGraphicsUI("sg",config$meta, config$domainData, config$mapping, config$standards),
-    server = function(input,output,session){
-        callModule(
-            safetyGraphicsServer,
-            "sg",
-            config$meta, 
-            config$mapping, 
-            config$domainData, 
-            config$charts, 
-            config$filterDomain
-        )
-    }
-)
-
+# Launch the ShinyApp (Do not remove this comment)
+library(safetyGraphics) 
+safetyGraphics::safetyGraphicsApp(runNow = FALSE) 
 ```
 
 # Misc. 
