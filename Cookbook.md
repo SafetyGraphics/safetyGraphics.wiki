@@ -199,20 +199,18 @@ safetyGraphicsApp(charts=charts)
   
 ## Example 11 - Create a Hello World Data Domain and Chart
 
-Here we extend example 9 to include the creating of a new data domain, which is passed to the `meta` option in `safetyGraphicsApp()`.
+Here we extend example 9 to include the creating of a new data domain with custom metadata, which is bound to the chart object as `chart$meta`. See `?makeMeta` for more detail about the creation of custom metadata. 
 
 ```
-# Example 5.2 - Add brand new Hello World data domain ... with an awesome custom chart!!
+
 helloMeta <- tribble(
-  ~text_key, ~domain, ~label,       ~standard_hello, ~description,
-  "x_col",   "hello", "x position", "x",             "x position for points in hello world chart",   
-  "y_col",   "hello", "y position", "y",             "y position for points in hello world chart"   
+    ~text_key, ~domain, ~label,       ~standard_hello, ~description,
+    "x_col",   "hello", "x position", "x",             "x position for points in hello world chart",   
+    "y_col",   "hello", "y position", "y",             "y position for points in hello world chart"   
 ) %>% mutate(
     col_key = text_key,
     type="column"
 )
-
-detectStandard(domain='hello', data = iris, meta=helloMeta)
 
 helloData<-data.frame(x=runif(50, -1,1), y=runif(50, -1,1))
 
@@ -230,47 +228,59 @@ helloChart<-prepareChart(
         domain="hello",
         workflow=list(
             main="helloWorld"
-        )
+        ), 
+        meta=helloMeta
     )
 )
 
+charts <- makeChartConfig()
+charts$hello <- helloChart #Easy to combine default and custom charts
+data<-list(
+    labs=safetyData::adam_adlbc, 
+    aes=safetyData::adam_adae, 
+    dm=safetyData::adam_adsl,
+    hello=helloData
+)
+
+#no need to specify meta since safetyGraphics::makeMeta() will generate the correct list by default. 
 safetyGraphicsApp(
-    meta=helloMeta, 
-    domainData=list(hello=helloData), 
-    charts=list(helloChart)
+    domainData=data, 
+    charts=charts
 )
 ```
 
 ## Example 13 - Create an ECG Data Domain & Chart
 
-This example defines a new ECG data domain and adapts an existing chart for usage there. See [this PR](https://github.com/SafetyGraphics/safetyCharts/pull/90) for a full implementation of the ECG domain in safetyCharts. 
+This example defines a custom ECG data domain and adapts an existing chart for usage there. See [this PR](https://github.com/SafetyGraphics/safetyCharts/pull/90) for a full implementation of the ECG domain in safetyCharts. 
 
 ```
-# 
+
 adeg <- readr::read_csv("https://physionet.org/files/ecgcipa/1.0.0/adeg.csv?download")
 
 ecg_meta <-tibble::tribble(
      ~text_key, ~domain,                      ~label,                               ~description, ~standard_adam, ~standard_sdtm,
-      "id_col",   "ecg",                 "ID column", "Unique subject identifier variable name.",      "USUBJID",      "USUBJID",
-   "value_col",   "ecg",              "Value column",                 "QT result variable name.",         "AVAL",     "EGSTRESN",
- "measure_col",   "ecg",            "Measure column",                 "QT measure variable name",        "PARAM",       "EGTEST",
-"studyday_col",   "ecg",          "Study Day column",                  "Visit day variable name",          "ADY",         "EGDY",
-   "visit_col",   "ecg",              "Visit column",                      "Visit variable name",         "ATPT",        "EGTPT",
-  "visitn_col",   "ecg",       "Visit number column",               "Visit number variable name",        "ATPTN",             NA,
-  "period_col",   "ecg",             "Period column",                     "Period variable name",      "APERIOD",             NA,
-    "unit_col",   "ecg",               "Unit column",            "Unit of measure variable name",        "AVALU",     "EGSTRESU"
+      "id_col",   "custom_ecg",                 "ID column", "Unique subject identifier variable name.",      "USUBJID",      "USUBJID",
+   "value_col",   "custom_ecg",              "Value column",                 "QT result variable name.",         "AVAL",     "EGSTRESN",
+ "measure_col",   "custom_ecg",            "Measure column",                 "QT measure variable name",        "PARAM",       "EGTEST",
+"studyday_col",   "custom_ecg",          "Study Day column",                  "Visit day variable name",          "ADY",         "EGDY",
+   "visit_col",   "custom_ecg",              "Visit column",                      "Visit variable name",         "ATPT",        "EGTPT",
+  "visitn_col",   "custom_ecg",       "Visit number column",               "Visit number variable name",        "ATPTN",             NA,
+  "period_col",   "custom_ecg",             "Period column",                     "Period variable name",      "APERIOD",             NA,
+    "unit_col",   "custom_ecg",               "Unit column",            "Unit of measure variable name",        "AVALU",     "EGSTRESU"
 ) %>% mutate(
     col_key = text_key,
     type="column"
 )
 
-qtOutliers<-read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') 
+qtOutliers<-prepare_chart(read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') )
 qtOutliers$label <- "QT Outlier explorer"
-qtOutliers$domain <- "ecg"
+qtOutliers$domain <- "custom_ecg"
+qtOutliers$meta <- ecg_meta
 
 safetyGraphicsApp(
     meta=ecg_meta, 
-    domainData=list(ecg=adeg), 
-    charts=list(prepareChart(qtOutliers))
+    domainData=list(custom_ecg=adeg), 
+    charts=list(qtOutliers)
 )
+
 ```
