@@ -266,38 +266,37 @@ Generally speaking there are 3 steps to add a chart in a new domain:
 Consider the following example, that modifies a chart from the `labs` domain for use on ECG data: 
 
 ```
-# Define metadata for the ECG domain
+adeg <- readr::read_csv("https://physionet.org/files/ecgcipa/1.0.0/adeg.csv?download")
+
 ecg_meta <-tibble::tribble(
      ~text_key, ~domain,                      ~label,                               ~description, ~standard_adam, ~standard_sdtm,
-      "id_col",   "ecg",                 "ID column", "Unique subject identifier variable name.",      "USUBJID",      "USUBJID",
-   "value_col",   "ecg",              "Value column",                 "QT result variable name.",         "AVAL",     "EGSTRESN",
- "measure_col",   "ecg",            "Measure column",                 "QT measure variable name",        "PARAM",       "EGTEST",
-"studyday_col",   "ecg",          "Study Day column",                  "Visit day variable name",          "ADY",         "EGDY",
-   "visit_col",   "ecg",              "Visit column",                      "Visit variable name",         "ATPT",        "EGTPT",
-  "visitn_col",   "ecg",       "Visit number column",               "Visit number variable name",        "ATPTN",             NA,
-  "period_col",   "ecg",             "Period column",                     "Period variable name",      "APERIOD",             NA,
-    "unit_col",   "ecg",               "Unit column",            "Unit of measure variable name",        "AVALU",     "EGSTRESU"
+      "id_col",   "custom_ecg",                 "ID column", "Unique subject identifier variable name.",      "USUBJID",      "USUBJID",
+   "value_col",   "custom_ecg",              "Value column",                 "QT result variable name.",         "AVAL",     "EGSTRESN",
+ "measure_col",   "custom_ecg",            "Measure column",                 "QT measure variable name",        "PARAM",       "EGTEST",
+"studyday_col",   "custom_ecg",          "Study Day column",                  "Visit day variable name",          "ADY",         "EGDY",
+   "visit_col",   "custom_ecg",              "Visit column",                      "Visit variable name",         "ATPT",        "EGTPT",
+  "visitn_col",   "custom_ecg",       "Visit number column",               "Visit number variable name",        "ATPTN",             NA,
+  "period_col",   "custom_ecg",             "Period column",                     "Period variable name",      "APERIOD",             NA,
+    "unit_col",   "custom_ecg",               "Unit column",            "Unit of measure variable name",        "AVALU",     "EGSTRESU"
 ) %>% mutate(
     col_key = text_key,
     type="column"
 )
 
-# Modify an existing chart to use the ECG domain 
-qtOutliers<-read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') 
+qtOutliers<-prepare_chart(read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') )
 qtOutliers$label <- "QT Outlier explorer"
-qtOutliers$domain <- "ecg"
+qtOutliers$domain <- "custom_ecg"
+qtOutliers$meta <- ecg_meta
 
-# Load sample ECG data
-adeg <- readr::read_csv("https://physionet.org/files/ecgcipa/1.0.0/adeg.csv?download")
-
-# Initialize the app
 safetyGraphicsApp(
-    meta=ecg_meta, 
-    domainData=list(ecg=adeg), 
-    charts=list(prepareChart(qtOutliers))
+    domainData=list(custom_ecg=adeg), 
+    charts=list(qtOutliers)
 )
 ```
 
+As of safetyGraphics v2.1, metadata can be saved directly to the chart object using `chart$meta` as shown in the example above.  
+Alternatively, metadata can be saved as a data object in the `chart$package` namespace. Chart-specific metadata should be saved as  `meta_{chart$name}` while domain-level metadata should be named `meta_{chart$domain}`. It's fine to use a combination of these approaches as appropriate for your chart. 
+ 
 # Appendix #1 - Chart Framework Technical Specifications 
 
 ## Configuration Overview
