@@ -48,7 +48,7 @@ Finally, the Settings tab - shown as a gear icon ⚙️ -  contains technical de
 
 safetyGraphics supports a wide range of data formats and standards. Generally speaking, any clinical data can be loaded as long it meets the minimal data requirements described in [appendix 2](Intro#appendix-2---minimum-data-requirements).  
 
-There are 2 primary ways to load your study data into the safetyGraphics shiny app: 
+There are 2 primary ways to load your study data in to the safetyGraphics shiny app: 
 
 1. Using `safetyGraphicsInit()` shiny interface
 2. Passing data directly to `safetyGraphicsApp()`
@@ -63,7 +63,7 @@ The app dynamically determines which data sets are required for the selected cha
 
 <img src="https://user-images.githubusercontent.com/3680095/129047478-c1583ffa-2b3c-4e5c-9d51-2bd9c93e7c97.png" style='max-width:700px'>
 
-Once you've picked charts, click the "Load" buttons in the "Data Loader" section to select data files for each domain.  Data is loaded using the import functionality from the [`{datamods}` package](https://github.com/dreamRs/datamods#import) which allows you to select data  loaded in your R session or load data files directly from your file system. `{datamods}` supports any file format that [{rio}](https://cran.r-project.org/web/packages/rio/index.html) can handle including text files, Excel, SAS and SPSS format. 
+Once you've picked charts, click the "Load" buttons in the "Data Loader" section to select data files for each domain.  Data is loaded using the import functionality from the [`{datamods}` package](https://github.com/dreamRs/datamods#import) which allows you to select data  loaded in your R session or load data files directly from your file system. `{datamods}` supports any file format that [{rio}](https://cran.r-project.org/package=rio) can handle including text files, Excel, SAS and SPSS format. 
 
 Once you've loaded files for all of the active data domains, the "Run App" button will become active. Click it to initialize the app. 
 
@@ -89,7 +89,6 @@ safetyGraphics::safetyGraphicsApp(domainData=sdtm)
 ```
 
 This example and other use cases are described in [cookbook vignette](cookbook).
-
 
 ## Large Data sets
 
