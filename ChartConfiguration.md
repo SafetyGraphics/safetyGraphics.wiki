@@ -109,7 +109,7 @@ spaghettiPlot(
 
 Running the code above should create a plot with 4 panels:
 
-<img src="https://user-images.githubusercontent.com/3680095/129230685-35b297be-34df-4766-a158-8028ff23ddde.png" style='max-width:700px'>
+<img src="https://user-images.githubusercontent.com/3680095/133291550-8f008f42-5ac8-41dd-8f6c-d8c8004e7336.jpg" style='max-width:700px'>
 
 With minor modifications, this chart can be added to the {safetyGraphics} shiny app, which allows us to create the chart with any mappings/data combination loaded in the app. The `spaghettiPlot()` function above is already written to work with safetyGraphics, so we just need to create the chart configuration object. This time we'll capture the configuration in a [YAML](https://yaml.org/) file.
 
@@ -119,11 +119,11 @@ label: Spaghetti Plot
 name: spaghettiPlot
 type: plot
 domain: 
-  - labs
+    - labs
 workflow:
-  main: spaghettiPlot
+    main: spaghettiPlot
 links:
-  safetyCharts: https://github.com/SafetyGraphics/safetycharts
+    safetyCharts: https://github.com/SafetyGraphics/safetycharts
 ```
 
 With the charting function loaded in to our session and the configuration file saved in our working directory as `spaghetti.yaml`, we can add the chart to the app as follows: 
@@ -136,18 +136,17 @@ safetyGraphicsApp(charts=charts)
 ```
 Under the charts tab, you'll see: 
 
-<img src="https://user-images.githubusercontent.com/3680095/129575084-71b08ad4-4f09-479b-b1c3-b4845c115717.png" style='max-width:700px'>
+<img src="https://user-images.githubusercontent.com/3680095/133292056-6a76836c-a7dc-4532-95ca-de12bd00ca2c.jpg" style='max-width:700px'>
 
 If you look closely at the `spaghettiPlot()` code above, you'll noticed some details that make the chart work in the app:  
 
- - The chart function is written as a function taking `data` and `settings` as inputs. This is the expected parameterization for most charts in {safetyGraphics}. 
+- The chart function is written as a function taking `data` and `settings` as inputs. This is the expected parameterization for most charts in {safetyGraphics}. 
 - The references to `settings` use parameters that are defined on the mapping tab. Behind the scenes, these are defined in the `safetyGraphics::meta`.
 - The `spaghettiPlot` function is referenced in the `main` item the YAML `workflow`. This tells the app which function to use to draw the chart.
 - We're using the `.data[[]]` pronoun in the chart function to access columns in the data based on the current settings. See these references for a lot more detail about functional programming in the tidyverse:
-   - [Using ggplot2 in packages](https://cran.r-project.org/web/packages/ggplot2/vignettes/ggplot2-in-packages.html)
-   - [Programming with dplyr](https://dplyr.tidyverse.org/articles/programming.html) 
-   - [Functional programming chapters in Advanced R](https://adv-r.hadley.nz/fp.html)
-
+    - [Using ggplot2 in packages](https://cran.r-project.org/web/packages/ggplot2/vignettes/ggplot2-in-packages.html)
+    - [Programming with dplyr](https://dplyr.tidyverse.org/articles/programming.html) 
+    - [Functional programming chapters in Advanced R](https://adv-r.hadley.nz/fp.html)
 These details allow users to dynamically define data attributes for any labs data set, allowing the chart to be reused across many different types of data. 
 
 This example is inspired by `safetyCharts::safety_outlier_explorer` - the [charting function](https://github.com/SafetyGraphics/safetyCharts/blob/dev/R/safety_outlier_explorer.R) and [yaml configuration file](https://github.com/SafetyGraphics/safetyCharts/blob/dev/inst/config/safetyOutlierExplorerStatic.yaml) on are GitHub.
@@ -235,7 +234,7 @@ Initializing the app as usual by adding it to the chart list:
 `charts$outlierMod<-prepareChart(read_yaml('outlierMod.yaml'))`
 
 Unselecting a few measures gives the following display: 
-<img src="https://user-images.githubusercontent.com/3680095/129578650-56ee66ea-591b-42a1-9a7f-7aa3a5247a18.png" style='max-width:700px'>
+<img src="https://user-images.githubusercontent.com/3680095/133292396-6c51500a-5a59-4887-a8e8-1904a7f23860.jpg" style='max-width:700px'>
 
 # Example 4 - htmlwidgets and init functions
 
@@ -339,17 +338,17 @@ This appendix describe the technical process used to render a chart when safetyG
 4. `makeChartConfig` loads YAML configuration files in the specified directories and saves them to a list. `name` and `path` parameters are added. 
 5. `makeChartConfig` calls `prepareChart` for each chart configuration. `prepareChart` sets default values for `order`, `name` and `export`, and then binds relevant functions to a `chart$functions` list based on the chart's `type`, `workflow` and `package`.
 6. That list of charts is then returned to `app_startup()` which runs a few actions on each chart: 
-   - If `chart$functions` is missing, `prepareChart` is called (not relevant in the default workflow, but useful for adding custom charts)
-   - If `chart$order` is negative, the chart is dropped with a message.
-   - If `chart$env` is not "safetyGraphics", the chart is dropped with a message. 
-   - If `chart$domains` has elements not found in the `dataDomains` passed to `app_startup(), the chart is dropped with a message.
-   - `charts` are re-ordered based on `chart$order`
+    - If `chart$functions` is missing, `prepareChart` is called (not relevant in the default workflow, but useful for adding custom charts)
+    - If `chart$order` is negative, the chart is dropped with a message.
+    - If `chart$env` is not "safetyGraphics", the chart is dropped with a message. 
+    - If `chart$domains` has elements not found in the `dataDomains` passed to `app_startup(), the chart is dropped with a message.
+    - `charts` are re-ordered based on `chart$order`
 7. `app_startup` passes the updated list of charts to `makeMeta` assuming no `meta` object was provided. `makeMeta` combines metadata from all charts in to a single data.frame. Charts can save metadata as `chart.meta`, `{package}::meta_{chart}` or `{package}::meta_{domain}`.
-7. `app_startup` returns the list of charts and associated metadata to `safetyGraphicsApp` which then then passes them along to `safetyGraphicsServer` as the `charts` parameter. 
-8. `safetyGraphicsServer` then creates modules for each chart.  First, `UIs` are created via `chartsNav()` which then calls:
+8. `app_startup` returns the list of charts and associated metadata to `safetyGraphicsApp` which then then passes them along to `safetyGraphicsServer` as the `charts` parameter. 
+9. `safetyGraphicsServer` then creates modules for each chart.  First, `UIs` are created via `chartsNav()` which then calls:
     -  `makeChartSummary` to create the chart header with links and metadata and ...
     -  `ChartsTabUI` which then calls `chart$functions$ui` to create the proper UI element based on `chart$type`. 
-8. Next, `safetyGraphicsServer` draws the charts using `chartsTab()` which: 
+10. Next, `safetyGraphicsServer` draws the charts using `chartsTab()` which: 
     - Creates a reactive `params` object containing mappings and data using `makeChartParams()` which:
         - Subsets `domainData` based on `chart$domain`
         - Calls `charts$functions$init` if provided
@@ -357,4 +356,4 @@ This appendix describe the technical process used to render a chart when safetyG
     - Chart is drawn using `chart$functions$server` and `chart$functions$main`
     - Button to download R script is added to header. Script is created by `makeChartExport()`
     - Button to download html report is added to header unless type="module". Report template is at "inst/reports/safetyGraphicsReport.Rmd"
-9. Finally, `safetyGraphicsServer` passes the charts to `settingsTab`, which uses them to help populate the `charts` and `code` subtabs. 
+11. Finally, `safetyGraphicsServer` passes the charts to `settingsTab`, which uses them to help populate the `charts` and `code` subtabs. 
