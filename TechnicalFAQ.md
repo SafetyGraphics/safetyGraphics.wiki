@@ -109,6 +109,21 @@ library(safetyGraphics)
 safetyGraphics::safetyGraphicsApp(runNow = FALSE) 
 ```
 
+# Best Practices
+
+## Q: How is filtering/subsetting handled in safetyGraphics? 
+
+We recommend using the Filter Tab in the safetyGraphics to filter based on participant characteristics (e.g. Race, Sex, Age); the subset of participants defined on the filter tab will be shown in the header of the app and shared across all charts. If a chart-specific or domain-specific filter is needed (e.g. selecting a specific lab of interest or subsetting to specific visits), it should be embedded in the chart using a shiny module or htmlwidget; these filters will only be applied to the chart where they are defined. 
+
+## Q: How are baseline values handled in safetyGraphics? 
+
+There are many possible ways to define baseline values in safetyGraphics. Two recommended approaches are: 
+
+1) Specifying a "baseline value" column that contains the baseline value 
+2) Specifying a "baseline flag" column that indicates whether a given data row represents the baseline value
+
+These specifications should be defined as metadata using the standard safetyGraphics process, and can be shared across multiple charts just like any other metadata definitions. These approaches may be more or less useful for different use cases, and could even be combined (e.g. if baseline_value is missing, look for a baseline_flag) for more complex use cases.
+
 # Misc. 
 
 ## Q: How do I avoid R not choking on the huge volume of lab data? (from @AlbrechtDurer)
