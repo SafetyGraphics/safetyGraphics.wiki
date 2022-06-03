@@ -272,7 +272,7 @@ ecg_meta <-tibble::tribble(
     type="column"
 )
 
-qtOutliers<-prepare_chart(read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') )
+qtOutliers<-prepareChart(read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') )
 qtOutliers$label <- "QT Outlier explorer"
 qtOutliers$domain <- "custom_ecg"
 qtOutliers$meta <- ecg_meta
