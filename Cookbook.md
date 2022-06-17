@@ -254,7 +254,8 @@ safetyGraphicsApp(
 This example defines a custom ECG data domain and adapts an existing chart for usage there. See [this PR](https://github.com/SafetyGraphics/safetyCharts/pull/90) for a full implementation of the ECG domain in safetyCharts. 
 
 ```
-
+install.packages("yaml")
+library("yaml")
 adeg <- readr::read_csv("https://physionet.org/files/ecgcipa/1.0.0/adeg.csv?download")
 
 ecg_meta <-tibble::tribble(
@@ -272,7 +273,7 @@ ecg_meta <-tibble::tribble(
     type="column"
 )
 
-qtOutliers<-prepareChart(read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') )
+qtOutliers<-prepareChart(yaml::read_yaml('https://raw.githubusercontent.com/SafetyGraphics/safetyCharts/dev/inst/config/safetyOutlierExplorer.yaml') )
 qtOutliers$label <- "QT Outlier explorer"
 qtOutliers$domain <- "custom_ecg"
 qtOutliers$meta <- ecg_meta
